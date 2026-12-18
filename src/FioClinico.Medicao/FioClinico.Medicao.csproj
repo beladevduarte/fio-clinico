@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FioClinico.Laudos\FioClinico.Laudos.csproj" />
+    <ProjectReference Include="..\FioClinico.Leitura\FioClinico.Leitura.csproj" />
+  </ItemGroup>
+</Project>

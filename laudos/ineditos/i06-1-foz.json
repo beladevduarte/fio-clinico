@@ -1,0 +1,229 @@
+{
+  "versao": 1,
+  "arquivo": "i06-1-foz.pdf",
+  "laboratorio": "Foz Exemplo Diagnósticos",
+  "paciente": "Estêvão de Exemplo",
+  "nascimento": "1970-05-05",
+  "sexo": "masculino",
+  "dataColeta": "2024-01-08",
+  "dataEmissao": "2024-01-11",
+  "paginas": 2,
+  "itens": [
+    {
+      "codigo": "HEMACIAS",
+      "nomeImpresso": "Hemácias",
+      "valorImpresso": "5,49",
+      "operador": "=",
+      "valor": 5.49,
+      "unidade": "milhões/mm³",
+      "referenciaImpressa": "Homens adultos: 4,30 a 5,70 milhões/mm³",
+      "referenciaMinima": 4.30,
+      "referenciaMaxima": 5.70,
+      "pagina": 1,
+      "caixa": {
+        "x": 120,
+        "y": 688.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMOGLOBINA",
+      "nomeImpresso": "Hemoglobina",
+      "valorImpresso": "15,1",
+      "operador": "=",
+      "valor": 15.1,
+      "unidade": "g/dL",
+      "referenciaImpressa": "Homens adultos: 13,5 a 17,5 g/dL",
+      "referenciaMinima": 13.5,
+      "referenciaMaxima": 17.5,
+      "pagina": 1,
+      "caixa": {
+        "x": 120,
+        "y": 606.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMATOCRITO",
+      "nomeImpresso": "Hematócrito",
+      "valorImpresso": "44,5",
+      "operador": "=",
+      "valor": 44.5,
+      "unidade": "%",
+      "referenciaImpressa": "Homens adultos: 39,0 a 50,0 %",
+      "referenciaMinima": 39.0,
+      "referenciaMaxima": 50.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 120,
+        "y": 524.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "VCM",
+      "nomeImpresso": "VCM",
+      "valorImpresso": "81,1",
+      "operador": "=",
+      "valor": 81.1,
+      "unidade": "fL",
+      "referenciaImpressa": "Adultos: 80,0 a 100,0 fL",
+      "referenciaMinima": 80.0,
+      "referenciaMaxima": 100.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 120,
+        "y": 442.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "LEUCOCITOS",
+      "nomeImpresso": "Leucócitos",
+      "valorImpresso": "10.710",
+      "operador": "=",
+      "valor": 10710,
+      "unidade": "/mm³",
+      "referenciaImpressa": "Adultos: 4.000 a 11.000 /mm³",
+      "referenciaMinima": 4000,
+      "referenciaMaxima": 11000,
+      "pagina": 1,
+      "caixa": {
+        "x": 120,
+        "y": 360.02,
+        "largura": 27.52,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "PLAQUETAS",
+      "nomeImpresso": "Plaquetas",
+      "valorImpresso": "228.000",
+      "operador": "=",
+      "valor": 228000,
+      "unidade": "/mm³",
+      "referenciaImpressa": "Adultos: 150.000 a 450.000 /mm³",
+      "referenciaMinima": 150000,
+      "referenciaMaxima": 450000,
+      "pagina": 1,
+      "caixa": {
+        "x": 120,
+        "y": 278.02,
+        "largura": 32.53,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "COLESTEROL_TOTAL",
+      "nomeImpresso": "Colesterol total",
+      "valorImpresso": "165",
+      "operador": "=",
+      "valor": 165,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "Adultos: inferior a 190 mg/dL",
+      "referenciaMinima": null,
+      "referenciaMaxima": 190,
+      "pagina": 1,
+      "caixa": {
+        "x": 120,
+        "y": 196.02,
+        "largura": 15.01,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "COLESTEROL_HDL",
+      "nomeImpresso": "Colesterol HDL",
+      "valorImpresso": "55",
+      "operador": "=",
+      "valor": 55,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "Adultos: superior a 40 mg/dL",
+      "referenciaMinima": 40,
+      "referenciaMaxima": null,
+      "pagina": 1,
+      "caixa": {
+        "x": 120,
+        "y": 114.02,
+        "largura": 10.01,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "COLESTEROL_LDL",
+      "nomeImpresso": "Colesterol LDL",
+      "valorImpresso": "86",
+      "operador": "=",
+      "valor": 86,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "Adultos: inferior a 130 mg/dL",
+      "referenciaMinima": null,
+      "referenciaMaxima": 130,
+      "pagina": 2,
+      "caixa": {
+        "x": 120,
+        "y": 688.02,
+        "largura": 10.01,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "TRIGLICERIDES",
+      "nomeImpresso": "Triglicérides",
+      "valorImpresso": "120",
+      "operador": "=",
+      "valor": 120,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "Adultos: inferior a 150 mg/dL",
+      "referenciaMinima": null,
+      "referenciaMaxima": 150,
+      "pagina": 2,
+      "caixa": {
+        "x": 120,
+        "y": 606.02,
+        "largura": 15.01,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "TSH",
+      "nomeImpresso": "TSH",
+      "valorImpresso": "4,16",
+      "operador": "=",
+      "valor": 4.16,
+      "unidade": "µUI/mL",
+      "referenciaImpressa": "Adultos: 0,40 a 4,50 µUI/mL",
+      "referenciaMinima": 0.40,
+      "referenciaMaxima": 4.50,
+      "pagina": 2,
+      "caixa": {
+        "x": 120,
+        "y": 524.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "CREATININA",
+      "nomeImpresso": "Creatinina",
+      "valorImpresso": "1,10",
+      "operador": "=",
+      "valor": 1.1,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "Homens adultos: 0,70 a 1,30 mg/dL",
+      "referenciaMinima": 0.70,
+      "referenciaMaxima": 1.30,
+      "pagina": 2,
+      "caixa": {
+        "x": 120,
+        "y": 442.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    }
+  ]
+}

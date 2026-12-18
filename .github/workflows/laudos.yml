@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Documento de saúde só pode vir do gerador
         run: |
-          fora=$(git -c core.quotePath=false ls-files | grep -iE '\.(pdf|dcm|docx?|heic|jpe?g|tiff?)$' | grep -vE '^laudos/[^/]+\.pdf$' || true)
+          fora=$(git -c core.quotePath=false ls-files | grep -iE '\.(pdf|dcm|docx?|heic|jpe?g|tiff?)$' | grep -vE '^laudos/(ineditos/)?[^/]+\.pdf$' || true)
           if [ -n "$fora" ]; then
             echo "Arquivos que não podem estar no repositório:"
             echo "$fora"
@@ -36,6 +36,10 @@ jobs:
       - run: dotnet test FioClinico.slnx --no-build -c Release
       - name: A pasta laudos/ é exatamente o que o gerador produz
         run: dotnet run --project src/FioClinico.Laudos --no-build -c Release -- conferir laudos
+      - name: Acerto da leitura, com as tabelas do README em dia
+        run: |
+          dotnet run --project src/FioClinico.Medicao --no-build -c Release -- README.md
+          git diff --exit-code README.md
       - name: Pacotes com vulnerabilidade conhecida
         run: |
           dotnet list FioClinico.slnx package --vulnerable --include-transitive | tee vuln.txt
