@@ -1,0 +1,182 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Lang (pt-BR) >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [7 0 R] >>
+endobj
+3 0 obj
+<< /Title (Laudo fictício i01-2-mangue) /Subject (Documento fictício para teste de software) /Producer (Fio Clínico) >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 3933 >>
+stream
+0.36 0.38 0.14 rg
+BT /F2 15 Tf 179.1 800 Td (Mangue Exemplo Patologia Clínica) Tj ET
+0.36 0.38 0.14 RG 1.5 w 42 788 m 553 788 l S
+0 0 0 rg
+BT /F1 9 Tf 42 770 Td (Nome: Marina de Exemplo) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 42 756 Td (Data de nascimento: 26/01/1964   Sexo: F) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 330 770 Td (Data de coleta: 08/07/2024) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 330 756 Td (Data do laudo: 09/07/2024) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 522.98 770 Td (705428) Tj ET
+0.93 0.93 0.87 rg 42 719 511 16 re f
+0.36 0.38 0.14 rg
+BT /F2 9 Tf 47 724 Td (Hemograma) Tj ET
+0 0 0 rg
+BT /F2 8 Tf 261.33 724 Td (Resultado) Tj ET
+0 0 0 rg
+BT /F2 8 Tf 380 724 Td (Intervalo de referência) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 47 704 Td (Hemácias \(milhões/mm³\)) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 282.49 704 Td (3,98) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 380 704 Td (3,90 - 5,00) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 47 689 Td (Hemoglobina \(g/dL\)) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 282.49 689 Td (12,3) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 380 689 Td (12,0 - 15,5) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 47 674 Td (Hematócrito \(%\)) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 282.49 674 Td (37,9) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 380 674 Td (35,0 - 45,0) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 47 659 Td (VCM \(fL\)) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 282.49 659 Td (95,2) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 380 659 Td (80,0 - 100,0) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 47 644 Td (Leucócitos \(/mm³\)) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 277.48 644 Td (3.180) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 304 644 Td (*) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 380 644 Td (4.000 - 11.000) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 47 629 Td (Plaquetas \(/mm³\)) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 267.47 629 Td (425.000) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 380 629 Td (150.000 - 450.000) Tj ET
+0.93 0.93 0.87 rg 42 597 511 16 re f
+0.36 0.38 0.14 rg
+BT /F2 9 Tf 47 602 Td (Glicemia de jejum) Tj ET
+0 0 0 rg
+BT /F2 8 Tf 261.33 602 Td (Resultado) Tj ET
+0 0 0 rg
+BT /F2 8 Tf 380 602 Td (Intervalo de referência) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 47 582 Td (Glicose \(mg/dL\)) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 289.99 582 Td (90) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 380 582 Td (70 - 99) Tj ET
+0.93 0.93 0.87 rg 42 550 511 16 re f
+0.36 0.38 0.14 rg
+BT /F2 9 Tf 47 555 Td (Perfil lipídico) Tj ET
+0 0 0 rg
+BT /F2 8 Tf 261.33 555 Td (Resultado) Tj ET
+0 0 0 rg
+BT /F2 8 Tf 380 555 Td (Intervalo de referência) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 47 535 Td (Colesterol total \(mg/dL\)) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 284.99 535 Td (271) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 304 535 Td (*) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 380 535 Td (até 190) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 47 520 Td (Colesterol HDL \(mg/dL\)) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 289.99 520 Td (67) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 380 520 Td (acima de 40) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 47 505 Td (Colesterol LDL \(mg/dL\)) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 284.99 505 Td (175) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 304 505 Td (*) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 380 505 Td (até 130) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 47 490 Td (Triglicérides \(mg/dL\)) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 284.99 490 Td (145) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 380 490 Td (até 150) Tj ET
+0.93 0.93 0.87 rg 42 458 511 16 re f
+0.36 0.38 0.14 rg
+BT /F2 9 Tf 47 463 Td (Função tireoidiana) Tj ET
+0 0 0 rg
+BT /F2 8 Tf 261.33 463 Td (Resultado) Tj ET
+0 0 0 rg
+BT /F2 8 Tf 380 463 Td (Intervalo de referência) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 47 443 Td (TSH \(µUI/mL\)) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 241.47 443 Td (inferior a 0,01) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 304 443 Td (*) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 380 443 Td (0,40 - 4,50) Tj ET
+0.93 0.93 0.87 rg 42 411 511 16 re f
+0.36 0.38 0.14 rg
+BT /F2 9 Tf 47 416 Td (Função renal) Tj ET
+0 0 0 rg
+BT /F2 8 Tf 261.33 416 Td (Resultado) Tj ET
+0 0 0 rg
+BT /F2 8 Tf 380 416 Td (Intervalo de referência) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 47 396 Td (Creatinina \(mg/dL\)) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 282.49 396 Td (0,50) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 380 396 Td (0,50 - 1,10) Tj ET
+0.7 0.1 0.1 rg
+BT /F2 8 Tf 42 24 Td (DOCUMENTO FICTÍCIO - SEM VALOR CLÍNICO) Tj ET
+0.4 0.4 0.4 rg
+BT /F1 8 Tf 503.63 24 Td (Página 1 de 1) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000078 00000 n 
+0000000135 00000 n 
+0000000270 00000 n 
+0000000367 00000 n 
+0000000469 00000 n 
+0000000564 00000 n 
+0000000710 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 3 0 R >>
+startxref
+4694
+%%EOF

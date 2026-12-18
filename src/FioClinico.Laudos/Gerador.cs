@@ -7,12 +7,19 @@ public sealed record Arquivo(string Nome, byte[] Conteudo);
 /// <summary>
 /// Gera o conjunto de teste: 10 pessoas inventadas, com um laudo em cada laboratório ao longo do tempo.
 /// Cada pessoa tem, portanto, um histórico espalhado por cinco formatos diferentes.
+/// À parte, há formatos inéditos, criados depois do leitor, para medir o que acontece com um laudo
+/// que ninguém previu.
 /// </summary>
 public static class Gerador
 {
+    public const string PastaDosIneditos = "ineditos";
+
     private const ulong Semente = 20261218;
+    private const ulong SementeDosIneditos = 77003141;
 
     public static readonly IReadOnlyList<Modelo> Modelos = [new Aurora(), new Baoba(), new Cais(), new Duna(), new Estuario()];
+
+    public static readonly IReadOnlyList<Modelo> ModelosIneditos = [new Foz(), new Garoa(), new Mangue()];
 
     private static readonly (string Nome, Sexo Sexo)[] Pessoas =
     [
@@ -22,35 +29,39 @@ public static class Gerador
     ];
 
     public static IReadOnlyList<Laudo> Laudos() =>
-        Enumerable.Range(1, Pessoas.Length).SelectMany(HistoricoDe).ToList();
+        Enumerable.Range(1, Pessoas.Length).SelectMany(n => HistoricoDe(n, "p", Semente, Modelos)).ToList();
+
+    public static IReadOnlyList<Laudo> Ineditos() =>
+        Enumerable.Range(1, Pessoas.Length).SelectMany(n => HistoricoDe(n, "i", SementeDosIneditos, ModelosIneditos)).ToList();
 
     public static IEnumerable<Arquivo> Arquivos()
     {
-        foreach (var laudo in Laudos())
+        var conjuntos = Laudos().Select(l => (Pasta: "", Laudo: l)).Concat(Ineditos().Select(l => (Pasta: PastaDosIneditos + "/", Laudo: l)));
+        foreach (var (pasta, laudo) in conjuntos)
         {
             var (pdf, gabarito) = laudo.Modelo.Montar(laudo);
-            yield return new($"{laudo.Id}.pdf", pdf.Salvar());
-            yield return new($"{laudo.Id}.json", gabarito.ParaJson());
+            yield return new($"{pasta}{laudo.Id}.pdf", pdf.Salvar());
+            yield return new($"{pasta}{laudo.Id}.json", gabarito.ParaJson());
         }
     }
 
-    private static List<Laudo> HistoricoDe(int numero)
+    private static List<Laudo> HistoricoDe(int numero, string prefixo, ulong semente, IReadOnlyList<Modelo> modelos)
     {
         // Uma semente por pessoa: acrescentar alguém no fim da lista não muda os laudos das outras.
-        var sorteio = new Sorteio(Semente + (ulong)numero * 7919);
+        var sorteio = new Sorteio(semente + (ulong)numero * 7919);
         var (nome, sexo) = Pessoas[numero - 1];
         var nascimento = new DateOnly(sorteio.Inteiro(1950, 2000), sorteio.Inteiro(1, 12), sorteio.Inteiro(1, 28));
         var paciente = new Paciente($"{nome} de Exemplo", nascimento, sexo);
 
         var historico = new List<Laudo>();
         var coleta = new DateOnly(2024, 1, 8).AddDays(sorteio.Inteiro(0, 60));
-        for (var i = 0; i < Modelos.Count; i++)
+        for (var i = 0; i < modelos.Count; i++)
         {
             // Cada pessoa começa por um laboratório diferente, para nenhum formato ficar só com laudos antigos.
-            var modelo = Modelos[(i + numero) % Modelos.Count];
+            var modelo = modelos[(i + numero) % modelos.Count];
             var emissao = coleta.AddDays(sorteio.Inteiro(1, 4));
             var protocolo = sorteio.Inteiro(100000, 999999).ToString();
-            historico.Add(new($"p{numero:D2}-{i + 1}-{modelo.Id}", paciente, modelo, coleta, emissao, protocolo, Medidas(sorteio, sexo), [.. historico]));
+            historico.Add(new($"{prefixo}{numero:D2}-{i + 1}-{modelo.Id}", paciente, modelo, coleta, emissao, protocolo, Medidas(sorteio, sexo), [.. historico]));
             coleta = coleta.AddDays(sorteio.Inteiro(90, 200));
         }
 

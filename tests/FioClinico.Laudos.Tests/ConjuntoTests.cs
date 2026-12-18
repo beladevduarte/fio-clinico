@@ -24,7 +24,7 @@ public sealed class ConjuntoTests : IDisposable
     [Fact]
     public void Arquivo_trocado_mantendo_o_nome_e_barrado()
     {
-        var alvo = Directory.EnumerateFiles(_pasta, "*.pdf").First();
+        var alvo = Directory.EnumerateFiles(_pasta, "*.pdf").Order().First();
         File.AppendAllText(alvo, " ");
         Assert.Equal([$"diferente do gerado: {Path.GetFileName(alvo)}"], Conjunto.Conferir(_pasta));
     }
@@ -32,7 +32,7 @@ public sealed class ConjuntoTests : IDisposable
     [Fact]
     public void Arquivo_faltando_e_apontado()
     {
-        var alvo = Directory.EnumerateFiles(_pasta, "*.json").First();
+        var alvo = Directory.EnumerateFiles(_pasta, "*.json").Order().First();
         File.Delete(alvo);
         Assert.Equal([$"falta: {Path.GetFileName(alvo)}"], Conjunto.Conferir(_pasta));
     }

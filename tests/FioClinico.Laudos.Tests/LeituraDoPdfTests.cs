@@ -9,7 +9,9 @@ namespace FioClinico.Laudos.Tests;
 /// </summary>
 public class LeituraDoPdfTests
 {
-    public static TheoryData<string> Ids() => new(Gerador.Laudos().Select(l => l.Id));
+    private static readonly IReadOnlyList<Laudo> Todos = [.. Gerador.Laudos(), .. Gerador.Ineditos()];
+
+    public static TheoryData<string> Ids() => new(Todos.Select(l => l.Id));
 
     [Theory]
     [MemberData(nameof(Ids))]
@@ -63,7 +65,7 @@ public class LeituraDoPdfTests
 
     private static (DocumentoPdf Pdf, Gabarito Gabarito) Montar(string id)
     {
-        var laudo = Gerador.Laudos().Single(l => l.Id == id);
+        var laudo = Todos.Single(l => l.Id == id);
         return laudo.Modelo.Montar(laudo);
     }
 

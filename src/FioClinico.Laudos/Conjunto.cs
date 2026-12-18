@@ -5,7 +5,7 @@ public static class Conjunto
 {
     public static int Gravar(string pasta)
     {
-        Directory.CreateDirectory(pasta);
+        Directory.CreateDirectory(Path.Combine(pasta, Gerador.PastaDosIneditos));
         var total = 0;
         foreach (var arquivo in Gerador.Arquivos())
         {
@@ -35,7 +35,7 @@ public static class Conjunto
         if (Directory.Exists(pasta))
         {
             problemas.AddRange(Directory.EnumerateFiles(pasta, "*", SearchOption.AllDirectories)
-                .Select(caminho => Path.GetRelativePath(pasta, caminho))
+                .Select(caminho => Path.GetRelativePath(pasta, caminho).Replace('\\', '/'))
                 .Where(nome => !esperados.Contains(nome))
                 .Order(StringComparer.Ordinal)
                 .Select(nome => $"não saiu do gerador: {nome}"));

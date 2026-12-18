@@ -8,3 +8,4 @@ TestResults/
 *.pdf
 *.dcm
 !laudos/*.pdf
+!laudos/ineditos/*.pdf
