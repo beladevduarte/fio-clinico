@@ -1,0 +1,42 @@
+name: laudos
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # Sem filtro de caminho: um documento real pode entrar por qualquer pasta.
+  sem-documento-real:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Documento de saúde só pode vir do gerador
+        run: |
+          fora=$(git -c core.quotePath=false ls-files | grep -iE '\.(pdf|dcm|docx?|heic|jpe?g|tiff?)$' | grep -vE '^laudos/[^/]+\.pdf$' || true)
+          if [ -n "$fora" ]; then
+            echo "Arquivos que não podem estar no repositório:"
+            echo "$fora"
+            exit 1
+          fi
+
+  gerador:
+    runs-on: ubuntu-latest
+    env:
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build FioClinico.slnx -c Release
+      - run: dotnet test FioClinico.slnx --no-build -c Release
+      - name: A pasta laudos/ é exatamente o que o gerador produz
+        run: dotnet run --project src/FioClinico.Laudos --no-build -c Release -- conferir laudos
+      - name: Pacotes com vulnerabilidade conhecida
+        run: |
+          dotnet list FioClinico.slnx package --vulnerable --include-transitive | tee vuln.txt
+          ! grep -q "has the following vulnerable packages" vuln.txt
