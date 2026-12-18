@@ -1,0 +1,139 @@
+{
+  "versao": 1,
+  "arquivo": "r09-2-itapua.pdf",
+  "laboratorio": "Itapuã Exemplo Laboratórios",
+  "paciente": "Inês de Exemplo",
+  "nascimento": "1982-04-13",
+  "sexo": "feminino",
+  "dataColeta": "2024-08-26",
+  "dataEmissao": "2024-08-28",
+  "paginas": 1,
+  "itens": [
+    {
+      "codigo": "HEMACIAS",
+      "nomeImpresso": "Hemácias",
+      "valorImpresso": "3,91",
+      "operador": "=",
+      "valor": 3.91,
+      "unidade": "milhões/mm³",
+      "referenciaImpressa": "H: 4,30 a 5,70 / M: 3,90 a 5,00",
+      "referenciaMinima": 3.90,
+      "referenciaMaxima": 5.00,
+      "pagina": 1,
+      "caixa": {
+        "x": 502.49,
+        "y": 708.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMOGLOBINA",
+      "nomeImpresso": "Hb",
+      "valorImpresso": "13,3",
+      "operador": "=",
+      "valor": 13.3,
+      "unidade": "g/dL",
+      "referenciaImpressa": "H: 13,5 a 17,5 / M: 12,0 a 15,5",
+      "referenciaMinima": 12.0,
+      "referenciaMaxima": 15.5,
+      "pagina": 1,
+      "caixa": {
+        "x": 502.49,
+        "y": 691.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMATOCRITO",
+      "nomeImpresso": "Ht",
+      "valorImpresso": "39,1",
+      "operador": "=",
+      "valor": 39.1,
+      "unidade": "%",
+      "referenciaImpressa": "H: 39,0 a 50,0 / M: 35,0 a 45,0",
+      "referenciaMinima": 35.0,
+      "referenciaMaxima": 45.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 502.49,
+        "y": 674.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "VCM",
+      "nomeImpresso": "VCM",
+      "valorImpresso": "100,0",
+      "operador": "=",
+      "valor": 100,
+      "unidade": "fL",
+      "referenciaImpressa": "80,0 a 100,0",
+      "referenciaMinima": 80.0,
+      "referenciaMaxima": 100.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 497.48,
+        "y": 657.02,
+        "largura": 22.52,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "LEUCOCITOS",
+      "nomeImpresso": "Leucometria",
+      "valorImpresso": "10.460",
+      "operador": "=",
+      "valor": 10460,
+      "unidade": "/mm³",
+      "referenciaImpressa": "4.000 a 11.000",
+      "referenciaMinima": 4000,
+      "referenciaMaxima": 11000,
+      "pagina": 1,
+      "caixa": {
+        "x": 492.48,
+        "y": 640.02,
+        "largura": 27.52,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "PLAQUETAS",
+      "nomeImpresso": "Plaquetometria",
+      "valorImpresso": "371.000",
+      "operador": "=",
+      "valor": 371000,
+      "unidade": "/mm³",
+      "referenciaImpressa": "150.000 a 450.000",
+      "referenciaMinima": 150000,
+      "referenciaMaxima": 450000,
+      "pagina": 1,
+      "caixa": {
+        "x": 487.47,
+        "y": 623.02,
+        "largura": 32.53,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "TSH",
+      "nomeImpresso": "TSH",
+      "valorImpresso": "0,58",
+      "operador": "=",
+      "valor": 0.58,
+      "unidade": "µUI/mL",
+      "referenciaImpressa": "0,40 a 4,50",
+      "referenciaMinima": 0.40,
+      "referenciaMaxima": 4.50,
+      "pagina": 1,
+      "caixa": {
+        "x": 502.49,
+        "y": 606.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    }
+  ]
+}

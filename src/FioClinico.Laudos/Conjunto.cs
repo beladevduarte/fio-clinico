@@ -5,7 +5,7 @@ public static class Conjunto
 {
     public static int Gravar(string pasta)
     {
-        Directory.CreateDirectory(Path.Combine(pasta, Gerador.PastaDosIneditos));
+        foreach (var rodada in Gerador.Rodadas) Directory.CreateDirectory(Path.Combine(pasta, rodada.Pasta));
         var total = 0;
         foreach (var arquivo in Gerador.Arquivos())
         {

@@ -1,0 +1,175 @@
+{
+  "versao": 1,
+  "arquivo": "r08-2-horizonte.pdf",
+  "laboratorio": "Horizonte Exemplo Saúde",
+  "paciente": "Caetano de Exemplo",
+  "nascimento": "1956-10-22",
+  "sexo": "masculino",
+  "dataColeta": "2024-08-14",
+  "dataEmissao": "2024-08-15",
+  "paginas": 1,
+  "itens": [
+    {
+      "codigo": "HEMACIAS",
+      "nomeImpresso": "Hemácias",
+      "valorImpresso": "4,48",
+      "operador": "=",
+      "valor": 4.48,
+      "unidade": "milhões/mm³",
+      "referenciaImpressa": "4,30-5,70",
+      "referenciaMinima": 4.30,
+      "referenciaMaxima": 5.70,
+      "pagina": 1,
+      "caixa": {
+        "x": 42,
+        "y": 703.70,
+        "largura": 29.19,
+        "altura": 15
+      }
+    },
+    {
+      "codigo": "HEMOGLOBINA",
+      "nomeImpresso": "Hemoglobina",
+      "valorImpresso": "13,8",
+      "operador": "=",
+      "valor": 13.8,
+      "unidade": "g/dL",
+      "referenciaImpressa": "13,5-17,5",
+      "referenciaMinima": 13.5,
+      "referenciaMaxima": 17.5,
+      "pagina": 1,
+      "caixa": {
+        "x": 306,
+        "y": 703.70,
+        "largura": 29.19,
+        "altura": 15
+      }
+    },
+    {
+      "codigo": "HEMATOCRITO",
+      "nomeImpresso": "Hematócrito",
+      "valorImpresso": "40,8",
+      "operador": "=",
+      "valor": 40.8,
+      "unidade": "%",
+      "referenciaImpressa": "39,0-50,0",
+      "referenciaMinima": 39.0,
+      "referenciaMaxima": 50.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 42,
+        "y": 643.70,
+        "largura": 29.19,
+        "altura": 15
+      }
+    },
+    {
+      "codigo": "VCM",
+      "nomeImpresso": "VCM",
+      "valorImpresso": "91,1",
+      "operador": "=",
+      "valor": 91.1,
+      "unidade": "fL",
+      "referenciaImpressa": "80,0-100,0",
+      "referenciaMinima": 80.0,
+      "referenciaMaxima": 100.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 306,
+        "y": 643.70,
+        "largura": 29.19,
+        "altura": 15
+      }
+    },
+    {
+      "codigo": "LEUCOCITOS",
+      "nomeImpresso": "Leucócitos",
+      "valorImpresso": "9.600",
+      "operador": "=",
+      "valor": 9600,
+      "unidade": "/mm³",
+      "referenciaImpressa": "4.000-11.000",
+      "referenciaMinima": 4000,
+      "referenciaMaxima": 11000,
+      "pagina": 1,
+      "caixa": {
+        "x": 42,
+        "y": 583.70,
+        "largura": 37.53,
+        "altura": 15
+      }
+    },
+    {
+      "codigo": "PLAQUETAS",
+      "nomeImpresso": "Plaquetas",
+      "valorImpresso": "213.000",
+      "operador": "=",
+      "valor": 213000,
+      "unidade": "/mm³",
+      "referenciaImpressa": "150.000-450.000",
+      "referenciaMinima": 150000,
+      "referenciaMaxima": 450000,
+      "pagina": 1,
+      "caixa": {
+        "x": 306,
+        "y": 583.70,
+        "largura": 54.21,
+        "altura": 15
+      }
+    },
+    {
+      "codigo": "GLICOSE",
+      "nomeImpresso": "Glicose",
+      "valorImpresso": "88",
+      "operador": "=",
+      "valor": 88,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "70-99",
+      "referenciaMinima": 70,
+      "referenciaMaxima": 99,
+      "pagina": 1,
+      "caixa": {
+        "x": 42,
+        "y": 523.70,
+        "largura": 16.68,
+        "altura": 15
+      }
+    },
+    {
+      "codigo": "TSH",
+      "nomeImpresso": "TSH",
+      "valorImpresso": "1,33",
+      "operador": "=",
+      "valor": 1.33,
+      "unidade": "µUI/mL",
+      "referenciaImpressa": "0,40-4,50",
+      "referenciaMinima": 0.40,
+      "referenciaMaxima": 4.50,
+      "pagina": 1,
+      "caixa": {
+        "x": 306,
+        "y": 523.70,
+        "largura": 29.19,
+        "altura": 15
+      }
+    },
+    {
+      "codigo": "CREATININA",
+      "nomeImpresso": "Creatinina",
+      "valorImpresso": "0,98",
+      "operador": "=",
+      "valor": 0.98,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "0,70-1,30",
+      "referenciaMinima": 0.70,
+      "referenciaMaxima": 1.30,
+      "pagina": 1,
+      "caixa": {
+        "x": 42,
+        "y": 463.70,
+        "largura": 29.19,
+        "altura": 15
+      }
+    }
+  ]
+}

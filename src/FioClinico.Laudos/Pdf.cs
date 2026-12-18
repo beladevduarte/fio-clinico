@@ -9,6 +9,7 @@ public sealed record Cor(decimal R, decimal G, decimal B)
 {
     public static readonly Cor Preto = new(0, 0, 0);
     public static readonly Cor Cinza = new(0.4m, 0.4m, 0.4m);
+    public static readonly Cor Branco = new(1m, 1m, 1m);
 }
 
 /// <summary>Retângulo em pontos, com origem no canto inferior esquerdo da página, como no próprio PDF.</summary>

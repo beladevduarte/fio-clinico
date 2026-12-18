@@ -6,8 +6,8 @@ using FioClinico.Medicao;
 
 // Uso: FioClinico.Medicao [README.md]. Com o arquivo, troca as tabelas entre as marcas; sem ele, só mostra.
 Console.OutputEncoding = Encoding.UTF8;
-var conhecidos = Placares(Gerador.Laudos());
-var ineditos = Placares(Gerador.Ineditos());
+var conhecidos = Placares([.. Gerador.Rodadas.SkipLast(1).SelectMany(r => r.Laudos())]);
+var ineditos = Placares(Gerador.Rodadas[^1].Laudos());
 var tabelas = new[] { ("conhecidos", Tabela(conhecidos)), ("ineditos", Tabela(ineditos)) };
 foreach (var (nome, tabela) in tabelas) Console.WriteLine($"{nome}\n{tabela}\n");
 

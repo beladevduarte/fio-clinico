@@ -4,22 +4,25 @@ namespace FioClinico.Laudos;
 
 public sealed record Arquivo(string Nome, byte[] Conteudo);
 
+/// <summary>Formatos criados juntos. Cada rodada nova nasce depois do leitor pronto e serve de prova para ele.</summary>
+public sealed record Rodada(int Numero, string Pasta, string Prefixo, ulong Semente, IReadOnlyList<Modelo> Modelos)
+{
+    public IReadOnlyList<Laudo> Laudos() => Gerador.LaudosDe(this);
+}
+
 /// <summary>
 /// Gera o conjunto de teste: 10 pessoas inventadas, com um laudo em cada laboratório ao longo do tempo.
 /// Cada pessoa tem, portanto, um histórico espalhado por cinco formatos diferentes.
-/// À parte, há formatos inéditos, criados depois do leitor, para medir o que acontece com um laudo
-/// que ninguém previu.
+/// As rodadas seguintes trazem outros formatos, para medir o que acontece com um laudo que ninguém previu.
 /// </summary>
 public static class Gerador
 {
-    public const string PastaDosIneditos = "ineditos";
-
-    private const ulong Semente = 20261218;
-    private const ulong SementeDosIneditos = 77003141;
-
-    public static readonly IReadOnlyList<Modelo> Modelos = [new Aurora(), new Baoba(), new Cais(), new Duna(), new Estuario()];
-
-    public static readonly IReadOnlyList<Modelo> ModelosIneditos = [new Foz(), new Garoa(), new Mangue()];
+    public static readonly IReadOnlyList<Rodada> Rodadas =
+    [
+        new(1, "", "p", 20261218, [new Aurora(), new Baoba(), new Cais(), new Duna(), new Estuario()]),
+        new(2, "rodada-2", "i", 77003141, [new Foz(), new Garoa(), new Mangue()]),
+        new(3, "rodada-3", "r", 51840277, [new Horizonte(), new Itapua(), new Jequitiba()]),
+    ];
 
     private static readonly (string Nome, Sexo Sexo)[] Pessoas =
     [
@@ -28,16 +31,15 @@ public static class Gerador
         ("Inês", Sexo.Feminino), ("Raimundo", Sexo.Masculino),
     ];
 
-    public static IReadOnlyList<Laudo> Laudos() =>
-        Enumerable.Range(1, Pessoas.Length).SelectMany(n => HistoricoDe(n, "p", Semente, Modelos)).ToList();
+    /// <summary>Só a primeira rodada, que é o conjunto principal.</summary>
+    public static IReadOnlyList<Laudo> Laudos() => LaudosDe(Rodadas[0]);
 
-    public static IReadOnlyList<Laudo> Ineditos() =>
-        Enumerable.Range(1, Pessoas.Length).SelectMany(n => HistoricoDe(n, "i", SementeDosIneditos, ModelosIneditos)).ToList();
+    public static IReadOnlyList<Laudo> LaudosDe(Rodada rodada) =>
+        Enumerable.Range(1, Pessoas.Length).SelectMany(n => HistoricoDe(n, rodada.Prefixo, rodada.Semente, rodada.Modelos)).ToList();
 
     public static IEnumerable<Arquivo> Arquivos()
     {
-        var conjuntos = Laudos().Select(l => (Pasta: "", Laudo: l)).Concat(Ineditos().Select(l => (Pasta: PastaDosIneditos + "/", Laudo: l)));
-        foreach (var (pasta, laudo) in conjuntos)
+        foreach (var (pasta, laudo) in Rodadas.SelectMany(r => LaudosDe(r).Select(l => (r.Pasta == "" ? "" : r.Pasta + "/", l))))
         {
             var (pdf, gabarito) = laudo.Modelo.Montar(laudo);
             yield return new($"{pasta}{laudo.Id}.pdf", pdf.Salvar());

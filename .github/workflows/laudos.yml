@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Documento de saúde só pode vir do gerador
         run: |
-          fora=$(git -c core.quotePath=false ls-files | grep -iE '\.(pdf|dcm|docx?|heic|jpe?g|tiff?)$' | grep -vE '^laudos/(ineditos/)?[^/]+\.pdf$' || true)
+          fora=$(git -c core.quotePath=false ls-files | grep -iE '\.(pdf|dcm|docx?|heic|jpe?g|tiff?)$' | grep -vE '^laudos/(rodada-[0-9]+/)?[^/]+\.pdf$' || true)
           if [ -n "$fora" ]; then
             echo "Arquivos que não podem estar no repositório:"
             echo "$fora"

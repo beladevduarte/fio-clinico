@@ -1,0 +1,229 @@
+{
+  "versao": 1,
+  "arquivo": "r03-3-jequitiba.pdf",
+  "laboratorio": "Jequitibá Exemplo Centro Diagnóstico",
+  "paciente": "Conceição de Exemplo",
+  "nascimento": "1960-09-06",
+  "sexo": "feminino",
+  "dataColeta": "2024-10-30",
+  "dataEmissao": "2024-11-01",
+  "paginas": 1,
+  "itens": [
+    {
+      "codigo": "HEMACIAS",
+      "nomeImpresso": "Hemácias",
+      "valorImpresso": "3.92",
+      "operador": "=",
+      "valor": 3.92,
+      "unidade": "milhões/mm³",
+      "referenciaImpressa": "Acima de 18 anos: 3.90 a 5.00",
+      "referenciaMinima": 3.90,
+      "referenciaMaxima": 5.00,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 729.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "HEMOGLOBINA",
+      "nomeImpresso": "Hemoglobina",
+      "valorImpresso": "11.0",
+      "operador": "=",
+      "valor": 11.0,
+      "unidade": "g/dL",
+      "referenciaImpressa": "Acima de 18 anos: 12.0 a 15.5",
+      "referenciaMinima": 12.0,
+      "referenciaMaxima": 15.5,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 697.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "HEMATOCRITO",
+      "nomeImpresso": "Hematócrito",
+      "valorImpresso": "33.1",
+      "operador": "=",
+      "valor": 33.1,
+      "unidade": "%",
+      "referenciaImpressa": "Acima de 18 anos: 35.0 a 45.0",
+      "referenciaMinima": 35.0,
+      "referenciaMaxima": 45.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 665.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "VCM",
+      "nomeImpresso": "VCM",
+      "valorImpresso": "84.4",
+      "operador": "=",
+      "valor": 84.4,
+      "unidade": "fL",
+      "referenciaImpressa": "Acima de 18 anos: 80.0 a 100.0",
+      "referenciaMinima": 80.0,
+      "referenciaMaxima": 100.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 633.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "LEUCOCITOS",
+      "nomeImpresso": "Leucócitos",
+      "valorImpresso": "12960",
+      "operador": "=",
+      "valor": 12960,
+      "unidade": "/mm³",
+      "referenciaImpressa": "Acima de 18 anos: 4000 a 11000",
+      "referenciaMinima": 4000,
+      "referenciaMaxima": 11000,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 601.80,
+        "largura": 27.8,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "PLAQUETAS",
+      "nomeImpresso": "Plaquetas",
+      "valorImpresso": "378000",
+      "operador": "=",
+      "valor": 378000,
+      "unidade": "/mm³",
+      "referenciaImpressa": "Acima de 18 anos: 150000 a 450000",
+      "referenciaMinima": 150000,
+      "referenciaMaxima": 450000,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 569.80,
+        "largura": 33.36,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "GLICOSE",
+      "nomeImpresso": "Glicose",
+      "valorImpresso": "77",
+      "operador": "=",
+      "valor": 77,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "Acima de 18 anos: 70 a 99",
+      "referenciaMinima": 70,
+      "referenciaMaxima": 99,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 537.80,
+        "largura": 11.12,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "COLESTEROL_TOTAL",
+      "nomeImpresso": "Colesterol total",
+      "valorImpresso": "233",
+      "operador": "=",
+      "valor": 233,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "Acima de 18 anos: inferior a 190",
+      "referenciaMinima": null,
+      "referenciaMaxima": 190,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 505.80,
+        "largura": 16.68,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "COLESTEROL_HDL",
+      "nomeImpresso": "Colesterol - HDL",
+      "valorImpresso": "75",
+      "operador": "=",
+      "valor": 75,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "Acima de 18 anos: superior a 40",
+      "referenciaMinima": 40,
+      "referenciaMaxima": null,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 473.80,
+        "largura": 11.12,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "COLESTEROL_LDL",
+      "nomeImpresso": "Colesterol - LDL",
+      "valorImpresso": "146",
+      "operador": "=",
+      "valor": 146,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "Acima de 18 anos: inferior a 130",
+      "referenciaMinima": null,
+      "referenciaMaxima": 130,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 441.80,
+        "largura": 16.68,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "TRIGLICERIDES",
+      "nomeImpresso": "Triglicerídeos",
+      "valorImpresso": "60",
+      "operador": "=",
+      "valor": 60,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "Acima de 18 anos: inferior a 150",
+      "referenciaMinima": null,
+      "referenciaMaxima": 150,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 409.80,
+        "largura": 11.12,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "TSH",
+      "nomeImpresso": "TSH - Hormônio tireoestimulante",
+      "valorImpresso": "2.42",
+      "operador": "=",
+      "valor": 2.42,
+      "unidade": "µUI/mL",
+      "referenciaImpressa": "Acima de 18 anos: 0.40 a 4.50",
+      "referenciaMinima": 0.40,
+      "referenciaMaxima": 4.50,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 377.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    }
+  ]
+}

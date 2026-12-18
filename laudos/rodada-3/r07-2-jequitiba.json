@@ -1,0 +1,157 @@
+{
+  "versao": 1,
+  "arquivo": "r07-2-jequitiba.pdf",
+  "laboratorio": "Jequitibá Exemplo Centro Diagnóstico",
+  "paciente": "Antônia de Exemplo",
+  "nascimento": "1955-08-05",
+  "sexo": "feminino",
+  "dataColeta": "2024-05-19",
+  "dataEmissao": "2024-05-21",
+  "paginas": 1,
+  "itens": [
+    {
+      "codigo": "HEMACIAS",
+      "nomeImpresso": "Hemácias",
+      "valorImpresso": "5.46",
+      "operador": "=",
+      "valor": 5.46,
+      "unidade": "milhões/mm³",
+      "referenciaImpressa": "Acima de 18 anos: 3.90 a 5.00",
+      "referenciaMinima": 3.90,
+      "referenciaMaxima": 5.00,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 729.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "HEMOGLOBINA",
+      "nomeImpresso": "Hemoglobina",
+      "valorImpresso": "14.6",
+      "operador": "=",
+      "valor": 14.6,
+      "unidade": "g/dL",
+      "referenciaImpressa": "Acima de 18 anos: 12.0 a 15.5",
+      "referenciaMinima": 12.0,
+      "referenciaMaxima": 15.5,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 697.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "HEMATOCRITO",
+      "nomeImpresso": "Hematócrito",
+      "valorImpresso": "44.2",
+      "operador": "=",
+      "valor": 44.2,
+      "unidade": "%",
+      "referenciaImpressa": "Acima de 18 anos: 35.0 a 45.0",
+      "referenciaMinima": 35.0,
+      "referenciaMaxima": 45.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 665.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "VCM",
+      "nomeImpresso": "VCM",
+      "valorImpresso": "81.0",
+      "operador": "=",
+      "valor": 81.0,
+      "unidade": "fL",
+      "referenciaImpressa": "Acima de 18 anos: 80.0 a 100.0",
+      "referenciaMinima": 80.0,
+      "referenciaMaxima": 100.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 633.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "LEUCOCITOS",
+      "nomeImpresso": "Leucócitos",
+      "valorImpresso": "11020",
+      "operador": "=",
+      "valor": 11020,
+      "unidade": "/mm³",
+      "referenciaImpressa": "Acima de 18 anos: 4000 a 11000",
+      "referenciaMinima": 4000,
+      "referenciaMaxima": 11000,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 601.80,
+        "largura": 27.8,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "PLAQUETAS",
+      "nomeImpresso": "Plaquetas",
+      "valorImpresso": "214000",
+      "operador": "=",
+      "valor": 214000,
+      "unidade": "/mm³",
+      "referenciaImpressa": "Acima de 18 anos: 150000 a 450000",
+      "referenciaMinima": 150000,
+      "referenciaMaxima": 450000,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 569.80,
+        "largura": 33.36,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "GLICOSE",
+      "nomeImpresso": "Glicose",
+      "valorImpresso": "74",
+      "operador": "=",
+      "valor": 74,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "Acima de 18 anos: 70 a 99",
+      "referenciaMinima": 70,
+      "referenciaMaxima": 99,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 537.80,
+        "largura": 11.12,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "TSH",
+      "nomeImpresso": "TSH - Hormônio tireoestimulante",
+      "valorImpresso": "2.83",
+      "operador": "=",
+      "valor": 2.83,
+      "unidade": "µUI/mL",
+      "referenciaImpressa": "Acima de 18 anos: 0.40 a 4.50",
+      "referenciaMinima": 0.40,
+      "referenciaMaxima": 4.50,
+      "pagina": 1,
+      "caixa": {
+        "x": 250,
+        "y": 505.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    }
+  ]
+}
