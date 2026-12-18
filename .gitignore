@@ -1,0 +1,10 @@
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Documento de saúde não entra no repositório. A única exceção é a pasta de laudos gerados.
+*.pdf
+*.dcm
+!laudos/*.pdf
