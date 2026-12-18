@@ -5,12 +5,14 @@ namespace FioClinico.Leitura;
 
 /// <summary>
 /// Lê um laudo em PDF com texto, por regras e sem IA. Não sabe de que laboratório o laudo é: procura nomes
-/// de exames conhecidos e, perto de cada um, o resultado, a unidade e a referência.
+/// de exames conhecidos e, perto de cada um, o resultado, a unidade e a referência. O que parece resultado
+/// e não foi lido volta em <see cref="LaudoLido.NaoLidos"/>, para a pessoa saber que falta alguma coisa.
 /// </summary>
 public static class Leitor
 {
-    // Até onde abaixo do nome um resultado ou uma referência ainda pertence ao exame, em alturas de letra.
-    private const double AlcanceAbaixo = 2.6;
+    // Um exame pode ocupar várias linhas, desde que sejam próximas umas das outras.
+    private const double VaoEntreLinhas = 2.0;
+    private const int MaximoDeLinhas = 9;
 
     public static LaudoLido Ler(byte[] pdf)
     {
@@ -26,21 +28,59 @@ public static class Leitor
         }
 
         var texto = string.Join('\n', paginas.SelectMany(p => p).Select(l => l.Trecho.Normal));
-        var sexo = Padroes.Sexo(texto);
-        var itens = paginas.SelectMany((linhas, i) => LerPagina(linhas, i + 1, sexo)).ToList();
-        return new(texto.Length > 0, Padroes.DataDeColeta(texto), Padroes.DataDeEmissao(texto), Padroes.DataDeNascimento(texto),
-            sexo, DuvidarDeRepetidos(itens));
+        var (sexo, coleta) = (Padroes.Sexo(texto), Padroes.DataDeColeta(texto));
+        var lidas = paginas.Select((linhas, i) => LerPagina(linhas, i + 1, sexo, coleta)).ToList();
+        var itens = DuvidarDeRepetidos([.. lidas.SelectMany(p => p.Itens)]);
+
+        // O nome do exame também aparece em título de seção. Só falta de verdade se não foi lido em lugar nenhum.
+        var codigos = itens.Select(i => i.Codigo).ToHashSet();
+        var naoLidos = lidas.SelectMany(p => p.NaoLidos).Where(n => n.Codigo is null || !codigos.Contains(n.Codigo)).ToList();
+        return new(texto.Length > 0, coleta, Padroes.DataDeEmissao(texto), Padroes.DataDeNascimento(texto), sexo, itens, naoLidos);
     }
 
     private sealed record NomeAchado(int Linha, double Esquerda, double Direita, string Codigo, string Nome);
 
-    private static IEnumerable<ItemLido> LerPagina(List<Linha> linhas, int pagina, string? sexo)
+    private sealed record Candidato(Match Numero, Group? Unidade, Posicao Posicao, TipoDeColuna Coluna)
     {
+        public bool ELimite => Numero.Groups["menor"].Success || Numero.Groups["maior"].Success;
+    }
+
+    private static (List<ItemLido> Itens, List<NaoLido> NaoLidos) LerPagina(List<Linha> linhas, int pagina, string? sexo, DateOnly? coleta)
+    {
+        var cabecalhos = new Cabecalho?[linhas.Count];
+        var vigente = new Cabecalho?[linhas.Count];
+        for (var i = 0; i < linhas.Count; i++)
+        {
+            cabecalhos[i] = Cabecalho.De(linhas[i].Trecho, coleta);
+            vigente[i] = cabecalhos[i] ?? (i > 0 ? vigente[i - 1] : null);
+        }
+
         var nomes = linhas.SelectMany(NomesNa).ToList();
+        var itens = new List<ItemLido>();
+        var naoLidos = new List<NaoLido>();
+        var usadas = new HashSet<int>();
         foreach (var nome in nomes)
         {
-            if (LerItem(Redondeza(linhas, nomes, nome), nome, pagina, sexo) is { } item) yield return item;
+            var trechos = Redondeza(linhas, cabecalhos, nomes, nome);
+            if (LerItem(trechos, vigente[nome.Linha], nome, pagina, sexo) is var (item, ate))
+            {
+                itens.Add(item);
+                for (var i = 0; i <= ate; i++) usadas.Add(nome.Linha + i);
+            }
+            else
+            {
+                naoLidos.Add(new(nome.Nome, pagina, "achei o nome do exame, mas não o resultado", nome.Codigo));
+                usadas.Add(nome.Linha);
+            }
         }
+
+        for (var i = 0; i < linhas.Count; i++)
+        {
+            if (!usadas.Contains(i) && cabecalhos[i] is null && PareceResultado(linhas[i].Trecho.Normal))
+                naoLidos.Add(new(linhas[i].Trecho.Original.Replace('\t', ' '), pagina, "parece um resultado, mas não reconheci o exame", null));
+        }
+
+        return (itens, naoLidos);
     }
 
     private static IEnumerable<NomeAchado> NomesNa(Linha linha, int indice)
@@ -56,139 +96,129 @@ public static class Leitor
         }
     }
 
-    /// <summary>O resto da linha do nome e as linhas logo abaixo, até aparecer outro exame.</summary>
-    private static Trecho Redondeza(List<Linha> linhas, List<NomeAchado> nomes, NomeAchado nome)
+    /// <summary>O resto da linha do nome e as linhas logo abaixo, até começar outro exame ou outra tabela.</summary>
+    private static List<Trecho> Redondeza(List<Linha> linhas, Cabecalho?[] cabecalhos, List<NomeAchado> nomes, NomeAchado nome)
     {
-        var inicio = linhas[nome.Linha];
-        var daLinha = inicio.Entre(nome.Esquerda, nome.Direita);
-        var trecho = new Trecho();
-        Copiar(daLinha, nome.Nome.Length, trecho);
-
-        for (var i = nome.Linha + 1; i < linhas.Count; i++)
+        var trechos = new List<Trecho> { linhas[nome.Linha].Entre(nome.Esquerda, nome.Direita).APartirDe(nome.Nome.Length) };
+        var resultados = Contar(trechos[0]);
+        for (var i = nome.Linha + 1; i < linhas.Count && trechos.Count < MaximoDeLinhas; i++)
         {
-            var linha = linhas[i];
-            var outroExame = nomes.Any(n => n.Linha == i && n.Esquerda >= nome.Esquerda - 1 && n.Esquerda < nome.Direita);
-            if (outroExame || inicio.Base - linha.Base > inicio.Altura * AlcanceAbaixo) break;
-            trecho.Acrescentar("\n", null);
-            Copiar(linha.Entre(nome.Esquerda - 1, nome.Direita), 0, trecho);
+            var (linha, anterior) = (linhas[i], linhas[i - 1]);
+            if (anterior.Base - linha.Base > Math.Max(anterior.Altura, linha.Altura) * VaoEntreLinhas) break;
+            if (cabecalhos[i] is not null || nomes.Any(n => n.Linha == i && n.Esquerda >= nome.Esquerda - 1 && n.Esquerda < nome.Direita)) break;
+
+            var trecho = linha.Entre(nome.Esquerda - 1, nome.Direita);
+            resultados += Contar(trecho);
+            if (resultados > 1 || PareceResultado(trecho.Normal)) break;
+            trechos.Add(trecho);
         }
 
-        return trecho;
+        return trechos;
+
+        // Um segundo "Resultado" já é de outro exame, que a leitura não reconheceu pelo nome.
+        static int Contar(Trecho trecho) => Padroes.RotuloDeResultado.Count(trecho.Normal);
     }
 
-    private static void Copiar(Trecho origem, int inicio, Trecho destino)
+    private static (ItemLido Item, int UltimaLinha)? LerItem(
+        List<Trecho> trechos, Cabecalho? cabecalho, NomeAchado nome, int pagina, string? sexo)
     {
-        for (var i = inicio; i < origem.Tamanho; i++) destino.Acrescentar(origem.Original[i].ToString(), origem.LetraEm(i));
+        for (var linha = 0; linha < trechos.Count; linha++)
+        {
+            var candidatos = Candidatos(trechos[linha], cabecalho, linha == 0);
+            if (candidatos.Count == 0) continue;
+
+            var trecho = trechos[linha];
+            var duvidas = new List<string>();
+            var escolhido = Escolher(candidatos, nome.Codigo, duvidas);
+            var numero = escolhido.Numero;
+
+            var unidade = escolhido.Unidade is { } aoLado
+                ? trecho.Original.Substring(aoLado.Index, aoLado.Length)
+                : UnidadeEmOutroLugar(trechos, nome.Codigo);
+            if (unidade is null) duvidas.Add("não achei a unidade");
+            else if (!Vocabulario.UnidadeCombina(nome.Codigo, Normalizacao.Normalizar(unidade))) duvidas.Add("a unidade não é comum para este exame");
+
+            var fim = escolhido.Unidade is { } u ? u.Index + u.Length : numero.Index + numero.Length;
+            var referencia = Referencia.Procurar(trechos, linha, fim, sexo);
+            if (referencia is null) duvidas.Add("não achei o valor de referência");
+            else if (referencia.Minimo is null && referencia.Maximo is null) duvidas.Add("não entendi o valor de referência");
+            else if (referencia.Minimo > referencia.Maximo) duvidas.Add("os limites da referência estão invertidos");
+            if (referencia is { VariasFaixas: true }) duvidas.Add("a referência tem mais de uma faixa");
+
+            var operador = numero.Groups["menor"].Success ? "<" : numero.Groups["maior"].Success ? ">" : "=";
+            var item = new ItemLido(nome.Codigo, nome.Nome, trecho.Original.Substring(numero.Index, numero.Length), operador,
+                Padroes.Converter(numero.Groups["numero"].Value), unidade, referencia?.Texto, referencia?.Minimo, referencia?.Maximo,
+                pagina, escolhido.Posicao, duvidas.Count == 0 ? Confianca.Alta : Confianca.Baixa, duvidas);
+            return (item, Math.Max(linha, referencia?.UltimaLinha ?? 0));
+        }
+
+        return null;
     }
 
-    private static ItemLido? LerItem(Trecho trecho, NomeAchado nome, int pagina, string? sexo)
+    /// <summary>Os números da linha que podem ser o resultado: nem referência, nem resultado anterior.</summary>
+    private static List<Candidato> Candidatos(Trecho trecho, Cabecalho? cabecalho, bool linhaDoNome)
     {
-        if (EscolherResultado(trecho.Normal) is not { } resultado) return null;
-
-        var (valor, unidade) = resultado;
-        var duvidas = new List<string>();
-        var fim = valor.Index + valor.Length;
-        string? unidadeImpressa = null;
-        if (unidade is null)
+        var texto = trecho.Normal;
+        var candidatos = new List<Candidato>();
+        foreach (var numero in NumerosSoltos(texto))
         {
-            duvidas.Add("não achei a unidade ao lado do valor");
-        }
-        else
-        {
-            unidadeImpressa = trecho.Original.Substring(unidade.Index, unidade.Length);
-            fim = unidade.Index + unidade.Length;
-            if (!Vocabulario.UnidadeCombina(nome.Codigo, unidade.Value)) duvidas.Add("a unidade não é comum para este exame");
+            var antes = texto[..numero.Index];
+            if (Padroes.RotuloDeReferencia.IsMatch(antes)) continue;
+            // Abaixo do nome, o número precisa abrir a linha ou vir depois de "Resultado".
+            if (!linhaDoNome && !Padroes.AntesDeResultado.IsMatch(antes)) continue;
+
+            var posicao = trecho.PosicaoDe(numero.Index, numero.Length);
+            var coluna = linhaDoNome && cabecalho is not null ? cabecalho.ColunaDe(posicao) : TipoDeColuna.Outra;
+            if (coluna is TipoDeColuna.Anterior or TipoDeColuna.Referencia) continue;
+
+            var candidato = new Candidato(numero, UnidadeDepois(texto, numero), posicao, coluna);
+            // "201 ... inferior a 190 mg/dL": o limite que vem depois de um número é a referência.
+            if (candidato.ELimite && candidatos.Count > 0) continue;
+            candidatos.Add(candidato);
         }
 
-        var (referencia, minimo, maximo) = LerReferencia(trecho, fim, sexo);
-        if (minimo is null && maximo is null)
-            duvidas.Add(referencia is null ? "não achei o valor de referência" : "não entendi o valor de referência");
-        if (minimo > maximo) duvidas.Add("os limites da referência estão invertidos");
-
-        var operador = valor.Groups["menor"].Success ? "<" : valor.Groups["maior"].Success ? ">" : "=";
-        return new(nome.Codigo, nome.Nome, trecho.Original.Substring(valor.Index, valor.Length), operador,
-            Padroes.Converter(valor.Groups["numero"].Value), unidadeImpressa, referencia, minimo, maximo, pagina,
-            trecho.PosicaoDe(valor.Index, valor.Length), duvidas.Count == 0 ? Confianca.Alta : Confianca.Baixa, duvidas);
+        return candidatos;
     }
 
-    /// <summary>
-    /// O resultado é o primeiro número com unidade ao lado. Ficam de fora a faixa de referência e o número
-    /// seguido de data entre parênteses, que é o resultado de um exame anterior.
-    /// </summary>
-    private static (Match Valor, Group? Unidade)? EscolherResultado(string texto)
+    private static Candidato Escolher(List<Candidato> candidatos, string codigo, List<string> duvidas)
+    {
+        var combinam = candidatos.Where(c => c.Unidade is not null && Vocabulario.UnidadeCombina(codigo, c.Unidade.Value)).ToList();
+        if (combinam.Count == 0) combinam = [.. candidatos.Where(c => c.Coluna == TipoDeColuna.Atual)];
+        if (combinam.Count == 0) combinam = candidatos;
+        if (combinam.Count > 1) duvidas.Add("há mais de um número que pode ser o resultado");
+        return combinam[0];
+    }
+
+    /// <summary>Unidade junto do nome, numa coluna própria ou no fim da referência. Só vale se não houver outra diferente.</summary>
+    private static string? UnidadeEmOutroLugar(List<Trecho> trechos, string codigo)
+    {
+        var achadas = trechos
+            .SelectMany(t => Padroes.UnidadeSolta.Matches(t.Normal).Select(m => m.Groups["unidade"])
+                .Where(g => Vocabulario.UnidadeCombina(codigo, g.Value))
+                .Select(g => (Normal: g.Value, Original: t.Original.Substring(g.Index, g.Length))))
+            .ToList();
+        return achadas.Select(a => a.Normal).Distinct().Count() == 1 ? achadas[0].Original : null;
+    }
+
+    private static IEnumerable<Match> NumerosSoltos(string texto)
     {
         var intervalos = Padroes.Intervalo.Matches(texto);
-        (Match, Group?)? semUnidade = null;
-        foreach (Match valor in Padroes.Valor.Matches(texto))
-        {
-            var fim = valor.Index + valor.Length;
-            if (intervalos.Any(i => valor.Index < i.Index + i.Length && i.Index < fim)) continue;
-            if (Padroes.DataEntreParenteses.IsMatch(texto, fim) || DepoisDeReferencia(texto, valor.Index)) continue;
-
-            var unidade = Padroes.UnidadeLogoDepois.Match(texto, fim);
-            if (unidade.Success) return (valor, unidade.Groups["unidade"]);
-            semUnidade ??= (valor, null);
-        }
-
-        return semUnidade;
+        return Padroes.Valor.Matches(texto).Where(n =>
+            !intervalos.Any(i => n.Index < i.Index + i.Length && i.Index < n.Index + n.Length)
+            && !Padroes.DataEntreParenteses.IsMatch(texto, n.Index + n.Length));
     }
 
-    private static bool DepoisDeReferencia(string texto, int indice)
+    private static Group? UnidadeDepois(string texto, Match numero) =>
+        Padroes.UnidadeLogoDepois.Match(texto, numero.Index + numero.Length) is { Success: true } m ? m.Groups["unidade"] : null;
+
+    /// <summary>Linha que começa com um nome e traz número com unidade ou com faixa de referência.</summary>
+    private static bool PareceResultado(string texto)
     {
-        var inicioDaLinha = texto.LastIndexOf('\n', Math.Max(indice - 1, 0)) + 1;
-        return Padroes.RotuloDeReferencia.IsMatch(texto[inicioDaLinha..indice]);
-    }
-
-    private static (string? Texto, decimal? Minimo, decimal? Maximo) LerReferencia(Trecho trecho, int depoisDe, string? sexo)
-    {
-        var resto = trecho.Normal[depoisDe..];
-        int inicio, tamanho;
-        if (Padroes.RotuloDeReferencia.Match(resto) is { Success: true } rotulo)
-        {
-            inicio = rotulo.Index + rotulo.Length;
-            var fimDaLinha = resto.IndexOf('\n', inicio);
-            tamanho = (fimDaLinha < 0 ? resto.Length : fimDaLinha) - inicio;
-        }
-        else if (PrimeiraFaixa(resto) is { } faixa)
-        {
-            (inicio, tamanho) = (faixa.Index, faixa.Length);
-        }
-        else
-        {
-            return (null, null, null);
-        }
-
-        var impressa = trecho.Original.Substring(depoisDe + inicio, tamanho).Trim();
-        var (minimo, maximo) = Limites(resto.Substring(inicio, tamanho), sexo);
-        return (impressa, minimo, maximo);
-    }
-
-    private static (decimal?, decimal?) Limites(string referencia, string? sexo)
-    {
-        var mulheres = Padroes.Mulheres.Match(referencia);
-        var homens = Padroes.Homens.Match(referencia);
-        if (mulheres.Success || homens.Success)
-        {
-            var (meu, outro) = sexo switch
-            {
-                "feminino" => (mulheres, homens),
-                "masculino" => (homens, mulheres),
-                _ => (Match.Empty, Match.Empty),
-            };
-            if (!meu.Success) return (null, null);
-            var fim = outro.Success && outro.Index > meu.Index ? outro.Index : referencia.Length;
-            referencia = referencia[meu.Index..fim];
-        }
-
-        return PrimeiraFaixa(referencia) is { } faixa ? (Numero(faixa, "min"), Numero(faixa, "max")) : (null, null);
-
-        static decimal? Numero(Match m, string grupo) => m.Groups[grupo].Success ? Padroes.Converter(m.Groups[grupo].Value) : null;
-    }
-
-    private static Match? PrimeiraFaixa(string texto)
-    {
-        if (Padroes.Intervalo.Match(texto) is { Success: true } intervalo) return intervalo;
-        return Padroes.Limite.Match(texto) is { Success: true } limite ? limite : null;
+        if (Padroes.LinhaDeApoio.IsMatch(texto)) return false;
+        var numero = NumerosSoltos(texto).FirstOrDefault(n => !n.Groups["menor"].Success && !n.Groups["maior"].Success
+            && !Padroes.RotuloDeReferencia.IsMatch(texto[..n.Index]));
+        if (numero is null || !texto[..numero.Index].Any(char.IsLetter) || Padroes.AntesDeResultado.IsMatch(texto[..numero.Index])) return false;
+        return UnidadeDepois(texto, numero) is not null || Referencia.PrimeiraFaixa(texto[(numero.Index + numero.Length)..]) is not null;
     }
 
     private static List<ItemLido> DuvidarDeRepetidos(List<ItemLido> itens)

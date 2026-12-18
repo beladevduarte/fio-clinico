@@ -62,12 +62,13 @@ static string Tabela(IEnumerable<Placar> placares)
 {
     var linhas = new List<string>
     {
-        "| Formato | Exames | Não encontrados | Valor | Unidade | Referência | Posição | Erros com aviso | Erros sem aviso |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Formato | Exames | Valor | Unidade | Referência | Posição | Não encontrados | Errados | Sem aviso | Avisos à toa |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     };
     linhas.AddRange(placares.Select(p =>
-        $"| {p.Formato} | {p.Exames} | {p.Exames - p.Achados} | {Porcento(p.Valor, p.Exames)} | {Porcento(p.Unidade, p.Exames)} | " +
-        $"{Porcento(p.Referencia, p.Exames)} | {Porcento(p.Posicao, p.Exames)} | {p.ErrosComAviso} | {p.ErrosSemAviso} |"));
+        $"| {p.Formato} | {p.Exames} | {Porcento(p.Valor, p.Exames)} | {Porcento(p.Unidade, p.Exames)} | " +
+        $"{Porcento(p.Referencia, p.Exames)} | {Porcento(p.Posicao, p.Exames)} | {p.Exames - p.Achados} | " +
+        $"{p.ErrosComAviso + p.ErrosSemAviso} | {p.ErrosSemAviso + p.FaltasSemAviso} | {p.AvisosAToa} |"));
     return string.Join('\n', linhas);
 }
 
