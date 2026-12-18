@@ -64,6 +64,20 @@ Para medir de novo e atualizar a tabela:
 dotnet run --project src/FioClinico.Medicao -- README.md
 ```
 
+## Testar com os seus laudos, sem tirá-los da sua máquina
+
+Coloque os PDFs numa pasta fora do repositório e rode:
+
+```bash
+dotnet run --project src/FioClinico.Conferencia -- "caminho/da/pasta"
+```
+
+O comando não usa a rede e não grava nada. Ele mostra só contagens: quantos resultados leu, quantos ficaram em dúvida e por quê, quantas linhas não entendeu. Nome de arquivo, de pessoa e de exame, datas e valores não aparecem, então esse resumo pode ir numa issue.
+
+Para comparar com o PDF, `--ver 1` mostra na tela o que foi lido no laudo 1. **Essa saída tem dados pessoais e não deve ser copiada para lugar nenhum.**
+
+As contagens não dizem se um valor está certo. Isso só a comparação com o PDF mostra.
+
 ## Os laudos
 
 A pasta [`laudos/`](laudos) tem 50 PDFs, cada um com um JSON do que uma leitura perfeita devolveria. São 10 pessoas inventadas, cada uma com um laudo em cinco laboratórios inventados. Cada formato traz uma dificuldade diferente:
