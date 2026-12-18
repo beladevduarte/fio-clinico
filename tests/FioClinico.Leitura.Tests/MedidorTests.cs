@@ -52,6 +52,25 @@ public class MedidorTests
         Assert.Equal(1, Medidor.Medir(Certo, lido with { Itens = [.. lido.Itens, lido.Itens[0]] }).ErrosSemAviso);
     }
 
+    [Fact]
+    public void Falta_so_conta_como_avisada_se_o_aviso_for_daquele_exame()
+    {
+        var lido = Perfeita();
+        var falta = lido with { Itens = [.. lido.Itens.Skip(1)] };
+        var certo = new NaoLido("x", 1, "x", lido.Itens[0].Codigo);
+        var outro = new NaoLido("Outro exame 999 mg/dL", 1, "x", null);
+
+        Assert.Equal((1, 0), Contar(falta));
+        Assert.Equal((0, 0), Contar(falta with { NaoLidos = [certo] }));
+        Assert.Equal((1, 1), Contar(falta with { NaoLidos = [outro] }));
+
+        static (int, int) Contar(LaudoLido l) => Medidor.Medir(Certo, l) is var p ? (p.FaltasSemAviso, p.AvisosAToa) : default;
+    }
+
+    [Fact]
+    public void Duvida_sobre_leitura_certa_e_aviso_a_toa() =>
+        Assert.Equal(1, Medidor.Medir(Certo, Trocar(i => i with { Confianca = Confianca.Baixa })).AvisosAToa);
+
     private static LaudoLido Trocar(Func<ItemLido, ItemLido> troca)
     {
         var lido = Perfeita();
@@ -61,5 +80,5 @@ public class MedidorTests
     private static LaudoLido Perfeita() => new(true, Certo.DataColeta, Certo.DataEmissao, Certo.Nascimento, Certo.Sexo,
         [.. Certo.Itens.Select(i => new ItemLido(i.Codigo, i.NomeImpresso, i.ValorImpresso, i.Operador, i.Valor, i.Unidade,
             i.ReferenciaImpressa, i.ReferenciaMinima, i.ReferenciaMaxima, i.Pagina,
-            new((double)i.Caixa.X, (double)i.Caixa.Y, (double)i.Caixa.Largura, (double)i.Caixa.Altura), Confianca.Alta, []))]);
+            new((double)i.Caixa.X, (double)i.Caixa.Y, (double)i.Caixa.Largura, (double)i.Caixa.Altura), Confianca.Alta, []))], []);
 }

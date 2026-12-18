@@ -12,7 +12,12 @@ public sealed record LaudoLido(
     DateOnly? DataEmissao,
     DateOnly? Nascimento,
     string? Sexo,
-    IReadOnlyList<ItemLido> Itens);
+    IReadOnlyList<ItemLido> Itens,
+    IReadOnlyList<NaoLido> NaoLidos);
+
+/// <summary>Algo que parece um resultado e a leitura não conseguiu aproveitar.</summary>
+/// <param name="Codigo">Preenchido quando o exame foi reconhecido e só faltou o resultado.</param>
+public sealed record NaoLido(string Texto, int Pagina, string Motivo, string? Codigo);
 
 /// <summary>Um resultado sugerido pela leitura. Só vira dado depois que a pessoa confirma.</summary>
 /// <param name="Operador">"=", "&lt;" ou "&gt;".</param>

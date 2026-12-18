@@ -9,7 +9,7 @@ namespace FioClinico.Laudos.Tests;
 /// </summary>
 public class LeituraDoPdfTests
 {
-    private static readonly IReadOnlyList<Laudo> Todos = [.. Gerador.Laudos(), .. Gerador.Ineditos()];
+    private static readonly IReadOnlyList<Laudo> Todos = [.. Gerador.Rodadas.SelectMany(Gerador.LaudosDe)];
 
     public static TheoryData<string> Ids() => new(Todos.Select(l => l.Id));
 

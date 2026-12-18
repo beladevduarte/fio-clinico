@@ -28,6 +28,13 @@ internal sealed class Trecho
         for (var i = 0; i < texto.Length; i++) _letras.Add(letra);
     }
 
+    public Trecho APartirDe(int inicio)
+    {
+        var resto = new Trecho();
+        for (var i = inicio; i < Tamanho; i++) resto.Acrescentar(_original[i].ToString(), _letras[i]);
+        return resto;
+    }
+
     public Posicao PosicaoDe(int inicio, int tamanho)
     {
         var letras = _letras.Skip(inicio).Take(tamanho).OfType<Letter>().ToList();

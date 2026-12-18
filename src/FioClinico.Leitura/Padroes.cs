@@ -8,27 +8,48 @@ internal static class Padroes
 {
     private const RegexOptions Opcoes = RegexOptions.Compiled | RegexOptions.CultureInvariant;
 
-    // Não aceita pedaço de data nem de número maior.
-    private const string Numero = @"(?<![\d/]|\d[.,])(?:\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?|\d+\.\d+)(?!\d|/\d|[.,]\d)";
+    // Não aceita pedaço de data, de número maior nem de unidade, como o 10 de "10³".
+    private const string Numero = @"(?<![\w/]|\d[.,])(?:\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?|\d+\.\d+)(?!\d|/\d|[.,]\d|[³⁶^])";
     private const string MenorQue = @"<=?|inferior a|menor que|abaixo de|ate";
     private const string MaiorQue = @">=?|superior a|maior que|acima de";
 
-    public static readonly Regex Valor = new($@"(?:(?<menor>{MenorQue})\s*|(?<maior>{MaiorQue})\s*)?(?<numero>{Numero})", Opcoes);
+    public static readonly Regex Valor = new($@"(?:(?<menor>{MenorQue}) *|(?<maior>{MaiorQue}) *)?(?<numero>{Numero})", Opcoes);
 
     public static readonly Regex UnidadeLogoDepois = new($@"\G\s?{Vocabulario.Unidade}", Opcoes);
 
+    public static readonly Regex UnidadeSolta = new($@"(?<![\w/³]){Vocabulario.Unidade}", Opcoes);
+
+    public static readonly Regex RotuloDeResultado = new(@"\bresultado\b(?! anterior)", Opcoes);
+
+    /// <summary>O que pode vir antes do resultado quando ele não está na linha do nome.</summary>
+    public static readonly Regex AntesDeResultado = new(@"(?:^|\b(?:resultado|valor|atual|obtido|encontrado))[\s:.]*$", Opcoes);
+
+    public static readonly Regex AntesDeFaixa = new(@"^[\s(\[]*(?:[a-z ]+:?)?\s*$", Opcoes);
+
+    /// <summary>Observação, método e histórico trazem números que não são resultado.</summary>
+    public static readonly Regex LinhaDeApoio = new(@"^\s*(?:nota|obs|observac|metodo|material|valor(?:es)? |referencia|desejavel|fonte)|\banterior(?:es)?\b", Opcoes);
+
     public static readonly Regex DataEntreParenteses = new(@"\G\s*\(\s*\d{1,2}/\d{1,2}/\d{2,4}", Opcoes);
 
+    public static readonly Regex ResultadoComData = new(@"[^\t\n]*\(\s*\d{1,2}/\d{1,2}/\d{2,4}\s*\)", Opcoes);
+
     /// <summary>"4,00 a 11,00", "de 4,00 até 11,00", "4,00 - 11,00" ou um limite só.</summary>
-    public static readonly Regex Intervalo = new($@"(?:de )?(?<min>{Numero})\s*(?:a|ate|-)\s*(?<max>{Numero})", Opcoes);
+    public static readonly Regex Intervalo = new($@"(?:de )?(?<min>{Numero}) *(?:a|ate|-) *(?<max>{Numero})", Opcoes);
 
     public static readonly Regex Limite = new(
-        $@"(?:{MenorQue})\s*(?<max>{Numero})|(?:{MaiorQue})\s*(?<min>{Numero})", Opcoes);
+        $@"(?:{MenorQue}) *(?<max>{Numero})|(?:{MaiorQue}) *(?<min>{Numero})", Opcoes);
 
     public static readonly Regex RotuloDeReferencia = new(@"(?:valor(?:es)? de )?(?:referencia|ref\.)\s*:?\s*", Opcoes);
 
     public static readonly Regex Mulheres = new(@"\b(?:mulher(?:es)?|feminino)\b", Opcoes);
     public static readonly Regex Homens = new(@"\b(?:homem|homens|masculino)\b", Opcoes);
+
+    /// <summary>"H:", "M:" ou "F:" no lugar da palavra. O M é de mulher ao lado de H e de masculino ao lado de F.</summary>
+    public static readonly Regex LetraDeSexo = new(@"(?<![a-z])(?<letra>[hmf]) *:", Opcoes);
+
+    /// <summary>"Acima de 18 anos" e "de 18 a 60 anos" dizem de quem é a faixa, não são a faixa.</summary>
+    public static readonly Regex Idade = new(
+        $@"(?:(?:{MenorQue}|{MaiorQue}|a partir de|de) *)?\d{{1,3}}(?: *(?:a|ate|-|e) *\d{{1,3}})? *(?:anos?|meses|mes)\b", Opcoes);
 
     private static readonly string[] Meses =
     [
@@ -39,8 +60,9 @@ internal static class Padroes
     private static readonly string Data =
         $@"(?:(?<dia>\d{{1,2}})/(?<mes>\d{{1,2}})/(?<ano>\d{{4}}|\d{{2}})(?!\d)|(?<dia>\d{{1,2}})º? de (?<nomeDoMes>{string.Join('|', Meses)}) de (?<ano>\d{{4}}))";
 
+    private static readonly Regex SoData = new(Data, Opcoes);
     private static readonly Regex Coleta = Rotulada("colet|colhid");
-    private static readonly Regex Emissao = Rotulada("emiss|emitid|liberad");
+    private static readonly Regex Emissao = Rotulada("emiss|emitid|libera");
     private static readonly Regex Nascimento = Rotulada("nasc");
     private static readonly Regex SexoEscrito = new(@"\b(?<sexo>feminino|masculino)\b|\bsexo\s*:?\s*(?<sexo>[fm])\b", Opcoes);
 
@@ -63,6 +85,8 @@ internal static class Padroes
     }
 
     private static Regex Rotulada(string rotulo) => new($@"(?:{rotulo})[^\d]{{0,30}}{Data}", Opcoes);
+
+    public static DateOnly? LerData(string texto) => DataEm(SoData, texto);
 
     private static DateOnly? DataEm(Regex regex, string texto)
     {

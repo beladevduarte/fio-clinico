@@ -9,7 +9,7 @@ Não dá diagnóstico, não interpreta resultados e não substitui atendimento m
 | Etapa | Situação |
 | --- | --- |
 | Laudos fictícios com gabarito | Pronto |
-| Leitura dos laudos, com acerto medido por campo | Pronta para os formatos conhecidos, insuficiente nos inéditos |
+| Leitura dos laudos, com acerto medido por campo | Em andamento: 87,6% no primeiro contato com formatos novos, meta de 95% |
 | API, banco e revisão dos valores lidos | Planejado |
 | Linha do tempo, pedidos pendentes e resumo para a consulta | Planejado |
 
@@ -17,43 +17,48 @@ O projeto começa pelos laudos porque, sem gabarito, não há como saber se a le
 
 ## Quanto a leitura acerta
 
-O leitor usa regras, sem IA: procura nomes de exames conhecidos e, perto de cada um, o resultado, a unidade e a referência. Ele não sabe de que laboratório o laudo é e não usa nada do gerador. Quando algo não fecha, marca o valor como duvidoso e diz o motivo. Nenhum valor deve virar dado sem uma pessoa confirmar.
+O leitor usa regras, sem IA: procura nomes de exames conhecidos e, perto de cada um, o resultado, a unidade e a referência. Ele não sabe de que laboratório o laudo é e não usa nada do gerador. Quando algo não fecha, marca o valor como duvidoso e diz o motivo. Quando acha um exame sem resultado, ou uma linha com cara de resultado de um exame que não conhece, avisa também. Nenhum valor deve virar dado sem uma pessoa confirmar.
 
-**Formatos conhecidos**, que existiam enquanto o leitor era escrito:
+### Com formatos que o leitor nunca viu
 
-<!-- conhecidos:inicio -->
-| Formato | Exames | Não encontrados | Valor | Unidade | Referência | Posição | Erros com aviso | Erros sem aviso |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `aurora` | 102 | 0 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 |
-| `baoba` | 113 | 0 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 |
-| `cais` | 105 | 0 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 |
-| `duna` | 113 | 0 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 |
-| `estuario` | 104 | 0 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 |
-| **Total** | 537 | 0 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 |
-<!-- conhecidos:fim -->
+É a medida que importa, porque é a situação de quem recebe um laudo de um laboratório novo. A cada rodada, o leitor é congelado em commit, três formatos novos são criados e a primeira medição é registrada antes de qualquer ajuste:
 
-**Formatos inéditos**, criados depois que o leitor ficou pronto. O leitor não foi ajustado a eles:
+| Primeiro contato | Exames | Valor | Unidade | Referência | Não encontrados | Falhas sem aviso |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Rodada 2: `foz`, `garoa`, `mangue` | 326 | 42,6% | 6,1% | 55,8% | 124 | 124 |
+| Rodada 3: `horizonte`, `itapua`, `jequitiba` | 291 | 87,6% | 87,6% | 65,9% | 36 | 49 |
 
-<!-- ineditos:inicio -->
-| Formato | Exames | Não encontrados | Valor | Unidade | Referência | Posição | Erros com aviso | Erros sem aviso |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `foz` | 111 | 111 | 0,0% | 0,0% | 0,0% | 0,0% | 0 | 0 |
-| `garoa` | 98 | 0 | 35,7% | 20,4% | 79,5% | 34,6% | 98 | 0 |
-| `mangue` | 117 | 13 | 88,8% | 0,0% | 88,8% | 88,8% | 104 | 0 |
-| **Total** | 326 | 124 | 42,6% | 6,1% | 55,8% | 42,3% | 202 | 0 |
-<!-- ineditos:fim -->
+A meta é 95% em valor e unidade, sem nenhuma falha calada. **Ainda não foi atingida.** Quem criou os formatos também escreveu o leitor, então um laudo real pode ser mais difícil do que esses números sugerem.
 
-A segunda tabela é a que mais se parece com receber o laudo de um laboratório novo. A primeira mostra só que as regras funcionam onde foram pensadas. Os inéditos têm autoria igual à do leitor, então um laudo real ainda pode ser mais difícil.
+O que cada rodada ensinou:
 
-O que falhou nos inéditos:
+- **Rodada 2.** O leitor desistia quando o resultado ficava algumas linhas abaixo do nome, pegava o valor antigo quando a coluna anterior vinha primeiro e só procurava a unidade ao lado do número. Exame não encontrado sumia sem aviso.
+- **Rodada 3.** Em "H: / M:", o M é de mulheres, e o leitor entendia masculino. Exame com a referência antes do resultado podia ficar com a faixa do exame de baixo. "Acima de 18 anos" era lido como limite.
 
-- `foz`: material e método ficam entre o nome e o resultado, e o leitor desiste antes de chegar ao valor.
-- `garoa`: a coluna do exame anterior vem antes da atual e a data está só no cabeçalho, então o leitor pega o valor antigo. Sem exame anterior, às vezes toma o limite da referência por resultado.
-- `mangue`: a unidade fica junto do nome, e o leitor só procura ao lado do valor. Quando a referência é "até 190", ele às vezes junta o resultado a ela, como se fosse um intervalo, e perde o exame.
+### Com os formatos que ele já conhece
 
-"Erros com aviso" são os que o leitor marcou como duvidosos. Exame não encontrado não gera aviso nenhum, por isso tem coluna própria. Valor, unidade, referência e posição contam sobre todos os exames do gabarito, inclusive os não encontrados.
+Os defeitos acima foram corrigidos, e estes mesmos formatos hoje servem para impedir que voltem. Esta tabela não prova que a leitura funciona em outros laudos:
 
-Para medir de novo e atualizar as tabelas:
+<!-- acerto:inicio -->
+| Formato | Exames | Valor | Unidade | Referência | Posição | Não encontrados | Errados | Sem aviso | Avisos à toa |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `aurora` | 102 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `baoba` | 113 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `cais` | 105 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `duna` | 113 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `estuario` | 104 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `foz` | 111 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `garoa` | 98 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `horizonte` | 95 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `itapua` | 89 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `jequitiba` | 107 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `mangue` | 117 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| **Total** | 1154 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+<!-- acerto:fim -->
+
+"Sem aviso" soma os valores errados que o leitor deu como certos e os exames que ele deixou de fora sem dizer. "Avisos à toa" são dúvidas sobre algo que estava certo. Valor, unidade, referência e posição contam sobre todos os exames do gabarito, inclusive os não encontrados.
+
+Para medir de novo e atualizar a tabela:
 
 ```bash
 dotnet run --project src/FioClinico.Medicao -- README.md
@@ -71,7 +76,16 @@ A pasta [`laudos/`](laudos) tem 50 PDFs, cada um com um JSON do que uma leitura 
 | `duna` | Resultado anterior ao lado do atual |
 | `estuario` | Datas por extenso e contagens em milhares: 7.250 vira 7,25 |
 
-Em [`laudos/ineditos/`](laudos/ineditos) há mais 30, de três formatos que servem só para a medição: `foz`, `garoa` e `mangue`.
+Em [`laudos/rodada-2/`](laudos/rodada-2) e [`laudos/rodada-3/`](laudos/rodada-3) há mais 60, de seis formatos:
+
+| Formato | O que complica a leitura |
+| --- | --- |
+| `foz` | Material e método entre o nome e o resultado |
+| `garoa` | Coluna do resultado anterior antes da atual, com a data só no cabeçalho |
+| `mangue` | Unidade junto do nome e asterisco nos valores alterados |
+| `horizonte` | Dois exames lado a lado, em cartões |
+| `itapua` | Resultado na última coluna, siglas no lugar dos nomes, faixas "H:" e "M:" |
+| `jequitiba` | Ponto decimal, faixa por idade e histórico abaixo de cada exame |
 
 O mesmo exame também muda de nome e de unidade entre eles, e alguns resultados vêm como "inferior a 0,01" em vez de um número.
 
@@ -110,7 +124,7 @@ dotnet test
 - **Mesma entrada, mesmos bytes.** O gerador tem sorteio e escritor de PDF próprios, sem data de criação nem identificador aleatório. Por isso o CI consegue gerar tudo de novo e comparar.
 - **Conferência por fora.** Os testes abrem os PDFs com o [PdfPig](https://github.com/UglyToad/PdfPig), que não participa da geração, e verificam se cada valor do gabarito está na posição indicada.
 - **Documento real não entra.** O CI recusa PDF fora de `laudos/` e qualquer arquivo dentro dela que não tenha saído do gerador.
-- **Medição com limite.** O CI falha se a leitura dos formatos conhecidos ficar abaixo de 95% em valor ou unidade, errar sem avisar ou deixar exame de fora, e também se as tabelas acima estiverem desatualizadas.
+- **Medição com limite.** O CI falha se qualquer formato conhecido ficar abaixo de 95% em valor ou unidade ou tiver falha sem aviso, e também se a tabela estiver desatualizada.
 - **Valores coerentes.** VCM bate com hematócrito e hemácias, e o colesterol total bate com as frações.
 
 ## Limitações

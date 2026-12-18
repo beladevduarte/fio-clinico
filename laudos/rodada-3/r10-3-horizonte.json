@@ -1,0 +1,157 @@
+{
+  "versao": 1,
+  "arquivo": "r10-3-horizonte.pdf",
+  "laboratorio": "Horizonte Exemplo Saúde",
+  "paciente": "Raimundo de Exemplo",
+  "nascimento": "1987-06-10",
+  "sexo": "masculino",
+  "dataColeta": "2025-03-22",
+  "dataEmissao": "2025-03-25",
+  "paginas": 1,
+  "itens": [
+    {
+      "codigo": "HEMACIAS",
+      "nomeImpresso": "Hemácias",
+      "valorImpresso": "5,66",
+      "operador": "=",
+      "valor": 5.66,
+      "unidade": "milhões/mm³",
+      "referenciaImpressa": "4,30-5,70",
+      "referenciaMinima": 4.30,
+      "referenciaMaxima": 5.70,
+      "pagina": 1,
+      "caixa": {
+        "x": 42,
+        "y": 703.70,
+        "largura": 29.19,
+        "altura": 15
+      }
+    },
+    {
+      "codigo": "HEMOGLOBINA",
+      "nomeImpresso": "Hemoglobina",
+      "valorImpresso": "16,7",
+      "operador": "=",
+      "valor": 16.7,
+      "unidade": "g/dL",
+      "referenciaImpressa": "13,5-17,5",
+      "referenciaMinima": 13.5,
+      "referenciaMaxima": 17.5,
+      "pagina": 1,
+      "caixa": {
+        "x": 306,
+        "y": 703.70,
+        "largura": 29.19,
+        "altura": 15
+      }
+    },
+    {
+      "codigo": "HEMATOCRITO",
+      "nomeImpresso": "Hematócrito",
+      "valorImpresso": "50,5",
+      "operador": "=",
+      "valor": 50.5,
+      "unidade": "%",
+      "referenciaImpressa": "39,0-50,0",
+      "referenciaMinima": 39.0,
+      "referenciaMaxima": 50.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 42,
+        "y": 643.70,
+        "largura": 29.19,
+        "altura": 15
+      }
+    },
+    {
+      "codigo": "VCM",
+      "nomeImpresso": "VCM",
+      "valorImpresso": "89,2",
+      "operador": "=",
+      "valor": 89.2,
+      "unidade": "fL",
+      "referenciaImpressa": "80,0-100,0",
+      "referenciaMinima": 80.0,
+      "referenciaMaxima": 100.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 306,
+        "y": 643.70,
+        "largura": 29.19,
+        "altura": 15
+      }
+    },
+    {
+      "codigo": "LEUCOCITOS",
+      "nomeImpresso": "Leucócitos",
+      "valorImpresso": "12.530",
+      "operador": "=",
+      "valor": 12530,
+      "unidade": "/mm³",
+      "referenciaImpressa": "4.000-11.000",
+      "referenciaMinima": 4000,
+      "referenciaMaxima": 11000,
+      "pagina": 1,
+      "caixa": {
+        "x": 42,
+        "y": 583.70,
+        "largura": 45.87,
+        "altura": 15
+      }
+    },
+    {
+      "codigo": "PLAQUETAS",
+      "nomeImpresso": "Plaquetas",
+      "valorImpresso": "185.000",
+      "operador": "=",
+      "valor": 185000,
+      "unidade": "/mm³",
+      "referenciaImpressa": "150.000-450.000",
+      "referenciaMinima": 150000,
+      "referenciaMaxima": 450000,
+      "pagina": 1,
+      "caixa": {
+        "x": 306,
+        "y": 583.70,
+        "largura": 54.21,
+        "altura": 15
+      }
+    },
+    {
+      "codigo": "GLICOSE",
+      "nomeImpresso": "Glicose",
+      "valorImpresso": "74",
+      "operador": "=",
+      "valor": 74,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "70-99",
+      "referenciaMinima": 70,
+      "referenciaMaxima": 99,
+      "pagina": 1,
+      "caixa": {
+        "x": 42,
+        "y": 523.70,
+        "largura": 16.68,
+        "altura": 15
+      }
+    },
+    {
+      "codigo": "CREATININA",
+      "nomeImpresso": "Creatinina",
+      "valorImpresso": "1,19",
+      "operador": "=",
+      "valor": 1.19,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "0,70-1,30",
+      "referenciaMinima": 0.70,
+      "referenciaMaxima": 1.30,
+      "pagina": 1,
+      "caixa": {
+        "x": 306,
+        "y": 523.70,
+        "largura": 29.19,
+        "altura": 15
+      }
+    }
+  ]
+}
