@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fio Clínico</title>
+<meta name="description" content="Exames numa linha do tempo, com a página de onde saiu cada valor.">
+<link rel="icon" href="marca.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="#/laudos"><img src="marca.svg" alt="" width="34" height="34"><span>Fio Clínico</span></a>
+  <nav aria-label="Principal">
+    <a href="#/laudos" data-tela="laudos">Laudos</a>
+    <a href="#/evolucao" data-tela="evolucao">Evolução</a>
+    <a href="#/revisao" data-tela="revisao">Revisão <span class="contador" id="pendentes"></span></a>
+    <a href="#/consulta" data-tela="consulta">Consulta</a>
+  </nav>
+  <p class="aviso-demo">Demonstração com dados fictícios</p>
+</header>
+
+<section class="prontuario" aria-label="Paciente e linha do tempo">
+  <div class="paciente">
+    <h1 id="nome"></h1>
+    <p id="dados-paciente"></p>
+  </div>
+  <div class="fio" id="fio" role="group" aria-label="Laudos por data da coleta"></div>
+</section>
+
+<main id="conteudo" tabindex="-1"></main>
+
+<footer>
+  <p>O Fio Clínico organiza informações. Não dá diagnóstico, não interpreta resultados e não substitui atendimento médico.</p>
+</footer>
+
+<noscript><p class="vazio">Esta página precisa de JavaScript para mostrar os laudos.</p></noscript>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

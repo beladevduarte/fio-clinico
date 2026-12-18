@@ -9,6 +9,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\FioClinico.Conferencia\FioClinico.Conferencia.csproj" />
+    <ProjectReference Include="..\..\src\FioClinico.Demonstracao\FioClinico.Demonstracao.csproj" />
     <ProjectReference Include="..\..\src\FioClinico.Medicao\FioClinico.Medicao.csproj" />
   </ItemGroup>
   <ItemGroup>

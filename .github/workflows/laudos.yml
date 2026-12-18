@@ -40,6 +40,10 @@ jobs:
         run: |
           dotnet run --project src/FioClinico.Medicao --no-build -c Release -- README.md
           git diff --exit-code README.md
+      - name: Dados das telas iguais aos que o leitor produz
+        run: |
+          dotnet run --project src/FioClinico.Demonstracao --no-build -c Release -- laudos web/dados.js
+          git diff --exit-code web/dados.js
       - name: Pacotes com vulnerabilidade conhecida
         run: |
           dotnet list FioClinico.slnx package --vulnerable --include-transitive | tee vuln.txt
