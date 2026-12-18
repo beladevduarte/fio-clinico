@@ -36,7 +36,7 @@ jobs:
       - run: dotnet test FioClinico.slnx --no-build -c Release
       - name: A pasta laudos/ é exatamente o que o gerador produz
         run: dotnet run --project src/FioClinico.Laudos --no-build -c Release -- conferir laudos
-      - name: Acerto da leitura, com as tabelas do README em dia
+      - name: Acerto da leitura, com a tabela do README em dia
         run: |
           dotnet run --project src/FioClinico.Medicao --no-build -c Release -- README.md
           git diff --exit-code README.md
