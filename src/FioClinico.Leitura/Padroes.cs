@@ -41,8 +41,15 @@ internal static class Padroes
 
     public static readonly Regex RotuloDeReferencia = new(@"(?:valor(?:es)? de )?(?:referencia|ref\.)\s*:?\s*", Opcoes);
 
-    public static readonly Regex Mulheres = new(@"\b(?:mulher(?:es)?|feminino)\b|\bf *:", Opcoes);
-    public static readonly Regex Homens = new(@"\b(?:homem|homens|masculino)\b|\bm *:", Opcoes);
+    public static readonly Regex Mulheres = new(@"\b(?:mulher(?:es)?|feminino)\b", Opcoes);
+    public static readonly Regex Homens = new(@"\b(?:homem|homens|masculino)\b", Opcoes);
+
+    /// <summary>"H:", "M:" ou "F:" no lugar da palavra. O M é de mulher ao lado de H e de masculino ao lado de F.</summary>
+    public static readonly Regex LetraDeSexo = new(@"(?<![a-z])(?<letra>[hmf]) *:", Opcoes);
+
+    /// <summary>"Acima de 18 anos" e "de 18 a 60 anos" dizem de quem é a faixa, não são a faixa.</summary>
+    public static readonly Regex Idade = new(
+        $@"(?:(?:{MenorQue}|{MaiorQue}|a partir de|de) *)?\d{{1,3}}(?: *(?:a|ate|-|e) *\d{{1,3}})? *(?:anos?|meses|mes)\b", Opcoes);
 
     private static readonly string[] Meses =
     [

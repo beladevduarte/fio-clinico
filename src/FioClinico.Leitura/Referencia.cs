@@ -5,17 +5,18 @@ namespace FioClinico.Leitura;
 /// <param name="UltimaLinha">Última linha usada, contando a partir da linha do nome do exame.</param>
 internal sealed record Referencia(string Texto, decimal? Minimo, decimal? Maximo, bool VariasFaixas, int UltimaLinha)
 {
-    /// <summary>Procura depois do resultado, depois nas linhas de baixo e, por último, antes do resultado.</summary>
-    public static Referencia? Procurar(List<Trecho> trechos, int linha, int depoisDe, string? sexo)
+    /// <summary>Procura na linha do resultado, depois dele e antes dele, e só então nas linhas de baixo.</summary>
+    public static Referencia? Procurar(List<Trecho> trechos, int linha, int inicioDoResultado, int fimDoResultado, string? sexo)
     {
-        if (Na(trechos, linha, depoisDe, trechos[linha].Tamanho, sexo) is { } naLinha) return naLinha;
+        if (Na(trechos, linha, fimDoResultado, trechos[linha].Tamanho, sexo) is { } depois) return depois;
+        if (Na(trechos, linha, 0, inicioDoResultado, sexo) is { } antes) return antes;
         for (var i = linha + 1; i < trechos.Count; i++)
         {
             if (!DeReferencia(trechos[i].Normal)) continue;
             if (Na(trechos, i, 0, trechos[i].Tamanho, sexo) is { } abaixo) return abaixo;
         }
 
-        return Na(trechos, linha, 0, depoisDe, sexo);
+        return null;
     }
 
     public static Match? PrimeiraFaixa(string texto)
@@ -26,8 +27,7 @@ internal sealed record Referencia(string Texto, decimal? Minimo, decimal? Maximo
 
     private static Referencia? Na(List<Trecho> trechos, int linha, int inicio, int fim, string? sexo)
     {
-        // Resultado antigo com data, como "inferior a 0,01 (15/06/2025)", não é referência. Os espaços mantêm as posições.
-        var linhaInteira = Padroes.ResultadoComData.Replace(trechos[linha].Normal, m => new string(' ', m.Length));
+        var linhaInteira = Limpar(trechos[linha].Normal);
         var texto = linhaInteira[inicio..fim];
         var rotulo = Padroes.RotuloDeReferencia.Match(texto);
         if (rotulo.Success) inicio += rotulo.Index + rotulo.Length;
@@ -42,19 +42,27 @@ internal sealed record Referencia(string Texto, decimal? Minimo, decimal? Maximo
         {
             ultima++;
             original += "\n" + trechos[ultima].Original;
-            normal += "\n" + trechos[ultima].Normal;
+            normal += "\n" + Limpar(trechos[ultima].Normal);
             limites = Limites(normal, sexo);
         }
 
-        var temSexo = Padroes.Mulheres.IsMatch(normal) || Padroes.Homens.IsMatch(normal);
+        var temSexo = Padroes.Mulheres.IsMatch(normal) || Padroes.Homens.IsMatch(normal) || Padroes.LetraDeSexo.IsMatch(normal);
         var faixas = Padroes.Intervalo.Count(normal) + Padroes.Limite.Count(Padroes.Intervalo.Replace(normal, " "));
         if (!rotulo.Success && !temSexo && faixas == 1 && PrimeiraFaixa(normal) is { } so) original = original.Substring(so.Index, so.Length);
         return new(original.Replace('\t', ' ').Trim(), limites.Item1, limites.Item2, !temSexo && faixas > 1, ultima);
     }
 
+    /// <summary>Apaga resultado antigo com data e idade. Os espaços no lugar mantêm as posições.</summary>
+    private static string Limpar(string texto)
+    {
+        texto = Padroes.ResultadoComData.Replace(texto, m => new string(' ', m.Length));
+        return Padroes.Idade.Replace(texto, m => new string(' ', m.Length));
+    }
+
     /// <summary>Linha que só fala de referência: tem o rótulo, ou a faixa abre a linha ou vem depois de "Adultos:".</summary>
     private static bool DeReferencia(string texto)
     {
+        texto = Limpar(texto);
         if (Padroes.RotuloDeReferencia.IsMatch(texto)) return true;
         return PrimeiraFaixa(texto) is { } faixa && Padroes.AntesDeFaixa.IsMatch(texto[..faixa.Index]);
     }
@@ -63,6 +71,16 @@ internal sealed record Referencia(string Texto, decimal? Minimo, decimal? Maximo
     {
         var mulheres = Padroes.Mulheres.Match(referencia);
         var homens = Padroes.Homens.Match(referencia);
+        if (!mulheres.Success && !homens.Success && Padroes.LetraDeSexo.Matches(referencia) is { Count: > 0 } letras)
+        {
+            // Um "M:" sozinho pode ser qualquer um dos dois: melhor não escolher.
+            var (h, m, f) = (Letra("h"), Letra("m"), Letra("f"));
+            (mulheres, homens) = h.Success ? (m.Success ? m : f, h) : f.Success ? (f, m) : (Match.Empty, Match.Empty);
+            if (!mulheres.Success && !homens.Success) return (null, null);
+
+            Match Letra(string letra) => letras.FirstOrDefault(l => l.Groups["letra"].Value == letra) ?? Match.Empty;
+        }
+
         if (mulheres.Success || homens.Success)
         {
             var (meu, outro) = sexo switch

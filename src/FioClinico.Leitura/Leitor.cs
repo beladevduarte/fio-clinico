@@ -139,7 +139,7 @@ public static class Leitor
             else if (!Vocabulario.UnidadeCombina(nome.Codigo, Normalizacao.Normalizar(unidade))) duvidas.Add("a unidade não é comum para este exame");
 
             var fim = escolhido.Unidade is { } u ? u.Index + u.Length : numero.Index + numero.Length;
-            var referencia = Referencia.Procurar(trechos, linha, fim, sexo);
+            var referencia = Referencia.Procurar(trechos, linha, numero.Index, fim, sexo);
             if (referencia is null) duvidas.Add("não achei o valor de referência");
             else if (referencia.Minimo is null && referencia.Maximo is null) duvidas.Add("não entendi o valor de referência");
             else if (referencia.Minimo > referencia.Maximo) duvidas.Add("os limites da referência estão invertidos");
@@ -211,14 +211,16 @@ public static class Leitor
     private static Group? UnidadeDepois(string texto, Match numero) =>
         Padroes.UnidadeLogoDepois.Match(texto, numero.Index + numero.Length) is { Success: true } m ? m.Groups["unidade"] : null;
 
-    /// <summary>Linha que começa com um nome e traz número com unidade ou com faixa de referência.</summary>
+    /// <summary>Linha que começa com um nome e traz número e, em qualquer ordem, unidade ou faixa de referência.</summary>
     private static bool PareceResultado(string texto)
     {
         if (Padroes.LinhaDeApoio.IsMatch(texto)) return false;
         var numero = NumerosSoltos(texto).FirstOrDefault(n => !n.Groups["menor"].Success && !n.Groups["maior"].Success
             && !Padroes.RotuloDeReferencia.IsMatch(texto[..n.Index]));
         if (numero is null || !texto[..numero.Index].Any(char.IsLetter) || Padroes.AntesDeResultado.IsMatch(texto[..numero.Index])) return false;
-        return UnidadeDepois(texto, numero) is not null || Referencia.PrimeiraFaixa(texto[(numero.Index + numero.Length)..]) is not null;
+        return UnidadeDepois(texto, numero) is not null
+            || Referencia.PrimeiraFaixa(texto[(numero.Index + numero.Length)..]) is not null
+            || Padroes.Intervalo.IsMatch(texto[..numero.Index]);
     }
 
     private static List<ItemLido> DuvidarDeRepetidos(List<ItemLido> itens)

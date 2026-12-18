@@ -92,6 +92,38 @@ public class NaoLidosTests
         Assert.Equal((7.21m, "10³/µL"), (item.Valor, item.Unidade));
     }
 
+    [Theory]
+    [InlineData("Feminino", "H: 13,5 a 17,5 / M: 12,0 a 15,5", 12.0)]
+    [InlineData("Masculino", "H: 13,5 a 17,5 / M: 12,0 a 15,5", 13.5)]
+    [InlineData("Feminino", "M: 13,5 a 17,5 / F: 12,0 a 15,5", 12.0)]
+    [InlineData("Masculino", "M: 13,5 a 17,5 / F: 12,0 a 15,5", 13.5)]
+    [InlineData("Masculino", "M: 12,0 a 15,5", null)]
+    public void A_letra_M_depende_da_letra_que_vem_com_ela(string sexo, string referencia, double? minimo)
+    {
+        var item = Assert.Single(Ler((50, 760, $"Sexo: {sexo}"), (50, 700, "Hemoglobina"), (170, 700, referencia), (400, 700, "14,0 g/dL")).Itens);
+        Assert.Equal((decimal?)minimo, item.ReferenciaMinima);
+        Assert.Equal(minimo is null ? Confianca.Baixa : Confianca.Alta, item.Confianca);
+    }
+
+    [Theory]
+    [InlineData("Acima de 18 anos: inferior a 190", null, 190)]
+    [InlineData("De 18 a 60 anos: 70 a 190", 70, 190)]
+    [InlineData("Maiores de 20 anos: até 190", null, 190)]
+    public void Idade_nao_e_limite_de_referencia(string referencia, int? minimo, int maximo)
+    {
+        var item = Assert.Single(Ler((50, 700, "Colesterol total"), (200, 700, "160 mg/dL"), (320, 700, referencia)).Itens);
+        Assert.Equal((minimo, maximo, Confianca.Alta), (item.ReferenciaMinima, item.ReferenciaMaxima, item.Confianca));
+    }
+
+    [Fact]
+    public void Resultado_na_ultima_coluna_nao_usa_a_faixa_do_exame_de_baixo()
+    {
+        var lido = Ler((50, 700, "VCM"), (170, 700, "80,0 a 100,0"), (300, 700, "fL"), (400, 700, "91,7"),
+            (50, 684, "Reticulócitos"), (170, 684, "0,5 a 2,0"), (300, 684, "%"), (400, 684, "1,1"));
+        Assert.Equal((80m, Confianca.Alta), (Assert.Single(lido.Itens).ReferenciaMinima!.Value, lido.Itens[0].Confianca));
+        Assert.Contains("Reticulócitos", Assert.Single(lido.NaoLidos).Texto);
+    }
+
     [Fact]
     public void Resultado_antigo_com_data_nao_vira_referencia()
     {
