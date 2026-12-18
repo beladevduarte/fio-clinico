@@ -1,0 +1,24 @@
+name: Problema
+description: Algo não funcionou como deveria
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Não anexe exame, laudo ou receita real**, nem com o nome coberto. Use valores inventados.
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que aconteceu
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como repetir
+  - type: checkboxes
+    id: privacidade
+    attributes:
+      label: Privacidade
+      options:
+        - label: Não há dado de saúde real nesta issue
+          required: true

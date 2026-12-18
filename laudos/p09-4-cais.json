@@ -1,0 +1,229 @@
+{
+  "versao": 1,
+  "arquivo": "p09-4-cais.pdf",
+  "laboratorio": "CAIS EXEMPLO LABORATÓRIO",
+  "paciente": "Inês de Exemplo",
+  "nascimento": "1999-04-12",
+  "sexo": "feminino",
+  "dataColeta": "2025-03-12",
+  "dataEmissao": "2025-03-14",
+  "paginas": 4,
+  "itens": [
+    {
+      "codigo": "HEMACIAS",
+      "nomeImpresso": "Hemácias",
+      "valorImpresso": "4,57",
+      "operador": "=",
+      "valor": 4.57,
+      "unidade": "milhões/mm³",
+      "referenciaImpressa": "3,90 - 5,00",
+      "referenciaMinima": 3.90,
+      "referenciaMaxima": 5.00,
+      "pagina": 1,
+      "caixa": {
+        "x": 204.0,
+        "y": 660.02,
+        "largura": 21.6,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMOGLOBINA",
+      "nomeImpresso": "Hemoglobina",
+      "valorImpresso": "15,2",
+      "operador": "=",
+      "valor": 15.2,
+      "unidade": "g/dL",
+      "referenciaImpressa": "12,0 - 15,5",
+      "referenciaMinima": 12.0,
+      "referenciaMaxima": 15.5,
+      "pagina": 1,
+      "caixa": {
+        "x": 204.0,
+        "y": 644.02,
+        "largura": 21.6,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMATOCRITO",
+      "nomeImpresso": "Hematócrito",
+      "valorImpresso": "45,3",
+      "operador": "=",
+      "valor": 45.3,
+      "unidade": "%",
+      "referenciaImpressa": "35,0 - 45,0",
+      "referenciaMinima": 35.0,
+      "referenciaMaxima": 45.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 204.0,
+        "y": 628.02,
+        "largura": 21.6,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "VCM",
+      "nomeImpresso": "Volume corpuscular médio",
+      "valorImpresso": "99,1",
+      "operador": "=",
+      "valor": 99.1,
+      "unidade": "fL",
+      "referenciaImpressa": "80,0 - 100,0",
+      "referenciaMinima": 80.0,
+      "referenciaMaxima": 100.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 204.0,
+        "y": 612.02,
+        "largura": 21.6,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "LEUCOCITOS",
+      "nomeImpresso": "Leucócitos",
+      "valorImpresso": "7.790",
+      "operador": "=",
+      "valor": 7790,
+      "unidade": "/mm³",
+      "referenciaImpressa": "4.000 - 11.000",
+      "referenciaMinima": 4000,
+      "referenciaMaxima": 11000,
+      "pagina": 1,
+      "caixa": {
+        "x": 204.0,
+        "y": 596.02,
+        "largura": 27,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "PLAQUETAS",
+      "nomeImpresso": "Plaquetas",
+      "valorImpresso": "354.000",
+      "operador": "=",
+      "valor": 354000,
+      "unidade": "/mm³",
+      "referenciaImpressa": "150.000 - 450.000",
+      "referenciaMinima": 150000,
+      "referenciaMaxima": 450000,
+      "pagina": 1,
+      "caixa": {
+        "x": 204.0,
+        "y": 580.02,
+        "largura": 37.8,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "GLICOSE",
+      "nomeImpresso": "Glicose",
+      "valorImpresso": "84",
+      "operador": "=",
+      "valor": 84,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "70 - 99",
+      "referenciaMinima": 70,
+      "referenciaMaxima": 99,
+      "pagina": 2,
+      "caixa": {
+        "x": 204.0,
+        "y": 660.02,
+        "largura": 10.8,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "COLESTEROL_TOTAL",
+      "nomeImpresso": "Colesterol total",
+      "valorImpresso": "234",
+      "operador": "=",
+      "valor": 234,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "< 190",
+      "referenciaMinima": null,
+      "referenciaMaxima": 190,
+      "pagina": 3,
+      "caixa": {
+        "x": 204.0,
+        "y": 660.02,
+        "largura": 16.2,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "COLESTEROL_HDL",
+      "nomeImpresso": "HDL-Colesterol",
+      "valorImpresso": "67",
+      "operador": "=",
+      "valor": 67,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "> 40",
+      "referenciaMinima": 40,
+      "referenciaMaxima": null,
+      "pagina": 3,
+      "caixa": {
+        "x": 204.0,
+        "y": 644.02,
+        "largura": 10.8,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "COLESTEROL_LDL",
+      "nomeImpresso": "LDL-Colesterol",
+      "valorImpresso": "131",
+      "operador": "=",
+      "valor": 131,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "< 130",
+      "referenciaMinima": null,
+      "referenciaMaxima": 130,
+      "pagina": 3,
+      "caixa": {
+        "x": 204.0,
+        "y": 628.02,
+        "largura": 16.2,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "TRIGLICERIDES",
+      "nomeImpresso": "Triglicerídeos",
+      "valorImpresso": "180",
+      "operador": "=",
+      "valor": 180,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "< 150",
+      "referenciaMinima": null,
+      "referenciaMaxima": 150,
+      "pagina": 3,
+      "caixa": {
+        "x": 204.0,
+        "y": 612.02,
+        "largura": 16.2,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "TSH",
+      "nomeImpresso": "TSH",
+      "valorImpresso": "2,47",
+      "operador": "=",
+      "valor": 2.47,
+      "unidade": "µUI/mL",
+      "referenciaImpressa": "0,40 - 4,50",
+      "referenciaMinima": 0.40,
+      "referenciaMaxima": 4.50,
+      "pagina": 4,
+      "caixa": {
+        "x": 204.0,
+        "y": 660.02,
+        "largura": 21.6,
+        "altura": 9
+      }
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Lang (pt-BR) >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [7 0 R] >>
+endobj
+3 0 obj
+<< /Title (Laudo fictício p04-2-aurora) /Subject (Documento fictício para teste de software) /Producer (Fio Clínico) >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 3206 >>
+stream
+0.72 0.36 0.12 rg 0 826 595 16 re f
+0.72 0.36 0.12 rg
+BT /F2 17 Tf 42 788 Td (Laboratório Exemplo Aurora) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 482.46 788 Td (Protocolo 403979) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 42 758 Td (Paciente: João de Exemplo) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 340 758 Td (Nascimento: 15/01/1950) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 42 743 Td (Sexo: Masculino) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 340 743 Td (Data da coleta: 26/07/2024) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 340 728 Td (Data de emissão: 28/07/2024) Tj ET
+0.72 0.36 0.12 rg
+BT /F2 11 Tf 42 696 Td (Hemograma) Tj ET
+0.4 0.4 0.4 rg
+BT /F2 8 Tf 42 679 Td (Exame) Tj ET
+0.4 0.4 0.4 rg
+BT /F2 8 Tf 251.33 679 Td (Resultado) Tj ET
+0.4 0.4 0.4 rg
+BT /F2 8 Tf 304 679 Td (Unidade) Tj ET
+0.4 0.4 0.4 rg
+BT /F2 8 Tf 400 679 Td (Valores de referência) Tj ET
+0.4 0.4 0.4 RG 0.6 w 42 674 m 553 674 l S
+0 0 0 rg
+BT /F1 9 Tf 42 661 Td (Hemácias) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 272.49 661 Td (4,08) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 304 661 Td (milhões/mm³) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 400 661 Td (4,30 a 5,70) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 42 646 Td (Hemoglobina) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 272.49 646 Td (12,6) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 304 646 Td (g/dL) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 400 646 Td (13,5 a 17,5) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 42 631 Td (Hematócrito) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 272.49 631 Td (37,9) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 304 631 Td (%) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 400 631 Td (39,0 a 50,0) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 42 616 Td (VCM) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 272.49 616 Td (92,9) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 304 616 Td (fL) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 400 616 Td (80,0 a 100,0) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 42 601 Td (Leucócitos) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 267.48 601 Td (9.170) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 304 601 Td (/mm³) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 400 601 Td (4.000 a 11.000) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 42 586 Td (Plaquetas) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 257.47 586 Td (405.000) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 304 586 Td (/mm³) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 400 586 Td (150.000 a 450.000) Tj ET
+0.72 0.36 0.12 rg
+BT /F2 11 Tf 42 555 Td (Glicemia de jejum) Tj ET
+0.4 0.4 0.4 rg
+BT /F2 8 Tf 42 538 Td (Exame) Tj ET
+0.4 0.4 0.4 rg
+BT /F2 8 Tf 251.33 538 Td (Resultado) Tj ET
+0.4 0.4 0.4 rg
+BT /F2 8 Tf 304 538 Td (Unidade) Tj ET
+0.4 0.4 0.4 rg
+BT /F2 8 Tf 400 538 Td (Valores de referência) Tj ET
+0.4 0.4 0.4 RG 0.6 w 42 533 m 553 533 l S
+0 0 0 rg
+BT /F1 9 Tf 42 520 Td (Glicose) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 279.99 520 Td (67) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 304 520 Td (mg/dL) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 400 520 Td (70 a 99) Tj ET
+0.72 0.36 0.12 rg
+BT /F2 11 Tf 42 489 Td (Função tireoidiana) Tj ET
+0.4 0.4 0.4 rg
+BT /F2 8 Tf 42 472 Td (Exame) Tj ET
+0.4 0.4 0.4 rg
+BT /F2 8 Tf 251.33 472 Td (Resultado) Tj ET
+0.4 0.4 0.4 rg
+BT /F2 8 Tf 304 472 Td (Unidade) Tj ET
+0.4 0.4 0.4 rg
+BT /F2 8 Tf 400 472 Td (Valores de referência) Tj ET
+0.4 0.4 0.4 RG 0.6 w 42 467 m 553 467 l S
+0 0 0 rg
+BT /F1 9 Tf 42 454 Td (TSH) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 272.49 454 Td (0,94) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 304 454 Td (µUI/mL) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 400 454 Td (0,40 a 4,50) Tj ET
+0.7 0.1 0.1 rg
+BT /F2 8 Tf 42 24 Td (DOCUMENTO FICTÍCIO - SEM VALOR CLÍNICO) Tj ET
+0.4 0.4 0.4 rg
+BT /F1 8 Tf 503.63 24 Td (Página 1 de 1) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000078 00000 n 
+0000000135 00000 n 
+0000000270 00000 n 
+0000000367 00000 n 
+0000000469 00000 n 
+0000000564 00000 n 
+0000000710 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 3 0 R >>
+startxref
+3967
+%%EOF
