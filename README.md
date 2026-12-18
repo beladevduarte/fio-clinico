@@ -11,9 +11,25 @@ Não dá diagnóstico, não interpreta resultados e não substitui atendimento m
 | Laudos fictícios com gabarito | Pronto |
 | Leitura dos laudos, com acerto medido por campo | Em andamento: 87,6% no primeiro contato com formatos novos, meta de 95% |
 | API, banco e revisão dos valores lidos | Planejado |
-| Linha do tempo, pedidos pendentes e resumo para a consulta | Planejado |
+| Linha do tempo, evolução, revisão e resumo para a consulta | Telas prontas com dados fictícios, ainda sem API |
+| Pedidos pendentes | Planejado |
 
 O projeto começa pelos laudos porque, sem gabarito, não há como saber se a leitura funciona. Laudo de verdade não pode ir para um repositório público, nem sem o nome da pessoa.
+
+## As telas
+
+Abra [`web/index.html`](web/index.html) no navegador. Não precisa instalar nada.
+
+- **Laudos:** cada valor aparece ao lado da página de onde saiu, com o trecho marcado.
+- **Evolução:** o mesmo exame ao longo do tempo, com a faixa que cada laboratório imprimiu e as contagens na mesma escala.
+- **Revisão:** a pessoa confere ou corrige cada valor lido. Só depois disso o laudo entra no histórico.
+- **Consulta:** resumo de uma folha, com as perguntas e os exames escolhidos, para imprimir.
+
+Os valores vêm do leitor, não do gabarito. A página não grava nada e não busca nada fora da pasta: ao recarregar, a revisão recomeça.
+
+"Acima" e "abaixo" comparam o valor com a faixa impressa no próprio laudo. Não dizem se o resultado é grave nem o que fazer.
+
+As cores dos grupos são as das tampas dos tubos de coleta: roxa, cinza e amarela.
 
 ## Quanto a leitura acerta
 
