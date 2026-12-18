@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/FioClinico.Laudos/FioClinico.Laudos.csproj" />
+  <Project Path="tests/FioClinico.Laudos.Tests/FioClinico.Laudos.Tests.csproj" />
+</Solution>
