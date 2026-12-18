@@ -1,0 +1,229 @@
+{
+  "versao": 1,
+  "arquivo": "p10-2-baoba.pdf",
+  "laboratorio": "Baobá Exemplo Análises Clínicas",
+  "paciente": "Raimundo de Exemplo",
+  "nascimento": "1964-03-12",
+  "sexo": "masculino",
+  "dataColeta": "2024-05-09",
+  "dataEmissao": "2024-05-12",
+  "paginas": 1,
+  "itens": [
+    {
+      "codigo": "HEMACIAS",
+      "nomeImpresso": "ERITRÓCITOS",
+      "valorImpresso": "4,32",
+      "operador": "=",
+      "valor": 4.32,
+      "unidade": "milhões/mm³",
+      "referenciaImpressa": "Mulheres: 3,90 a 5,00 | Homens: 4,30 a 5,70",
+      "referenciaMinima": 4.30,
+      "referenciaMaxima": 5.70,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 700.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "HEMOGLOBINA",
+      "nomeImpresso": "HEMOGLOBINA",
+      "valorImpresso": "14,3",
+      "operador": "=",
+      "valor": 14.3,
+      "unidade": "g/dL",
+      "referenciaImpressa": "Mulheres: 12,0 a 15,5 | Homens: 13,5 a 17,5",
+      "referenciaMinima": 13.5,
+      "referenciaMaxima": 17.5,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 660.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "HEMATOCRITO",
+      "nomeImpresso": "HEMATÓCRITO",
+      "valorImpresso": "42,5",
+      "operador": "=",
+      "valor": 42.5,
+      "unidade": "%",
+      "referenciaImpressa": "Mulheres: 35,0 a 45,0 | Homens: 39,0 a 50,0",
+      "referenciaMinima": 39.0,
+      "referenciaMaxima": 50.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 620.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "VCM",
+      "nomeImpresso": "VCM",
+      "valorImpresso": "98,4",
+      "operador": "=",
+      "valor": 98.4,
+      "unidade": "fL",
+      "referenciaImpressa": "80,0 a 100,0",
+      "referenciaMinima": 80.0,
+      "referenciaMaxima": 100.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 580.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "LEUCOCITOS",
+      "nomeImpresso": "LEUCÓCITOS",
+      "valorImpresso": "11.220",
+      "operador": "=",
+      "valor": 11220,
+      "unidade": "/mm³",
+      "referenciaImpressa": "4.000 a 11.000",
+      "referenciaMinima": 4000,
+      "referenciaMaxima": 11000,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 540.80,
+        "largura": 30.58,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "PLAQUETAS",
+      "nomeImpresso": "PLAQUETAS",
+      "valorImpresso": "336.000",
+      "operador": "=",
+      "valor": 336000,
+      "unidade": "/mm³",
+      "referenciaImpressa": "150.000 a 450.000",
+      "referenciaMinima": 150000,
+      "referenciaMaxima": 450000,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 500.80,
+        "largura": 36.14,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "GLICOSE",
+      "nomeImpresso": "GLICEMIA EM JEJUM",
+      "valorImpresso": "79",
+      "operador": "=",
+      "valor": 79,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "70 a 99",
+      "referenciaMinima": 70,
+      "referenciaMaxima": 99,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 460.80,
+        "largura": 11.12,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "COLESTEROL_TOTAL",
+      "nomeImpresso": "COLESTEROL TOTAL",
+      "valorImpresso": "165",
+      "operador": "=",
+      "valor": 165,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "inferior a 190",
+      "referenciaMinima": null,
+      "referenciaMaxima": 190,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 420.80,
+        "largura": 16.68,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "COLESTEROL_HDL",
+      "nomeImpresso": "COLESTEROL HDL",
+      "valorImpresso": "38",
+      "operador": "=",
+      "valor": 38,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "superior a 40",
+      "referenciaMinima": 40,
+      "referenciaMaxima": null,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 380.80,
+        "largura": 11.12,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "COLESTEROL_LDL",
+      "nomeImpresso": "COLESTEROL LDL",
+      "valorImpresso": "90",
+      "operador": "=",
+      "valor": 90,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "inferior a 130",
+      "referenciaMinima": null,
+      "referenciaMaxima": 130,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 340.80,
+        "largura": 11.12,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "TRIGLICERIDES",
+      "nomeImpresso": "TRIGLICÉRIDES",
+      "valorImpresso": "185",
+      "operador": "=",
+      "valor": 185,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "inferior a 150",
+      "referenciaMinima": null,
+      "referenciaMaxima": 150,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 300.80,
+        "largura": 16.68,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "TSH",
+      "nomeImpresso": "HORMÔNIO TIREOESTIMULANTE (TSH)",
+      "valorImpresso": "2,61",
+      "operador": "=",
+      "valor": 2.61,
+      "unidade": "mUI/L",
+      "referenciaImpressa": "0,40 a 4,50",
+      "referenciaMinima": 0.40,
+      "referenciaMaxima": 4.50,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 260.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    }
+  ]
+}

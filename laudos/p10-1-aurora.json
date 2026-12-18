@@ -1,0 +1,139 @@
+{
+  "versao": 1,
+  "arquivo": "p10-1-aurora.pdf",
+  "laboratorio": "Laboratório Exemplo Aurora",
+  "paciente": "Raimundo de Exemplo",
+  "nascimento": "1964-03-12",
+  "sexo": "masculino",
+  "dataColeta": "2024-01-15",
+  "dataEmissao": "2024-01-16",
+  "paginas": 1,
+  "itens": [
+    {
+      "codigo": "HEMACIAS",
+      "nomeImpresso": "Hemácias",
+      "valorImpresso": "5,94",
+      "operador": "=",
+      "valor": 5.94,
+      "unidade": "milhões/mm³",
+      "referenciaImpressa": "4,30 a 5,70",
+      "referenciaMinima": 4.30,
+      "referenciaMaxima": 5.70,
+      "pagina": 1,
+      "caixa": {
+        "x": 272.49,
+        "y": 659.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMOGLOBINA",
+      "nomeImpresso": "Hemoglobina",
+      "valorImpresso": "16,1",
+      "operador": "=",
+      "valor": 16.1,
+      "unidade": "g/dL",
+      "referenciaImpressa": "13,5 a 17,5",
+      "referenciaMinima": 13.5,
+      "referenciaMaxima": 17.5,
+      "pagina": 1,
+      "caixa": {
+        "x": 272.49,
+        "y": 644.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMATOCRITO",
+      "nomeImpresso": "Hematócrito",
+      "valorImpresso": "47,6",
+      "operador": "=",
+      "valor": 47.6,
+      "unidade": "%",
+      "referenciaImpressa": "39,0 a 50,0",
+      "referenciaMinima": 39.0,
+      "referenciaMaxima": 50.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 272.49,
+        "y": 629.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "VCM",
+      "nomeImpresso": "VCM",
+      "valorImpresso": "80,1",
+      "operador": "=",
+      "valor": 80.1,
+      "unidade": "fL",
+      "referenciaImpressa": "80,0 a 100,0",
+      "referenciaMinima": 80.0,
+      "referenciaMaxima": 100.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 272.49,
+        "y": 614.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "LEUCOCITOS",
+      "nomeImpresso": "Leucócitos",
+      "valorImpresso": "5.460",
+      "operador": "=",
+      "valor": 5460,
+      "unidade": "/mm³",
+      "referenciaImpressa": "4.000 a 11.000",
+      "referenciaMinima": 4000,
+      "referenciaMaxima": 11000,
+      "pagina": 1,
+      "caixa": {
+        "x": 267.48,
+        "y": 599.02,
+        "largura": 22.52,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "PLAQUETAS",
+      "nomeImpresso": "Plaquetas",
+      "valorImpresso": "208.000",
+      "operador": "=",
+      "valor": 208000,
+      "unidade": "/mm³",
+      "referenciaImpressa": "150.000 a 450.000",
+      "referenciaMinima": 150000,
+      "referenciaMaxima": 450000,
+      "pagina": 1,
+      "caixa": {
+        "x": 257.47,
+        "y": 584.02,
+        "largura": 32.53,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "GLICOSE",
+      "nomeImpresso": "Glicose",
+      "valorImpresso": "80",
+      "operador": "=",
+      "valor": 80,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "70 a 99",
+      "referenciaMinima": 70,
+      "referenciaMaxima": 99,
+      "pagina": 1,
+      "caixa": {
+        "x": 279.99,
+        "y": 518.02,
+        "largura": 10.01,
+        "altura": 9
+      }
+    }
+  ]
+}

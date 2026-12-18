@@ -1,0 +1,157 @@
+{
+  "versao": 1,
+  "arquivo": "p08-4-baoba.pdf",
+  "laboratorio": "Baobá Exemplo Análises Clínicas",
+  "paciente": "Caetano de Exemplo",
+  "nascimento": "1976-08-12",
+  "sexo": "masculino",
+  "dataColeta": "2024-12-20",
+  "dataEmissao": "2024-12-24",
+  "paginas": 1,
+  "itens": [
+    {
+      "codigo": "HEMACIAS",
+      "nomeImpresso": "ERITRÓCITOS",
+      "valorImpresso": "5,16",
+      "operador": "=",
+      "valor": 5.16,
+      "unidade": "milhões/mm³",
+      "referenciaImpressa": "Mulheres: 3,90 a 5,00 | Homens: 4,30 a 5,70",
+      "referenciaMinima": 4.30,
+      "referenciaMaxima": 5.70,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 700.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "HEMOGLOBINA",
+      "nomeImpresso": "HEMOGLOBINA",
+      "valorImpresso": "15,3",
+      "operador": "=",
+      "valor": 15.3,
+      "unidade": "g/dL",
+      "referenciaImpressa": "Mulheres: 12,0 a 15,5 | Homens: 13,5 a 17,5",
+      "referenciaMinima": 13.5,
+      "referenciaMaxima": 17.5,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 660.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "HEMATOCRITO",
+      "nomeImpresso": "HEMATÓCRITO",
+      "valorImpresso": "45,6",
+      "operador": "=",
+      "valor": 45.6,
+      "unidade": "%",
+      "referenciaImpressa": "Mulheres: 35,0 a 45,0 | Homens: 39,0 a 50,0",
+      "referenciaMinima": 39.0,
+      "referenciaMaxima": 50.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 620.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "VCM",
+      "nomeImpresso": "VCM",
+      "valorImpresso": "88,4",
+      "operador": "=",
+      "valor": 88.4,
+      "unidade": "fL",
+      "referenciaImpressa": "80,0 a 100,0",
+      "referenciaMinima": 80.0,
+      "referenciaMaxima": 100.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 580.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "LEUCOCITOS",
+      "nomeImpresso": "LEUCÓCITOS",
+      "valorImpresso": "4.430",
+      "operador": "=",
+      "valor": 4430,
+      "unidade": "/mm³",
+      "referenciaImpressa": "4.000 a 11.000",
+      "referenciaMinima": 4000,
+      "referenciaMaxima": 11000,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 540.80,
+        "largura": 25.02,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "PLAQUETAS",
+      "nomeImpresso": "PLAQUETAS",
+      "valorImpresso": "161.000",
+      "operador": "=",
+      "valor": 161000,
+      "unidade": "/mm³",
+      "referenciaImpressa": "150.000 a 450.000",
+      "referenciaMinima": 150000,
+      "referenciaMaxima": 450000,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 500.80,
+        "largura": 36.14,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "TSH",
+      "nomeImpresso": "HORMÔNIO TIREOESTIMULANTE (TSH)",
+      "valorImpresso": "2,61",
+      "operador": "=",
+      "valor": 2.61,
+      "unidade": "mUI/L",
+      "referenciaImpressa": "0,40 a 4,50",
+      "referenciaMinima": 0.40,
+      "referenciaMaxima": 4.50,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 460.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "CREATININA",
+      "nomeImpresso": "CREATININA",
+      "valorImpresso": "1,42",
+      "operador": "=",
+      "valor": 1.42,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "Mulheres: 0,50 a 1,10 | Homens: 0,70 a 1,30",
+      "referenciaMinima": 0.70,
+      "referenciaMaxima": 1.30,
+      "pagina": 1,
+      "caixa": {
+        "x": 102,
+        "y": 420.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    }
+  ]
+}
