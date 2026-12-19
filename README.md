@@ -9,7 +9,7 @@ Não dá diagnóstico, não interpreta resultados e não substitui atendimento m
 | Etapa | Situação |
 | --- | --- |
 | Laudos fictícios com gabarito | Pronto |
-| Leitura dos laudos, com acerto medido por campo | Em andamento: 87,6% no primeiro contato com formatos novos, meta de 95% |
+| Leitura dos laudos, com acerto medido por campo | Meta de 95% atingida na última rodada de formatos novos. Falta testar com laudos reais |
 | API, banco e revisão dos valores lidos | Planejado |
 | Linha do tempo, evolução, revisão e resumo para a consulta | Telas prontas com dados fictícios, ainda sem API |
 | Pedidos pendentes | Planejado |
@@ -20,12 +20,14 @@ O projeto começa pelos laudos porque, sem gabarito, não há como saber se a le
 
 **[Abrir a demonstração](https://beladevduarte.github.io/fio-clinico/)**
 
+![Tela de laudos: resultados de um lado e, do outro, a página do laudo com o valor marcado](web/previa.png)
+
 Também funciona sem internet: baixe o repositório e abra [`web/index.html`](web/index.html) no navegador.
 
 - **Laudos:** cada valor aparece ao lado da página de onde saiu, com o trecho marcado.
 - **Evolução:** o mesmo exame ao longo do tempo, com a faixa que cada laboratório imprimiu e as contagens na mesma escala.
 - **Revisão:** a pessoa confere ou corrige cada valor lido. Só depois disso o laudo entra no histórico.
-- **Consulta:** resumo de uma folha, com as perguntas e os exames escolhidos, para imprimir.
+- **Consulta:** resumo com as perguntas, os exames escolhidos e a faixa de cada laudo, para imprimir.
 
 Os valores vêm do leitor, não do gabarito. A página não grava nada e não busca nada fora da pasta: ao recarregar, a revisão recomeça.
 
@@ -48,12 +50,14 @@ O leitor usa regras, sem IA: procura nomes de exames conhecidos e, perto de cada
 | Rodada 4: `litoral`, `mirante`, `nascente` | 294 | 83,3% | 83,3% | 86,7% | 39 | 39 |
 | Rodada 5: `olinda`, `paineira`, `quixaba` | 315 | 100,0% | 100,0% | 67,9% | 0 | 0 |
 
-A meta é 95% em valor e unidade, sem nenhuma falha calada. **Ainda não foi atingida.** Quem criou os formatos também escreveu o leitor, então um laudo real pode ser mais difícil do que esses números sugerem.
+A meta é 95% em valor e unidade, sem nenhuma falha calada. A rodada 5 foi a primeira a atingir, depois de uma rodada 4 pior que a anterior. **Uma rodada boa não encerra o assunto:** quem criou os formatos também escreveu o leitor, e um laudo real pode ser mais difícil do que esses números sugerem. A referência ainda falha quando o laudo a escreve de um jeito novo, mas nesse caso o valor vem marcado como duvidoso.
 
 O que cada rodada ensinou:
 
 - **Rodada 2.** O leitor desistia quando o resultado ficava algumas linhas abaixo do nome, pegava o valor antigo quando a coluna anterior vinha primeiro e só procurava a unidade ao lado do número. Exame não encontrado sumia sem aviso.
 - **Rodada 3.** Em "H: / M:", o M é de mulheres, e o leitor entendia masculino. Exame com a referência antes do resultado podia ficar com a faixa do exame de baixo. "Acima de 18 anos" era lido como limite.
+- **Rodada 4.** "Dosagem de creatinina" não era reconhecido como creatinina, e o exame sumia sem aviso. Nos leucócitos, o "100 %" que vem antes da contagem era lido como resultado.
+- **Rodada 5.** Mínimo e máximo em colunas separadas não eram entendidos como faixa. Data com ponto, como 09.10.2025, não era lida, e a medição não mostrava isso: a tabela abaixo ganhou a coluna da data.
 
 ### Com os formatos que ele já conhece
 
@@ -116,7 +120,7 @@ A pasta [`laudos/`](laudos) tem 50 PDFs, cada um com um JSON do que uma leitura 
 | `duna` | Resultado anterior ao lado do atual |
 | `estuario` | Datas por extenso e contagens em milhares: 7.250 vira 7,25 |
 
-Em [`laudos/rodada-2/`](laudos/rodada-2) e [`laudos/rodada-3/`](laudos/rodada-3) há mais 60, de seis formatos:
+Nas pastas [`rodada-2`](laudos/rodada-2), [`rodada-3`](laudos/rodada-3), [`rodada-4`](laudos/rodada-4) e [`rodada-5`](laudos/rodada-5) há mais 120, de doze formatos:
 
 | Formato | O que complica a leitura |
 | --- | --- |
@@ -126,6 +130,12 @@ Em [`laudos/rodada-2/`](laudos/rodada-2) e [`laudos/rodada-3/`](laudos/rodada-3)
 | `horizonte` | Dois exames lado a lado, em cartões |
 | `itapua` | Resultado na última coluna, siglas no lugar dos nomes, faixas "H:" e "M:" |
 | `jequitiba` | Ponto decimal, faixa por idade e histórico abaixo de cada exame |
+| `litoral` | Referência em categorias: desejável, limítrofe, alto |
+| `mirante` | Leucócitos com "100 %" antes da contagem e unidade no fim da linha |
+| `nascente` | "Dosagem de" antes do nome e resultados anteriores abaixo do atual |
+| `olinda` | Mínimo e máximo em colunas separadas |
+| `paineira` | Coluna do método antes do resultado e datas com ponto |
+| `quixaba` | Texto corrido, sem colunas, com sigla entre parênteses |
 
 O mesmo exame também muda de nome e de unidade entre eles, e alguns resultados vêm como "inferior a 0,01" em vez de um número.
 
