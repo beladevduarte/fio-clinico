@@ -185,6 +185,17 @@ public class NaoLidosTests
         Assert.Equal((minimo, maximo), (item.ReferenciaMinima, item.ReferenciaMaxima));
     }
 
+    [Theory]
+    [InlineData("70", "99", 70, 99)]
+    [InlineData("-", "190", null, 190)]
+    [InlineData("40", "-", 40, null)]
+    public void Minimo_e_maximo_em_colunas_separadas(string min, string max, int? minimo, int? maximo)
+    {
+        var item = Assert.Single(Ler((50, 700, "Exame"), (200, 700, "Resultado"), (300, 700, "Unidade"), (400, 700, "Mínimo"), (480, 700, "Máximo"),
+            (50, 684, "Glicose"), (200, 684, "85"), (300, 684, "mg/dL"), (400, 684, min), (480, 684, max)).Itens);
+        Assert.Equal((85m, minimo, maximo, Confianca.Alta), (item.Valor, item.ReferenciaMinima, item.ReferenciaMaxima, item.Confianca));
+    }
+
     private static LaudoLido Ler(params (int X, int Y, string Texto)[] textos)
     {
         var pdf = new DocumentoPdf("teste");

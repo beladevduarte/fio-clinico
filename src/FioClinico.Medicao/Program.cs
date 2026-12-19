@@ -29,8 +29,8 @@ if (args is [var arquivo])
 
 // Uma rodada nova é medida antes de entrar aqui. Depois disso, nenhum formato pode piorar.
 var piorou = placares.Where(p =>
-    p.Valor * 100 < p.Exames * Minimo || p.Unidade * 100 < p.Exames * Minimo || p.ErrosSemAviso + p.FaltasSemAviso > 0).ToList();
-foreach (var p in piorou) Console.Error.WriteLine($"{p.Formato}: abaixo de {Minimo}% em valor ou unidade, ou com falha sem aviso.");
+    p.Valor * 100 < p.Exames * Minimo || p.Unidade * 100 < p.Exames * Minimo || p.Datas * 100 < p.Laudos * Minimo || p.ErrosSemAviso + p.FaltasSemAviso > 0).ToList();
+foreach (var p in piorou) Console.Error.WriteLine($"{p.Formato}: abaixo de {Minimo}% em valor, unidade ou data, ou com falha sem aviso.");
 return piorou.Count == 0 ? 0 : 1;
 
 static List<Placar> Placares(IReadOnlyList<Laudo> laudos)
@@ -54,12 +54,12 @@ static string Tabela(IEnumerable<Placar> placares)
 {
     var linhas = new List<string>
     {
-        "| Formato | Exames | Valor | Unidade | Referência | Posição | Não encontrados | Errados | Sem aviso | Avisos à toa |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Formato | Exames | Valor | Unidade | Referência | Posição | Data da coleta | Não encontrados | Errados | Sem aviso | Avisos à toa |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     };
     linhas.AddRange(placares.Select(p =>
         $"| {p.Formato} | {p.Exames} | {Porcento(p.Valor, p.Exames)} | {Porcento(p.Unidade, p.Exames)} | " +
-        $"{Porcento(p.Referencia, p.Exames)} | {Porcento(p.Posicao, p.Exames)} | {p.Exames - p.Achados} | " +
+        $"{Porcento(p.Referencia, p.Exames)} | {Porcento(p.Posicao, p.Exames)} | {Porcento(p.Datas, p.Laudos)} | {p.Exames - p.Achados} | " +
         $"{p.ErrosComAviso + p.ErrosSemAviso} | {p.ErrosSemAviso + p.FaltasSemAviso} | {p.AvisosAToa} |"));
     return string.Join('\n', linhas);
 }

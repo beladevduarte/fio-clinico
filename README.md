@@ -60,20 +60,26 @@ O que cada rodada ensinou:
 Os defeitos acima foram corrigidos, e estes mesmos formatos hoje servem para impedir que voltem. Esta tabela não prova que a leitura funciona em outros laudos:
 
 <!-- acerto:inicio -->
-| Formato | Exames | Valor | Unidade | Referência | Posição | Não encontrados | Errados | Sem aviso | Avisos à toa |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `aurora` | 102 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
-| `baoba` | 113 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
-| `cais` | 105 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
-| `duna` | 113 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
-| `estuario` | 104 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
-| `foz` | 111 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
-| `garoa` | 98 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
-| `horizonte` | 95 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
-| `itapua` | 89 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
-| `jequitiba` | 107 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
-| `mangue` | 117 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
-| **Total** | 1154 | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| Formato | Exames | Valor | Unidade | Referência | Posição | Data da coleta | Não encontrados | Errados | Sem aviso | Avisos à toa |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `aurora` | 102 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `baoba` | 113 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `cais` | 105 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `duna` | 113 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `estuario` | 104 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `foz` | 111 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `garoa` | 98 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `horizonte` | 95 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `itapua` | 89 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `jequitiba` | 107 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `litoral` | 98 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `mangue` | 117 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `mirante` | 97 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `nascente` | 99 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `olinda` | 101 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `paineira` | 102 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| `quixaba` | 112 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
+| **Total** | 1763 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0 | 0 | 0 | 0 |
 <!-- acerto:fim -->
 
 "Sem aviso" soma os valores errados que o leitor deu como certos e os exames que ele deixou de fora sem dizer. "Avisos à toa" são dúvidas sobre algo que estava certo. Valor, unidade, referência e posição contam sobre todos os exames do gabarito, inclusive os não encontrados.

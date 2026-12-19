@@ -58,7 +58,7 @@ internal static class Padroes
     ];
 
     private static readonly string Data =
-        $@"(?:(?<dia>\d{{1,2}})/(?<mes>\d{{1,2}})/(?<ano>\d{{4}}|\d{{2}})(?!\d)|(?<dia>\d{{1,2}})º? de (?<nomeDoMes>{string.Join('|', Meses)}) de (?<ano>\d{{4}}))";
+        $@"(?:(?<dia>\d{{1,2}})(?<sep>[/.-])(?<mes>\d{{1,2}})\k<sep>(?<ano>\d{{4}}|\d{{2}})(?!\d)|(?<dia>\d{{1,2}})º? de (?<nomeDoMes>{string.Join('|', Meses)}) de (?<ano>\d{{4}}))";
 
     private static readonly Regex SoData = new(Data, Opcoes);
     private static readonly Regex Coleta = Rotulada("colet|colhid");

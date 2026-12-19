@@ -147,7 +147,8 @@ public static class Leitor
             else if (!Vocabulario.UnidadeCombina(nome.Codigo, Normalizacao.Normalizar(unidade))) duvidas.Add("a unidade não é comum para este exame");
 
             var fim = escolhido.Unidade is { } u ? u.Index + u.Length : numero.Index + numero.Length;
-            var referencia = Referencia.Procurar(trechos, linha, numero.Index, fim, sexo);
+            var referencia = (linha == 0 ? Referencia.EmColunas(trecho, cabecalho) : null)
+                ?? Referencia.Procurar(trechos, linha, numero.Index, fim, sexo);
             if (referencia is null) duvidas.Add("não achei o valor de referência");
             else if (referencia.Minimo is null && referencia.Maximo is null) duvidas.Add("não entendi o valor de referência");
             else if (referencia.Minimo > referencia.Maximo) duvidas.Add("os limites da referência estão invertidos");
@@ -177,7 +178,7 @@ public static class Leitor
 
             var posicao = trecho.PosicaoDe(numero.Index, numero.Length);
             var coluna = linhaDoNome && cabecalho is not null ? cabecalho.ColunaDe(posicao) : TipoDeColuna.Outra;
-            if (coluna is TipoDeColuna.Anterior or TipoDeColuna.Referencia) continue;
+            if (coluna is not (TipoDeColuna.Outra or TipoDeColuna.Atual)) continue;
 
             var candidato = new Candidato(numero, UnidadeDepois(texto, numero), posicao, coluna);
             // "201 ... inferior a 190 mg/dL": o limite que vem depois de um número é a referência.
