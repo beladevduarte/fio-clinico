@@ -1,0 +1,175 @@
+{
+  "versao": 1,
+  "arquivo": "q02-2-litoral.pdf",
+  "laboratorio": "Litoral Exemplo Análises",
+  "paciente": "Otávio de Exemplo",
+  "nascimento": "1969-12-09",
+  "sexo": "masculino",
+  "dataColeta": "2024-08-03",
+  "dataEmissao": "2024-08-07",
+  "paginas": 1,
+  "itens": [
+    {
+      "codigo": "HEMACIAS",
+      "nomeImpresso": "Hemácias",
+      "valorImpresso": "4,58",
+      "operador": "=",
+      "valor": 4.58,
+      "unidade": "milhões/mm³",
+      "referenciaImpressa": "de 4,30 a 5,70",
+      "referenciaMinima": 4.30,
+      "referenciaMaxima": 5.70,
+      "pagina": 1,
+      "caixa": {
+        "x": 230.54,
+        "y": 717.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "HEMOGLOBINA",
+      "nomeImpresso": "Hemoglobina",
+      "valorImpresso": "15,0",
+      "operador": "=",
+      "valor": 15.0,
+      "unidade": "g/dL",
+      "referenciaImpressa": "de 13,5 a 17,5",
+      "referenciaMinima": 13.5,
+      "referenciaMaxima": 17.5,
+      "pagina": 1,
+      "caixa": {
+        "x": 230.54,
+        "y": 691.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "HEMATOCRITO",
+      "nomeImpresso": "Hematócrito",
+      "valorImpresso": "44,5",
+      "operador": "=",
+      "valor": 44.5,
+      "unidade": "%",
+      "referenciaImpressa": "de 39,0 a 50,0",
+      "referenciaMinima": 39.0,
+      "referenciaMaxima": 50.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 230.54,
+        "y": 665.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "VCM",
+      "nomeImpresso": "VCM",
+      "valorImpresso": "97,2",
+      "operador": "=",
+      "valor": 97.2,
+      "unidade": "fL",
+      "referenciaImpressa": "de 80,0 a 100,0",
+      "referenciaMinima": 80.0,
+      "referenciaMaxima": 100.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 230.54,
+        "y": 639.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "LEUCOCITOS",
+      "nomeImpresso": "Leucócitos",
+      "valorImpresso": "7.490",
+      "operador": "=",
+      "valor": 7490,
+      "unidade": "/mm³",
+      "referenciaImpressa": "de 4.000 a 11.000",
+      "referenciaMinima": 4000,
+      "referenciaMaxima": 11000,
+      "pagina": 1,
+      "caixa": {
+        "x": 224.98,
+        "y": 613.80,
+        "largura": 25.02,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "PLAQUETAS",
+      "nomeImpresso": "Plaquetas",
+      "valorImpresso": "263.000",
+      "operador": "=",
+      "valor": 263000,
+      "unidade": "/mm³",
+      "referenciaImpressa": "de 150.000 a 450.000",
+      "referenciaMinima": 150000,
+      "referenciaMaxima": 450000,
+      "pagina": 1,
+      "caixa": {
+        "x": 213.86,
+        "y": 587.80,
+        "largura": 36.14,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "GLICOSE",
+      "nomeImpresso": "Glicose",
+      "valorImpresso": "98",
+      "operador": "=",
+      "valor": 98,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "Normal: de 70 a 99 mg/dL",
+      "referenciaMinima": 70,
+      "referenciaMaxima": 99,
+      "pagina": 1,
+      "caixa": {
+        "x": 238.88,
+        "y": 561.80,
+        "largura": 11.12,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "TSH",
+      "nomeImpresso": "TSH",
+      "valorImpresso": "inferior a 0,01",
+      "operador": "<",
+      "valor": 0.01,
+      "unidade": "µUI/mL",
+      "referenciaImpressa": "de 0,40 a 4,50",
+      "referenciaMinima": 0.40,
+      "referenciaMaxima": 4.50,
+      "pagina": 1,
+      "caixa": {
+        "x": 184.97,
+        "y": 513.80,
+        "largura": 65.03,
+        "altura": 10
+      }
+    },
+    {
+      "codigo": "CREATININA",
+      "nomeImpresso": "Creatinina",
+      "valorImpresso": "0,74",
+      "operador": "=",
+      "valor": 0.74,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "de 0,70 a 1,30",
+      "referenciaMinima": 0.70,
+      "referenciaMaxima": 1.30,
+      "pagina": 1,
+      "caixa": {
+        "x": 230.54,
+        "y": 487.80,
+        "largura": 19.46,
+        "altura": 10
+      }
+    }
+  ]
+}

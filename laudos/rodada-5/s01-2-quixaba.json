@@ -1,0 +1,175 @@
+{
+  "versao": 1,
+  "arquivo": "s01-2-quixaba.pdf",
+  "laboratorio": "Quixaba Exemplo Análises",
+  "paciente": "Marina de Exemplo",
+  "nascimento": "1979-10-28",
+  "sexo": "feminino",
+  "dataColeta": "2024-07-09",
+  "dataEmissao": "2024-07-12",
+  "paginas": 1,
+  "itens": [
+    {
+      "codigo": "HEMACIAS",
+      "nomeImpresso": "Hemácias",
+      "valorImpresso": "5,51",
+      "operador": "=",
+      "valor": 5.51,
+      "unidade": "milhões/mm³",
+      "referenciaImpressa": "3,90 a 5,00",
+      "referenciaMinima": 3.90,
+      "referenciaMaxima": 5.00,
+      "pagina": 1,
+      "caixa": {
+        "x": 92.76,
+        "y": 728.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMOGLOBINA",
+      "nomeImpresso": "Hemoglobina (Hb)",
+      "valorImpresso": "15,1",
+      "operador": "=",
+      "valor": 15.1,
+      "unidade": "g/dL",
+      "referenciaImpressa": "12,0 a 15,5",
+      "referenciaMinima": 12.0,
+      "referenciaMaxima": 15.5,
+      "pagina": 1,
+      "caixa": {
+        "x": 125.78,
+        "y": 710.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMATOCRITO",
+      "nomeImpresso": "Hematócrito (Ht)",
+      "valorImpresso": "45,7",
+      "operador": "=",
+      "valor": 45.7,
+      "unidade": "%",
+      "referenciaImpressa": "35,0 a 45,0",
+      "referenciaMinima": 35.0,
+      "referenciaMaxima": 45.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 118.76,
+        "y": 692.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "VCM",
+      "nomeImpresso": "Volume corpuscular médio (VCM)",
+      "valorImpresso": "82,9",
+      "operador": "=",
+      "valor": 82.9,
+      "unidade": "fL",
+      "referenciaImpressa": "80,0 a 100,0",
+      "referenciaMinima": 80.0,
+      "referenciaMaxima": 100.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 187.78,
+        "y": 674.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "LEUCOCITOS",
+      "nomeImpresso": "Leucócitos",
+      "valorImpresso": "6.220",
+      "operador": "=",
+      "valor": 6220,
+      "unidade": "/mm³",
+      "referenciaImpressa": "4.000 a 11.000",
+      "referenciaMinima": 4000,
+      "referenciaMaxima": 11000,
+      "pagina": 1,
+      "caixa": {
+        "x": 95.78,
+        "y": 656.02,
+        "largura": 22.52,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "PLAQUETAS",
+      "nomeImpresso": "Plaquetas",
+      "valorImpresso": "163.000",
+      "operador": "=",
+      "valor": 163000,
+      "unidade": "/mm³",
+      "referenciaImpressa": "150.000 a 450.000",
+      "referenciaMinima": 150000,
+      "referenciaMaxima": 450000,
+      "pagina": 1,
+      "caixa": {
+        "x": 92.78,
+        "y": 638.02,
+        "largura": 32.53,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "GLICOSE",
+      "nomeImpresso": "Glicose",
+      "valorImpresso": "99",
+      "operador": "=",
+      "valor": 99,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "70 a 99",
+      "referenciaMinima": 70,
+      "referenciaMaxima": 99,
+      "pagina": 1,
+      "caixa": {
+        "x": 82.76,
+        "y": 620.02,
+        "largura": 10.01,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "TSH",
+      "nomeImpresso": "Hormônio tireoestimulante (TSH)",
+      "valorImpresso": "2,26",
+      "operador": "=",
+      "valor": 2.26,
+      "unidade": "µUI/mL",
+      "referenciaImpressa": "0,40 a 4,50",
+      "referenciaMinima": 0.40,
+      "referenciaMaxima": 4.50,
+      "pagina": 1,
+      "caixa": {
+        "x": 184.28,
+        "y": 602.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "CREATININA",
+      "nomeImpresso": "Creatinina",
+      "valorImpresso": "1,07",
+      "operador": "=",
+      "valor": 1.07,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "0,50 a 1,10",
+      "referenciaMinima": 0.50,
+      "referenciaMaxima": 1.10,
+      "pagina": 1,
+      "caixa": {
+        "x": 93.77,
+        "y": 584.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    }
+  ]
+}

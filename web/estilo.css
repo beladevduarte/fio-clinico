@@ -80,7 +80,7 @@ footer { border-top: 1px solid var(--linha); padding: 18px var(--lado) 24px; col
 .botao:hover { background: #09675e; }
 .botao.claro { background: #fff; color: var(--acao); }
 .botao.claro:hover { background: #e7f3f0; }
-.botao:disabled { background: #dfe8e6; border-color: #dfe8e6; color: #6a7f7c; cursor: default; }
+.botao:disabled { background: #dfe8e6; border-color: #dfe8e6; color: #566b68; cursor: default; }
 
 /* Resultados */
 .grupo { display: flex; align-items: center; gap: 10px; padding: 16px 18px 8px; }
@@ -159,6 +159,8 @@ th, td { padding: 11px 16px; border-top: 1px solid var(--linha); vertical-align:
 .impresso > header { display: flex; justify-content: space-between; gap: 20px; border-bottom: 2px solid var(--petroleo); padding-bottom: 14px; margin-bottom: 8px; }
 .impresso h3 { margin: 24px 0 6px; }
 .impresso th, .impresso td { padding: 8px 10px 8px 0; font-size: 15px; }
+.impresso td small { display: block; font-size: 13px; line-height: 1.4; }
+.falta { margin-bottom: 12px; }
 .impresso ul { margin: 0; padding-left: 20px; overflow-wrap: anywhere; }
 .impresso .rodape { margin-top: 28px; font-size: 13px; color: var(--apoio); }
 .rolar { overflow-x: auto; }
@@ -220,9 +222,12 @@ th, td { padding: 11px 16px; border-top: 1px solid var(--linha); vertical-align:
 }
 
 @media print {
-  .topo, .prontuario, footer, .opcoes, .cabeca { display: none; }
+  @page { size: A4; margin: 16mm 14mm; }
+  .topo, .prontuario, footer, .opcoes, .cabeca, .falta, .pular { display: none; }
   body, main { background: #fff; padding: 0; display: block; }
   .montar { display: block; }
   .impresso { border: 0; box-shadow: none; padding: 0; }
+  .impresso th, .impresso td { font-size: 10.5pt; }
+  .impresso td small { font-size: 9pt; }
   tr { break-inside: avoid; }
 }

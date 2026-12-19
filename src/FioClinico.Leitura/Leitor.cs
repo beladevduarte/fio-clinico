@@ -38,7 +38,9 @@ public static class Leitor
         return new(texto.Length > 0, coleta, Padroes.DataDeEmissao(texto), Padroes.DataDeNascimento(texto), sexo, itens, naoLidos);
     }
 
-    private sealed record NomeAchado(int Linha, double Esquerda, double Direita, string Codigo, string Nome);
+    /// <param name="Esquerda">Começo do título, que pode ser "Dosagem de" antes do nome.</param>
+    /// <param name="FimNoTexto">Quantos caracteres o título ocupa, até o fim do nome.</param>
+    private sealed record NomeAchado(int Linha, double Esquerda, double Direita, string Codigo, string Nome, int FimNoTexto);
 
     private sealed record Candidato(Match Numero, Group? Unidade, Posicao Posicao, TipoDeColuna Coluna)
     {
@@ -76,8 +78,13 @@ public static class Leitor
 
         for (var i = 0; i < linhas.Count; i++)
         {
-            if (!usadas.Contains(i) && cabecalhos[i] is null && PareceResultado(linhas[i].Trecho.Normal))
-                naoLidos.Add(new(linhas[i].Trecho.Original.Replace('\t', ' '), pagina, "parece um resultado, mas não reconheci o exame", null));
+            if (usadas.Contains(i) || cabecalhos[i] is not null) continue;
+            var semNome = ResultadoSemNome(linhas[i].Trecho.Normal);
+            if (!semNome && !PareceResultado(linhas[i].Trecho.Normal)) continue;
+
+            // "Resultado: 30 mg/dL" sozinho não diz de que exame é. A linha de cima costuma dizer.
+            var acima = semNome && i > 0 && !usadas.Contains(i - 1) ? linhas[i - 1].Trecho.Original + " " : "";
+            naoLidos.Add(new((acima + linhas[i].Trecho.Original).Replace('\t', ' '), pagina, "parece um resultado, mas não reconheci o exame", null));
         }
 
         return (itens, naoLidos);
@@ -86,20 +93,21 @@ public static class Leitor
     private static IEnumerable<NomeAchado> NomesNa(Linha linha, int indice)
     {
         var trecho = linha.Trecho;
-        var achados = Vocabulario.Nome.Matches(trecho.Normal).Select(m => m.Groups["nome"]).ToList();
+        var achados = Vocabulario.Nome.Matches(trecho.Normal)
+            .Select(m => (Nome: m.Groups["nome"], Inicio: m.Index + m.Length - m.Value.TrimStart().Length)).ToList();
         for (var i = 0; i < achados.Count; i++)
         {
-            var g = achados[i];
-            var fim = i + 1 < achados.Count ? trecho.LetraEm(achados[i + 1].Index)!.StartBaseLine.X : double.MaxValue;
-            yield return new(indice, trecho.LetraEm(g.Index)!.StartBaseLine.X, fim, Vocabulario.CodigoDe(g.Value),
-                trecho.Original.Substring(g.Index, g.Length));
+            var (g, inicio) = achados[i];
+            var fim = i + 1 < achados.Count ? trecho.LetraEm(achados[i + 1].Inicio)!.StartBaseLine.X : double.MaxValue;
+            yield return new(indice, trecho.LetraEm(inicio)!.StartBaseLine.X, fim, Vocabulario.CodigoDe(g.Value),
+                trecho.Original.Substring(g.Index, g.Length), g.Index + g.Length - inicio);
         }
     }
 
     /// <summary>O resto da linha do nome e as linhas logo abaixo, até começar outro exame ou outra tabela.</summary>
     private static List<Trecho> Redondeza(List<Linha> linhas, Cabecalho?[] cabecalhos, List<NomeAchado> nomes, NomeAchado nome)
     {
-        var trechos = new List<Trecho> { linhas[nome.Linha].Entre(nome.Esquerda, nome.Direita).APartirDe(nome.Nome.Length) };
+        var trechos = new List<Trecho> { linhas[nome.Linha].Entre(nome.Esquerda, nome.Direita).APartirDe(nome.FimNoTexto) };
         var resultados = Contar(trechos[0]);
         for (var i = nome.Linha + 1; i < linhas.Count && trechos.Count < MaximoDeLinhas; i++)
         {
@@ -139,7 +147,8 @@ public static class Leitor
             else if (!Vocabulario.UnidadeCombina(nome.Codigo, Normalizacao.Normalizar(unidade))) duvidas.Add("a unidade não é comum para este exame");
 
             var fim = escolhido.Unidade is { } u ? u.Index + u.Length : numero.Index + numero.Length;
-            var referencia = Referencia.Procurar(trechos, linha, numero.Index, fim, sexo);
+            var referencia = (linha == 0 ? Referencia.EmColunas(trecho, cabecalho) : null)
+                ?? Referencia.Procurar(trechos, linha, numero.Index, fim, sexo);
             if (referencia is null) duvidas.Add("não achei o valor de referência");
             else if (referencia.Minimo is null && referencia.Maximo is null) duvidas.Add("não entendi o valor de referência");
             else if (referencia.Minimo > referencia.Maximo) duvidas.Add("os limites da referência estão invertidos");
@@ -169,7 +178,7 @@ public static class Leitor
 
             var posicao = trecho.PosicaoDe(numero.Index, numero.Length);
             var coluna = linhaDoNome && cabecalho is not null ? cabecalho.ColunaDe(posicao) : TipoDeColuna.Outra;
-            if (coluna is TipoDeColuna.Anterior or TipoDeColuna.Referencia) continue;
+            if (coluna is not (TipoDeColuna.Outra or TipoDeColuna.Atual)) continue;
 
             var candidato = new Candidato(numero, UnidadeDepois(texto, numero), posicao, coluna);
             // "201 ... inferior a 190 mg/dL": o limite que vem depois de um número é a referência.
@@ -184,6 +193,8 @@ public static class Leitor
     {
         var combinam = candidatos.Where(c => c.Unidade is not null && Vocabulario.UnidadeCombina(codigo, c.Unidade.Value)).ToList();
         if (combinam.Count == 0) combinam = [.. candidatos.Where(c => c.Coluna == TipoDeColuna.Atual)];
+        // Leucócitos vêm com "100 %" antes da contagem: unidade de outra coisa tira o número da disputa.
+        if (combinam.Count == 0) combinam = [.. candidatos.Where(c => c.Unidade is null)];
         if (combinam.Count == 0) combinam = candidatos;
         if (combinam.Count > 1) duvidas.Add("há mais de um número que pode ser o resultado");
         return combinam[0];
@@ -210,6 +221,11 @@ public static class Leitor
 
     private static Group? UnidadeDepois(string texto, Match numero) =>
         Padroes.UnidadeLogoDepois.Match(texto, numero.Index + numero.Length) is { Success: true } m ? m.Groups["unidade"] : null;
+
+    /// <summary>"Resultado: 30 mg/dL", sem dizer na mesma linha de que exame é.</summary>
+    private static bool ResultadoSemNome(string texto) =>
+        Padroes.RotuloDeResultado.IsMatch(texto)
+        && NumerosSoltos(texto).Any(n => Padroes.AntesDeResultado.IsMatch(texto[..n.Index]) && UnidadeDepois(texto, n) is not null);
 
     /// <summary>Linha que começa com um nome e traz número e, em qualquer ordem, unidade ou faixa de referência.</summary>
     private static bool PareceResultado(string texto)

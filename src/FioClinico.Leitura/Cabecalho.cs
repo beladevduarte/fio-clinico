@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 namespace FioClinico.Leitura;
 
-internal enum TipoDeColuna { Outra, Atual, Anterior, Referencia }
+internal enum TipoDeColuna { Outra, Atual, Anterior, Referencia, Minimo, Maximo }
 
 /// <summary>
 /// Linha de títulos de uma tabela. Serve para saber a que coluna um número pertence, principalmente
@@ -12,7 +12,7 @@ internal sealed class Cabecalho
 {
     private static readonly Regex Titulo = new(
         @"(?<anterior>(?:resultados? )?anterior(?:es)?)|(?<data>\d{1,2}/\d{1,2}/(?:\d{4}|\d{2}))|(?<atual>resultado(?: atual)?|atual|valor encontrado)" +
-        @"|(?<referencia>(?:(?:valor(?:es)?|intervalo|faixa) de )?referencia|vr)|(?<outra>exames?|analitos?|testes?|unidades?|metodo|material)",
+        @"|(?<referencia>(?:(?:valor(?:es)?|intervalo|faixa) de )?referencia|vr)|(?<minimo>min(?:imo|\.|(?![a-z])))|(?<maximo>max(?:imo|\.|(?![a-z])))|(?<outra>exames?|analitos?|testes?|unidades?|metodo|material)",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     private readonly List<(TipoDeColuna Tipo, Posicao Posicao)> _colunas;
@@ -36,6 +36,8 @@ internal sealed class Cabecalho
         return new([.. titulos.Select(t => (TipoDe(t, atual), linha.PosicaoDe(t.Index, t.Length)))]);
     }
 
+    public bool SeparaLimites => _colunas.Any(c => c.Tipo == TipoDeColuna.Minimo) && _colunas.Any(c => c.Tipo == TipoDeColuna.Maximo);
+
     public TipoDeColuna ColunaDe(Posicao numero) => _colunas.MinBy(c => Distancia(c.Posicao, numero)).Tipo;
 
     private static TipoDeColuna TipoDe(Match titulo, DateOnly? atual)
@@ -43,6 +45,8 @@ internal sealed class Cabecalho
         if (titulo.Groups["data"].Success) return Padroes.LerData(titulo.Value) == atual ? TipoDeColuna.Atual : TipoDeColuna.Anterior;
         if (titulo.Groups["anterior"].Success) return TipoDeColuna.Anterior;
         if (titulo.Groups["atual"].Success) return TipoDeColuna.Atual;
+        if (titulo.Groups["minimo"].Success) return TipoDeColuna.Minimo;
+        if (titulo.Groups["maximo"].Success) return TipoDeColuna.Maximo;
         return titulo.Groups["referencia"].Success ? TipoDeColuna.Referencia : TipoDeColuna.Outra;
     }
 

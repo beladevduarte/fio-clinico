@@ -1,0 +1,157 @@
+{
+  "versao": 1,
+  "arquivo": "s05-1-quixaba.pdf",
+  "laboratorio": "Quixaba Exemplo Análises",
+  "paciente": "Lívia de Exemplo",
+  "nascimento": "1974-07-08",
+  "sexo": "feminino",
+  "dataColeta": "2024-02-12",
+  "dataEmissao": "2024-02-14",
+  "paginas": 1,
+  "itens": [
+    {
+      "codigo": "HEMACIAS",
+      "nomeImpresso": "Hemácias",
+      "valorImpresso": "3,56",
+      "operador": "=",
+      "valor": 3.56,
+      "unidade": "milhões/mm³",
+      "referenciaImpressa": "3,90 a 5,00",
+      "referenciaMinima": 3.90,
+      "referenciaMaxima": 5.00,
+      "pagina": 1,
+      "caixa": {
+        "x": 92.76,
+        "y": 728.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMOGLOBINA",
+      "nomeImpresso": "Hemoglobina (Hb)",
+      "valorImpresso": "11,1",
+      "operador": "=",
+      "valor": 11.1,
+      "unidade": "g/dL",
+      "referenciaImpressa": "12,0 a 15,5",
+      "referenciaMinima": 12.0,
+      "referenciaMaxima": 15.5,
+      "pagina": 1,
+      "caixa": {
+        "x": 125.78,
+        "y": 710.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMATOCRITO",
+      "nomeImpresso": "Hematócrito (Ht)",
+      "valorImpresso": "33,5",
+      "operador": "=",
+      "valor": 33.5,
+      "unidade": "%",
+      "referenciaImpressa": "35,0 a 45,0",
+      "referenciaMinima": 35.0,
+      "referenciaMaxima": 45.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 118.76,
+        "y": 692.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "VCM",
+      "nomeImpresso": "Volume corpuscular médio (VCM)",
+      "valorImpresso": "94,1",
+      "operador": "=",
+      "valor": 94.1,
+      "unidade": "fL",
+      "referenciaImpressa": "80,0 a 100,0",
+      "referenciaMinima": 80.0,
+      "referenciaMaxima": 100.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 187.78,
+        "y": 674.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "LEUCOCITOS",
+      "nomeImpresso": "Leucócitos",
+      "valorImpresso": "12.930",
+      "operador": "=",
+      "valor": 12930,
+      "unidade": "/mm³",
+      "referenciaImpressa": "4.000 a 11.000",
+      "referenciaMinima": 4000,
+      "referenciaMaxima": 11000,
+      "pagina": 1,
+      "caixa": {
+        "x": 95.78,
+        "y": 656.02,
+        "largura": 27.52,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "PLAQUETAS",
+      "nomeImpresso": "Plaquetas",
+      "valorImpresso": "391.000",
+      "operador": "=",
+      "valor": 391000,
+      "unidade": "/mm³",
+      "referenciaImpressa": "150.000 a 450.000",
+      "referenciaMinima": 150000,
+      "referenciaMaxima": 450000,
+      "pagina": 1,
+      "caixa": {
+        "x": 92.78,
+        "y": 638.02,
+        "largura": 32.53,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "GLICOSE",
+      "nomeImpresso": "Glicose",
+      "valorImpresso": "69",
+      "operador": "=",
+      "valor": 69,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "70 a 99",
+      "referenciaMinima": 70,
+      "referenciaMaxima": 99,
+      "pagina": 1,
+      "caixa": {
+        "x": 82.76,
+        "y": 620.02,
+        "largura": 10.01,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "TSH",
+      "nomeImpresso": "Hormônio tireoestimulante (TSH)",
+      "valorImpresso": "3,28",
+      "operador": "=",
+      "valor": 3.28,
+      "unidade": "µUI/mL",
+      "referenciaImpressa": "0,40 a 4,50",
+      "referenciaMinima": 0.40,
+      "referenciaMaxima": 4.50,
+      "pagina": 1,
+      "caixa": {
+        "x": 184.28,
+        "y": 602.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    }
+  ]
+}
