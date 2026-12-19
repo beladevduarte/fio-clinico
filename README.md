@@ -45,6 +45,7 @@ O leitor usa regras, sem IA: procura nomes de exames conhecidos e, perto de cada
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Rodada 2: `foz`, `garoa`, `mangue` | 326 | 42,6% | 6,1% | 55,8% | 124 | 124 |
 | Rodada 3: `horizonte`, `itapua`, `jequitiba` | 291 | 87,6% | 87,6% | 65,9% | 36 | 49 |
+| Rodada 4: `litoral`, `mirante`, `nascente` | 294 | 83,3% | 83,3% | 86,7% | 39 | 39 |
 
 A meta é 95% em valor e unidade, sem nenhuma falha calada. **Ainda não foi atingida.** Quem criou os formatos também escreveu o leitor, então um laudo real pode ser mais difícil do que esses números sugerem.
 
