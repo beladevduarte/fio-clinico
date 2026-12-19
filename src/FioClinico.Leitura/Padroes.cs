@@ -10,8 +10,8 @@ internal static class Padroes
 
     // Não aceita pedaço de data, de número maior nem de unidade, como o 10 de "10³".
     private const string Numero = @"(?<![\w/]|\d[.,])(?:\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?|\d+\.\d+)(?!\d|/\d|[.,]\d|[³⁶^])";
-    private const string MenorQue = @"<=?|inferior a|menor que|abaixo de|ate";
-    private const string MaiorQue = @">=?|superior a|maior que|acima de";
+    private const string MenorQue = @"<=?|≤|(?:inferior|menor) ou igual a|inferior a|menor que|abaixo de|ate";
+    private const string MaiorQue = @">=?|≥|(?:superior|maior) ou igual a|superior a|maior que|acima de";
 
     public static readonly Regex Valor = new($@"(?:(?<menor>{MenorQue}) *|(?<maior>{MaiorQue}) *)?(?<numero>{Numero})", Opcoes);
 
