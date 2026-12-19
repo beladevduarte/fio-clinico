@@ -1,0 +1,37 @@
+name: site
+
+# Publica a pasta web/ no GitHub Pages. Só arquivos estáticos, com dados fictícios.
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/site.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.site.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Separar o que vai para o ar
+        run: |
+          cp -r web site
+          rm site/gerar-paginas.ps1
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: site
+        uses: actions/deploy-pages@v4
