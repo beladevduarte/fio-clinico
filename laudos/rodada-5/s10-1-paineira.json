@@ -1,0 +1,157 @@
+{
+  "versao": 1,
+  "arquivo": "s10-1-paineira.pdf",
+  "laboratorio": "Paineira Exemplo Diagnóstica",
+  "paciente": "Raimundo de Exemplo",
+  "nascimento": "1980-12-11",
+  "sexo": "masculino",
+  "dataColeta": "2024-01-18",
+  "dataEmissao": "2024-01-20",
+  "paginas": 1,
+  "itens": [
+    {
+      "codigo": "HEMACIAS",
+      "nomeImpresso": "Hemácias",
+      "valorImpresso": "4,94",
+      "operador": "=",
+      "valor": 4.94,
+      "unidade": "milhões/mm³",
+      "referenciaImpressa": "4,30 a 5,70",
+      "referenciaMinima": 4.30,
+      "referenciaMaxima": 5.70,
+      "pagina": 1,
+      "caixa": {
+        "x": 330,
+        "y": 711.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMOGLOBINA",
+      "nomeImpresso": "Hemoglobina",
+      "valorImpresso": "14,2",
+      "operador": "=",
+      "valor": 14.2,
+      "unidade": "g/dL",
+      "referenciaImpressa": "13,5 a 17,5",
+      "referenciaMinima": 13.5,
+      "referenciaMaxima": 17.5,
+      "pagina": 1,
+      "caixa": {
+        "x": 330,
+        "y": 696.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMATOCRITO",
+      "nomeImpresso": "Hematócrito",
+      "valorImpresso": "42,0",
+      "operador": "=",
+      "valor": 42,
+      "unidade": "%",
+      "referenciaImpressa": "39,0 a 50,0",
+      "referenciaMinima": 39.0,
+      "referenciaMaxima": 50.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 330,
+        "y": 681.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "VCM",
+      "nomeImpresso": "VCM",
+      "valorImpresso": "85,0",
+      "operador": "=",
+      "valor": 85.0,
+      "unidade": "fL",
+      "referenciaImpressa": "80,0 a 100,0",
+      "referenciaMinima": 80.0,
+      "referenciaMaxima": 100.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 330,
+        "y": 666.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "LEUCOCITOS",
+      "nomeImpresso": "Leucócitos",
+      "valorImpresso": "11.560",
+      "operador": "=",
+      "valor": 11560,
+      "unidade": "/mm³",
+      "referenciaImpressa": "4.000 a 11.000",
+      "referenciaMinima": 4000,
+      "referenciaMaxima": 11000,
+      "pagina": 1,
+      "caixa": {
+        "x": 330,
+        "y": 651.02,
+        "largura": 27.52,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "PLAQUETAS",
+      "nomeImpresso": "Plaquetas",
+      "valorImpresso": "256.000",
+      "operador": "=",
+      "valor": 256000,
+      "unidade": "/mm³",
+      "referenciaImpressa": "150.000 a 450.000",
+      "referenciaMinima": 150000,
+      "referenciaMaxima": 450000,
+      "pagina": 1,
+      "caixa": {
+        "x": 330,
+        "y": 636.02,
+        "largura": 32.53,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "GLICOSE",
+      "nomeImpresso": "Glicose, plasma",
+      "valorImpresso": "69",
+      "operador": "=",
+      "valor": 69,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "70 a 99",
+      "referenciaMinima": 70,
+      "referenciaMaxima": 99,
+      "pagina": 1,
+      "caixa": {
+        "x": 330,
+        "y": 594.02,
+        "largura": 10.01,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "TSH",
+      "nomeImpresso": "TSH",
+      "valorImpresso": "2,65",
+      "operador": "=",
+      "valor": 2.65,
+      "unidade": "µUI/mL",
+      "referenciaImpressa": "0,40 a 4,50",
+      "referenciaMinima": 0.40,
+      "referenciaMaxima": 4.50,
+      "pagina": 1,
+      "caixa": {
+        "x": 330,
+        "y": 552.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    }
+  ]
+}
