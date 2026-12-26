@@ -18,7 +18,9 @@ O projeto começa pelos laudos porque, sem gabarito, não há como saber se a le
 
 ## As telas
 
-Abra [`web/index.html`](web/index.html) no navegador. Não precisa instalar nada.
+**[Abrir a demonstração](https://beladevduarte.github.io/fio-clinico/)**
+
+Também funciona sem internet: baixe o repositório e abra [`web/index.html`](web/index.html) no navegador.
 
 - **Laudos:** cada valor aparece ao lado da página de onde saiu, com o trecho marcado.
 - **Evolução:** o mesmo exame ao longo do tempo, com a faixa que cada laboratório imprimiu e as contagens na mesma escala.
