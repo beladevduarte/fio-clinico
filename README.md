@@ -59,6 +59,8 @@ O que cada rodada ensinou:
 - **Rodada 4.** "Dosagem de creatinina" não era reconhecido como creatinina, e o exame sumia sem aviso. Nos leucócitos, o "100 %" que vem antes da contagem era lido como resultado.
 - **Rodada 5.** Mínimo e máximo em colunas separadas não eram entendidos como faixa. Data com ponto, como 09.10.2025, não era lida, e a medição não mostrava isso: a tabela abaixo ganhou a coluna da data.
 
+Uma revisão do código encontrou erros sem aviso que nenhuma rodada mostrava, porque nenhum formato fictício trazia esses casos: TSH `0.012` lido como 12, "Creatinina (urina)" lida como a do sangue, "Glicose 120 min" lida como a de jejum e o sexo do paciente tirado da tabela de referência. Foram corrigidos e viraram testes em [`ErrosCaladosTests.cs`](tests/FioClinico.Leitura.Tests/ErrosCaladosTests.cs). Eles não mudam a tabela acima: o próximo primeiro contato só será medido na rodada 6.
+
 ### Com os formatos que ele já conhece
 
 Os defeitos acima foram corrigidos, e estes mesmos formatos hoje servem para impedir que voltem. Esta tabela não prova que a leitura funciona em outros laudos:
@@ -167,13 +169,14 @@ Precisa do [.NET 10](https://dotnet.microsoft.com/download).
 dotnet run --project src/FioClinico.Laudos -- gerar laudos
 dotnet run --project src/FioClinico.Laudos -- conferir laudos
 dotnet test
+node --test tests/web/*.test.js
 ```
 
 ## Decisões
 
 - **Mesma entrada, mesmos bytes.** O gerador tem sorteio e escritor de PDF próprios, sem data de criação nem identificador aleatório. Por isso o CI consegue gerar tudo de novo e comparar.
 - **Conferência por fora.** Os testes abrem os PDFs com o [PdfPig](https://github.com/UglyToad/PdfPig), que não participa da geração, e verificam se cada valor do gabarito está na posição indicada.
-- **Documento real não entra.** O CI recusa PDF fora de `laudos/` e qualquer arquivo dentro dela que não tenha saído do gerador.
+- **Documento real não entra.** O CI recusa PDF, imagem, planilha e arquivo compactado fora dos lugares conhecidos e qualquer arquivo dentro dela que não tenha saído do gerador.
 - **Medição com limite.** O CI falha se qualquer formato conhecido ficar abaixo de 95% em valor ou unidade ou tiver falha sem aviso, e também se a tabela estiver desatualizada.
 - **Valores coerentes.** VCM bate com hematócrito e hemácias, e o colesterol total bate com as frações.
 
@@ -181,6 +184,7 @@ dotnet test
 
 - Acertar nestes laudos não prova acerto em laudos reais, que variam muito mais.
 - Os PDFs têm texto selecionável. Foto e documento escaneado ainda não estão cobertos.
+- A revisão corrige o valor, mas ainda não a unidade nem a faixa de referência lidas.
 - As faixas de referência imitam o formato de um laudo e não servem para avaliar exame de ninguém.
 
 ## Licença
