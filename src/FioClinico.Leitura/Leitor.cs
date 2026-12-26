@@ -28,14 +28,18 @@ public static class Leitor
         }
 
         var texto = string.Join('\n', paginas.SelectMany(p => p).Select(l => l.Trecho.Normal));
-        var (sexo, coleta) = (Padroes.Sexo(texto), Padroes.DataDeColeta(texto));
+        var (sexo, coleta, emissao) = (Padroes.Sexo(texto), Padroes.DataDeColeta(texto), Padroes.DataDeEmissao(texto));
+        var nascimento = Padroes.DataDeNascimento(texto, coleta ?? emissao ?? DateOnly.FromDateTime(DateTime.Today));
+        // Títulos lado a lado, "Nascimento  Coleta", levam os dois campos à mesma data. Melhor não saber do que errar.
+        if (coleta == nascimento) coleta = null;
+        if (emissao == nascimento) emissao = null;
         var lidas = paginas.Select((linhas, i) => LerPagina(linhas, i + 1, sexo, coleta)).ToList();
         var itens = DuvidarDeRepetidos([.. lidas.SelectMany(p => p.Itens)]);
 
         // O nome do exame também aparece em título de seção. Só falta de verdade se não foi lido em lugar nenhum.
         var codigos = itens.Select(i => i.Codigo).ToHashSet();
         var naoLidos = lidas.SelectMany(p => p.NaoLidos).Where(n => n.Codigo is null || !codigos.Contains(n.Codigo)).ToList();
-        return new(texto.Length > 0, coleta, Padroes.DataDeEmissao(texto), Padroes.DataDeNascimento(texto), sexo, itens, naoLidos);
+        return new(texto.Length > 0, coleta, emissao, nascimento, sexo, itens, naoLidos);
     }
 
     /// <param name="Esquerda">Começo do título, que pode ser "Dosagem de" antes do nome.</param>
@@ -132,6 +136,8 @@ public static class Leitor
     {
         for (var linha = 0; linha < trechos.Count; linha++)
         {
+            // Sem isto, o limite da referência passaria por resultado do exame que não foi feito.
+            if (Padroes.SemResultado.IsMatch(trechos[linha].Normal)) return null;
             var candidatos = Candidatos(trechos[linha], cabecalho, linha == 0);
             if (candidatos.Count == 0) continue;
 
@@ -146,9 +152,12 @@ public static class Leitor
             if (unidade is null) duvidas.Add("não achei a unidade");
             else if (!Vocabulario.UnidadeCombina(nome.Codigo, Normalizacao.Normalizar(unidade))) duvidas.Add("a unidade não é comum para este exame");
 
+            if (trechos.Any(t => Padroes.MaterialUrina.IsMatch(t.Normal))) duvidas.Add("o material parece ser urina, e não sangue");
+
+            var pontoDecimal = Vocabulario.PontoEDecimal(nome.Codigo, unidade is null ? null : Normalizacao.Normalizar(unidade));
             var fim = escolhido.Unidade is { } u ? u.Index + u.Length : numero.Index + numero.Length;
-            var referencia = (linha == 0 ? Referencia.EmColunas(trecho, cabecalho) : null)
-                ?? Referencia.Procurar(trechos, linha, numero.Index, fim, sexo);
+            var referencia = (linha == 0 ? Referencia.EmColunas(trecho, cabecalho, pontoDecimal) : null)
+                ?? Referencia.Procurar(trechos, linha, numero.Index, fim, sexo, pontoDecimal);
             if (referencia is null) duvidas.Add("não achei o valor de referência");
             else if (referencia.Minimo is null && referencia.Maximo is null) duvidas.Add("não entendi o valor de referência");
             else if (referencia.Minimo > referencia.Maximo) duvidas.Add("os limites da referência estão invertidos");
@@ -156,7 +165,7 @@ public static class Leitor
 
             var operador = numero.Groups["menor"].Success ? "<" : numero.Groups["maior"].Success ? ">" : "=";
             var item = new ItemLido(nome.Codigo, nome.Nome, trecho.Original.Substring(numero.Index, numero.Length), operador,
-                Padroes.Converter(numero.Groups["numero"].Value), unidade, referencia?.Texto, referencia?.Minimo, referencia?.Maximo,
+                Padroes.Converter(numero.Groups["numero"].Value, pontoDecimal), unidade, referencia?.Texto, referencia?.Minimo, referencia?.Maximo,
                 pagina, escolhido.Posicao, duvidas.Count == 0 ? Confianca.Alta : Confianca.Baixa, duvidas);
             return (item, Math.Max(linha, referencia?.UltimaLinha ?? 0));
         }

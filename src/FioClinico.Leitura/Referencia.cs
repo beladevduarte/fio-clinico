@@ -6,21 +6,21 @@ namespace FioClinico.Leitura;
 internal sealed record Referencia(string Texto, decimal? Minimo, decimal? Maximo, bool VariasFaixas, int UltimaLinha)
 {
     /// <summary>Procura na linha do resultado, depois dele e antes dele, e só então nas linhas de baixo.</summary>
-    public static Referencia? Procurar(List<Trecho> trechos, int linha, int inicioDoResultado, int fimDoResultado, string? sexo)
+    public static Referencia? Procurar(List<Trecho> trechos, int linha, int inicioDoResultado, int fimDoResultado, string? sexo, bool pontoDecimal)
     {
-        if (Na(trechos, linha, fimDoResultado, trechos[linha].Tamanho, sexo) is { } depois) return depois;
-        if (Na(trechos, linha, 0, inicioDoResultado, sexo) is { } antes) return antes;
+        if (Na(trechos, linha, fimDoResultado, trechos[linha].Tamanho, sexo, pontoDecimal) is { } depois) return depois;
+        if (Na(trechos, linha, 0, inicioDoResultado, sexo, pontoDecimal) is { } antes) return antes;
         for (var i = linha + 1; i < trechos.Count; i++)
         {
             if (!DeReferencia(trechos[i].Normal)) continue;
-            if (Na(trechos, i, 0, trechos[i].Tamanho, sexo) is { } abaixo) return abaixo;
+            if (Na(trechos, i, 0, trechos[i].Tamanho, sexo, pontoDecimal) is { } abaixo) return abaixo;
         }
 
         return null;
     }
 
     /// <summary>Tabela com uma coluna para o mínimo e outra para o máximo. Lado sem limite costuma vir com traço.</summary>
-    public static Referencia? EmColunas(Trecho trecho, Cabecalho? cabecalho)
+    public static Referencia? EmColunas(Trecho trecho, Cabecalho? cabecalho, bool pontoDecimal)
     {
         if (cabecalho is not { SeparaLimites: true }) return null;
         var numeros = Padroes.Valor.Matches(trecho.Normal)
@@ -31,7 +31,7 @@ internal sealed record Referencia(string Texto, decimal? Minimo, decimal? Maximo
 
         Match? Na(TipoDeColuna coluna) => numeros.Where(n => n.Coluna == coluna).Select(n => n.Match).FirstOrDefault();
         string Texto(Match? m) => m is null ? "-" : trecho.Original.Substring(m.Index, m.Length);
-        static decimal? Valor(Match? m) => m is null ? null : Padroes.Converter(m.Groups["numero"].Value);
+        decimal? Valor(Match? m) => m is null ? null : Padroes.Converter(m.Groups["numero"].Value, pontoDecimal);
     }
 
     public static Match? PrimeiraFaixa(string texto)
@@ -40,7 +40,7 @@ internal sealed record Referencia(string Texto, decimal? Minimo, decimal? Maximo
         return Padroes.Limite.Match(texto) is { Success: true } limite ? limite : null;
     }
 
-    private static Referencia? Na(List<Trecho> trechos, int linha, int inicio, int fim, string? sexo)
+    private static Referencia? Na(List<Trecho> trechos, int linha, int inicio, int fim, string? sexo, bool pontoDecimal)
     {
         var linhaInteira = Limpar(trechos[linha].Normal);
         var texto = linhaInteira[inicio..fim];
@@ -52,13 +52,13 @@ internal sealed record Referencia(string Texto, decimal? Minimo, decimal? Maximo
         var original = trechos[linha].Original[inicio..fim];
         var normal = linhaInteira[inicio..fim];
         var ultima = linha;
-        var limites = Limites(normal, sexo);
+        var limites = Limites(normal, sexo, pontoDecimal);
         while (limites is (null, null) && ultima + 1 < trechos.Count && DeReferencia(trechos[ultima + 1].Normal))
         {
             ultima++;
             original += "\n" + trechos[ultima].Original;
             normal += "\n" + Limpar(trechos[ultima].Normal);
-            limites = Limites(normal, sexo);
+            limites = Limites(normal, sexo, pontoDecimal);
         }
 
         var temSexo = Padroes.Mulheres.IsMatch(normal) || Padroes.Homens.IsMatch(normal) || Padroes.LetraDeSexo.IsMatch(normal);
@@ -82,7 +82,7 @@ internal sealed record Referencia(string Texto, decimal? Minimo, decimal? Maximo
         return PrimeiraFaixa(texto) is { } faixa && Padroes.AntesDeFaixa.IsMatch(texto[..faixa.Index]);
     }
 
-    private static (decimal?, decimal?) Limites(string referencia, string? sexo)
+    private static (decimal?, decimal?) Limites(string referencia, string? sexo, bool pontoDecimal)
     {
         var mulheres = Padroes.Mulheres.Match(referencia);
         var homens = Padroes.Homens.Match(referencia);
@@ -111,6 +111,6 @@ internal sealed record Referencia(string Texto, decimal? Minimo, decimal? Maximo
 
         return PrimeiraFaixa(referencia) is { } faixa ? (Numero(faixa, "min"), Numero(faixa, "max")) : (null, null);
 
-        static decimal? Numero(Match m, string grupo) => m.Groups[grupo].Success ? Padroes.Converter(m.Groups[grupo].Value) : null;
+        decimal? Numero(Match m, string grupo) => m.Groups[grupo].Success ? Padroes.Converter(m.Groups[grupo].Value, pontoDecimal) : null;
     }
 }

@@ -35,6 +35,7 @@ var laudos = Directory.EnumerateFiles(pasta, Pessoa + "-*.pdf").Order(StringComp
                 operador = i.Operador,
                 unidade = i.Unidade,
                 referencia = i.Referencia,
+                fator,
                 comparavel = fator is null ? (decimal?)null : i.Valor * fator.Value,
                 minimo = i.ReferenciaMinima * fator,
                 maximo = i.ReferenciaMaxima * fator,
