@@ -21,6 +21,7 @@ const NOMES = Object.assign({}, ...GRUPOS.map(g => g.exames));
 const UNIDADES = {
   HEMACIAS: 'milhões/mm³', HEMOGLOBINA: 'g/dL', HEMATOCRITO: '%', VCM: 'fL', LEUCOCITOS: '/mm³', PLAQUETAS: '/mm³', TSH: 'µUI/mL',
 };
+const SEXO = LAUDOS[0].sexo;
 const PAGINA = { largura: 595, altura: 842 };
 
 // Tudo fica só na memória da página: nada é gravado no navegador nem enviado.
@@ -28,12 +29,15 @@ const estado = {
   laudo: LAUDOS.length - 2,
   exame: null,
   conferidos: new Set(),
+  // O que foi digitado e ainda não confirmado: a tela é refeita a cada confirmação.
+  rascunhos: new Map(),
   atual: LAUDOS.at(-1).itens[0].codigo,
   consulta: new Set(['HEMOGLOBINA', 'LEUCOCITOS', 'GLICOSE', 'COLESTEROL_TOTAL', 'TSH']),
   perguntas: '',
   ampliado: matchMedia('(max-width: 1000px)').matches,
 };
 const emRevisao = LAUDOS.at(-1);
+const comoFoiLido = new Map(emRevisao.itens.map(i => [i.codigo, { ...i }]));
 let revisado = false;
 
 const $ = seletor => document.querySelector(seletor);
@@ -42,7 +46,7 @@ const esc = texto => String(texto ?? '').replace(/[&<>"']/g, c => `&#${c.charCod
 const data = iso => iso.split('-').reverse().join('/');
 const lab = laudo => LABORATORIOS[laudo.id.split('-').pop()];
 const unidade = codigo => UNIDADES[codigo] ?? 'mg/dL';
-const casas = codigo => ({ HEMACIAS: 2, HEMOGLOBINA: 1, HEMATOCRITO: 1, VCM: 1, TSH: 2, CREATININA: 2 })[codigo] ?? 0;
+const casas = codigo => CASAS[codigo] ?? 0;
 const numero = (valor, codigo) => valor.toLocaleString('pt-BR', { minimumFractionDigits: casas(codigo), maximumFractionDigits: casas(codigo) });
 const confirmados = () => revisado ? LAUDOS : LAUDOS.slice(0, -1);
 const tubo = cor => `<svg width="14" height="24" viewBox="0 0 14 24" aria-hidden="true"><path d="M2.5 7v12a4.5 4.5 0 0 0 9 0V7" fill="#fff" stroke="#8fa6a2" stroke-width="1.2"/><path d="M3.1 13h7.8v6a3.9 3.9 0 0 1-7.8 0z" fill="#a33b3b"/><rect x="1" y="1" width="12" height="7" rx="1.6" fill="var(${cor})"/></svg>`;
@@ -71,15 +75,7 @@ function regua(item) {
 function faixa(item) {
   const s = situacao(item);
   const posicao = s ? `<small class="situacao">${s === 'acima' ? '↑ acima' : '↓ abaixo'} da faixa do laudo</small>` : '';
-  return `${regua(item)}${posicao}<small>${esc(textoDaFaixa(item))}</small>`;
-}
-
-// Faixa impressa para os dois sexos é longa: mostra só a que vale para a pessoa, na escala do laudo.
-function textoDaFaixa(item) {
-  if (!item.referencia) return 'Sem faixa no laudo';
-  const partes = item.referencia.split('|');
-  const texto = partes.length > 1 ? partes.find(p => p.includes('Homens')).replace('Homens:', '') : item.referencia;
-  return `Faixa: ${texto.replace(/[[\]]/g, '').trim()}`;
+  return `${regua(item)}${posicao}<small>${esc(textoDaFaixa(item, SEXO))}</small>`;
 }
 
 function porGrupo(itens) {
@@ -150,7 +146,7 @@ function telaLaudos() {
 
 /* Evolução */
 function telaEvolucao(codigo) {
-  if (!(codigo in NOMES)) codigo = 'HEMOGLOBINA';
+  if (!Object.hasOwn(NOMES, codigo ?? '')) codigo = 'HEMOGLOBINA';
   const pontos = LAUDOS.map(laudo => ({ laudo, item: laudo.itens.find(i => i.codigo === codigo) }))
     .filter(p => p.item && p.item.comparavel !== null && confirmados().includes(p.laudo));
   const total = c => confirmados().filter(l => l.itens.some(i => i.codigo === c)).length;
@@ -162,10 +158,10 @@ function telaEvolucao(codigo) {
     <section>
       <div class="cabeca"><div><h2>${NOMES[codigo]}</h2><p>${pontos.length} ${pontos.length === 1 ? 'resultado' : 'resultados'}, em ${unidade(codigo)}${convertido ? '. Laudos em outra escala foram convertidos' : ''}.</p></div></div>
       <div class="folha grafico"><svg id="grafico" role="img" aria-label="Gráfico de ${NOMES[codigo]} por data de coleta. Os valores estão na tabela abaixo."></svg>
-        <p class="legenda"><span><i></i>faixa impressa em cada laudo</span>${pontos.some(p => p.item.operador !== '=') ? '<span><i class="aberto"></i>abaixo do que o aparelho mede</span>' : ''}</p></div>
+        <p class="legenda"><span><i></i>faixa impressa em cada laudo</span>${pontos.some(p => p.item.operador !== '=') ? '<span><i class="aberto"></i>fora do que o aparelho mede</span>' : ''}</p></div>
       ${revisado ? '' : `<p class="apoio" style="margin-top:14px">O laudo de ${data(emRevisao.coleta)} só entra no gráfico depois da <a href="#/revisao">revisão</a>.</p>`}
       <div class="folha tabela rolar"><table><thead><tr><th>Coleta</th><th>Como está no laudo</th><th>Faixa do laudo</th><th>Origem</th></tr></thead><tbody>
-        ${pontos.slice().reverse().map(({ laudo, item }) => `<tr><td>${data(laudo.coleta)}</td><td><strong>${esc(item.valor)}</strong> ${esc(item.unidade)}</td><td>${esc(textoDaFaixa(item).replace('Faixa: ', ''))}</td><td><a href="#/laudos/${laudo.id}/${codigo}">Ver na página ${item.pagina}</a></td></tr>`).join('')}
+        ${pontos.slice().reverse().map(({ laudo, item }) => `<tr><td>${data(laudo.coleta)}</td><td><strong>${esc(item.valor)}</strong> ${esc(item.unidade)}</td><td>${esc(textoDaFaixa(item, SEXO).replace('Faixa: ', ''))}</td><td><a href="#/laudos/${laudo.id}/${codigo}">Ver na página ${item.pagina}</a></td></tr>`).join('')}
       </tbody></table></div>
     </section></div>`;
   desenharGrafico(codigo, pontos);
@@ -206,7 +202,7 @@ function desenharGrafico(codigo, pontos) {
     const vizinhos = [pontos[i - 1], pontos[i + 1]].filter(Boolean).map(v => v.item.comparavel);
     const vale = vizinhos.length > 0 && vizinhos.every(v => v >= item.comparavel);
     return `<circle cx="${px}" cy="${py}" r="6.5" fill="${aberto ? '#fff' : fora ? 'var(--fora)' : 'var(--tinta)'}" stroke="${aberto ? 'var(--tinta)' : '#fff'}" stroke-width="2.5"/>
-      <text class="numero ${fora && 'alterado'}" text-anchor="middle" x="${px}" y="${vale ? py + 26 : py - 14}">${aberto ? '&lt; ' : ''}${numero(item.comparavel, codigo)}</text>
+      <text class="numero ${fora && 'alterado'}" text-anchor="middle" x="${px}" y="${vale ? py + 26 : py - 14}">${aberto ? esc(item.operador) + ' ' : ''}${numero(item.comparavel, codigo)}</text>
       <text text-anchor="middle" x="${px}" y="${A - 8}">${data(laudo.coleta).slice(3)}</text>`;
   }).join('');
   svg.innerHTML = `${faixas}${eixos}<path d="${linha}" fill="none" stroke="var(--tinta)" stroke-width="2.5" stroke-linejoin="round"/>${marcas}`;
@@ -225,11 +221,14 @@ function telaRevisao() {
     <section>
       <div class="cabeca"><div><h2>Conferir o laudo de ${data(emRevisao.coleta)}</h2><p>Compare cada valor com a página. Só o que for confirmado entra no histórico.</p></div></div>
       <div class="andamento" role="progressbar" aria-valuemin="0" aria-valuemax="${emRevisao.itens.length}" aria-valuenow="${feitos}" aria-label="Valores conferidos"><i style="width:${feitos / emRevisao.itens.length * 100}%"></i></div>
+      ${emRevisao.naoLidos.length ? `<p class="apoio falta">Confira também na página o que não foi lido: ${emRevisao.naoLidos.map(n => `${esc(n.texto)} (página ${n.pagina}, ${esc(n.motivo)})`).join('; ')}.</p>` : ''}
       <div class="folha">${emRevisao.itens.map(i => {
         const feito = estado.conferidos.has(i.codigo);
+        const original = comoFoiLido.get(i.codigo).valor;
+        const avisos = [...i.duvidas.map(d => `Dúvida: ${d}`), ...(feito && i.valor !== original ? [`Corrigido. A leitura foi ${original}`] : [])];
         return `<div class="conferir ${feito ? 'feito' : ''} ${i === item ? 'atual' : ''}" data-linha="${i.codigo}">
-          <label for="v-${i.codigo}">${NOMES[i.codigo]}<small><span class="so-celular">Em ${esc(i.unidade)}. </span>${esc(textoDaFaixa(i))}</small></label>
-          <input id="v-${i.codigo}" value="${esc(i.valor)}" ${feito ? 'readonly' : ''} autocomplete="off">
+          <label for="v-${i.codigo}">${NOMES[i.codigo]}<small><span class="so-celular">Em ${esc(i.unidade)}. </span>${esc(textoDaFaixa(i, SEXO))}${avisos.map(t => `<br>${esc(t)}`).join('')}</small></label>
+          <input id="v-${i.codigo}" value="${esc(estado.rascunhos.get(i.codigo) ?? i.valor)}" ${feito ? 'readonly' : ''} autocomplete="off">
           <span class="unidade apoio">${esc(i.unidade)}</span>
           <button class="botao claro" data-confirmar="${i.codigo}" aria-label="${feito ? 'Desfazer' : 'Confirmar'} ${NOMES[i.codigo]}">${feito ? 'Desfazer' : 'Confirmar'}</button>
         </div>`;
@@ -241,31 +240,24 @@ function telaRevisao() {
   levarAteMarca();
 }
 
-/** Lê "4,02", "12.230" ou "inferior a 0,01". Devolve nulo se não houver um número só. */
-function lerValor(texto) {
-  const m = texto.trim().match(/^(<|>|inferior a|superior a)?\s*(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)$/i);
-  if (!m) return null;
-  const operador = !m[1] ? '=' : /^(<|inferior)/i.test(m[1]) ? '<' : '>';
-  return { operador, valor: Number(m[2].replaceAll('.', '').replace(',', '.')) };
-}
-
 function confirmar(codigo) {
   const campo = $(`#v-${codigo}`);
   const item = emRevisao.itens.find(i => i.codigo === codigo);
   if (estado.conferidos.delete(codigo)) {
+    // Volta ao que o leitor leu, mas guarda no campo o que a pessoa escreveu.
+    estado.rascunhos.set(codigo, item.valor);
+    Object.assign(item, comoFoiLido.get(codigo));
     estado.atual = codigo;
   } else {
-    const [lido, antes] = [lerValor(campo.value), lerValor(item.valor)];
-    if (!lido) {
+    const corrigido = corrigir(comoFoiLido.get(codigo), campo.value);
+    if (!corrigido) {
       campo.setCustomValidity('Escreva como no laudo. Exemplo: 4,02 ou inferior a 0,01');
       campo.reportValidity();
       return;
     }
 
-    // A correção usa a mesma conversão de escala do valor lido.
-    item.comparavel = lido.valor * (item.comparavel / antes.valor || 1);
-    item.operador = lido.operador;
-    item.valor = campo.value.trim();
+    Object.assign(item, corrigido);
+    estado.rascunhos.delete(codigo);
     estado.conferidos.add(codigo);
     estado.atual = emRevisao.itens.find(i => !estado.conferidos.has(i.codigo))?.codigo ?? codigo;
   }
@@ -298,7 +290,7 @@ function desenharResumo() {
     const item = laudo.itens.find(i => i.codigo === codigo);
     if (!item) return '<td class="apoio">não consta</td>';
     const s = situacao(item);
-    return `<td><strong>${esc(item.valor)}</strong> ${esc(item.unidade)}<small class="apoio">${esc(textoDaFaixa(item))}</small>${s ? `<small class="situacao">${s} da faixa do laudo</small>` : ''}</td>`;
+    return `<td><strong>${esc(item.valor)}</strong> ${esc(item.unidade)}<small class="apoio">${esc(textoDaFaixa(item, SEXO))}</small>${s ? `<small class="situacao">${s} da faixa do laudo</small>` : ''}</td>`;
   };
   $('#resumo').innerHTML = `<header><div><h2>${PACIENTE}</h2><p class="apoio">${$('#dados-paciente').textContent}</p></div><p class="apoio">Fio Clínico<br>Dados fictícios</p></header>
     ${perguntas.length ? `<h3>Perguntas</h3><ul>${perguntas.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
@@ -322,7 +314,7 @@ function navegar() {
 
   document.querySelectorAll('[data-tela]').forEach(l => l.dataset.tela === nome ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'));
   desenharFio();
-  const titulos = { laudos: 'Laudos', evolucao: NOMES[a] ?? 'Evolução', revisao: 'Revisão', consulta: 'Resumo para a consulta' };
+  const titulos = { laudos: 'Laudos', evolucao: Object.hasOwn(NOMES, a ?? '') ? NOMES[a] : 'Evolução', revisao: 'Revisão', consulta: 'Resumo para a consulta' };
   document.title = `${titulos[nome]} | Fio Clínico`;
   ({ laudos: telaLaudos, evolucao: () => telaEvolucao(a), revisao: telaRevisao, consulta: telaConsulta })[nome]();
 }
@@ -374,7 +366,11 @@ document.addEventListener('input', evento => {
   const alvo = evento.target;
   if (alvo.id === 'perguntas') estado.perguntas = alvo.value;
   else if (alvo.type === 'checkbox') estado.consulta[alvo.checked ? 'add' : 'delete'](alvo.value);
-  else return alvo.setCustomValidity?.('');
+  else {
+    const linha = alvo.closest('[data-linha]');
+    if (linha) estado.rascunhos.set(linha.dataset.linha, alvo.value);
+    return alvo.setCustomValidity?.('');
+  }
   desenharResumo();
 });
 
