@@ -19,6 +19,21 @@ internal sealed record Referencia(string Texto, decimal? Minimo, decimal? Maximo
         return null;
     }
 
+    /// <summary>Tabela com uma coluna para o mínimo e outra para o máximo. Lado sem limite costuma vir com traço.</summary>
+    public static Referencia? EmColunas(Trecho trecho, Cabecalho? cabecalho)
+    {
+        if (cabecalho is not { SeparaLimites: true }) return null;
+        var numeros = Padroes.Valor.Matches(trecho.Normal)
+            .Select(m => (Match: m, Coluna: cabecalho.ColunaDe(trecho.PosicaoDe(m.Index, m.Length)))).ToList();
+        var (minimo, maximo) = (Na(TipoDeColuna.Minimo), Na(TipoDeColuna.Maximo));
+        if (minimo is null && maximo is null) return null;
+        return new($"{Texto(minimo)} {Texto(maximo)}", Valor(minimo), Valor(maximo), false, 0);
+
+        Match? Na(TipoDeColuna coluna) => numeros.Where(n => n.Coluna == coluna).Select(n => n.Match).FirstOrDefault();
+        string Texto(Match? m) => m is null ? "-" : trecho.Original.Substring(m.Index, m.Length);
+        static decimal? Valor(Match? m) => m is null ? null : Padroes.Converter(m.Groups["numero"].Value);
+    }
+
     public static Match? PrimeiraFaixa(string texto)
     {
         if (Padroes.Intervalo.Match(texto) is { Success: true } intervalo) return intervalo;

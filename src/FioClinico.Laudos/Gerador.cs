@@ -22,6 +22,8 @@ public static class Gerador
         new(1, "", "p", 20261218, [new Aurora(), new Baoba(), new Cais(), new Duna(), new Estuario()]),
         new(2, "rodada-2", "i", 77003141, [new Foz(), new Garoa(), new Mangue()]),
         new(3, "rodada-3", "r", 51840277, [new Horizonte(), new Itapua(), new Jequitiba()]),
+        new(4, "rodada-4", "q", 30918265, [new Litoral(), new Mirante(), new Nascente()]),
+        new(5, "rodada-5", "s", 66120947, [new Olinda(), new Paineira(), new Quixaba()]),
     ];
 
     private static readonly (string Nome, Sexo Sexo)[] Pessoas =

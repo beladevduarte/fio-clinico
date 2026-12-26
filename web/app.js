@@ -107,7 +107,7 @@ function levarAteMarca() {
   const janela = $('.janela');
   const marca = janela?.querySelector('mark');
   if (!marca) return;
-  const ir = () => { 
+  const ir = () => {
     janela.scrollTop = marca.offsetTop - janela.clientHeight / 2;
     janela.scrollLeft = marca.offsetLeft - janela.clientWidth / 2;
   };
@@ -284,7 +284,8 @@ function telaConsulta() {
         <textarea id="perguntas" placeholder="Uma por linha">${esc(estado.perguntas)}</textarea>
         <span class="titulo" style="margin-top:0">Exames</span>
         ${Object.entries(NOMES).map(([c, nome]) => `<label><input type="checkbox" value="${c}" ${estado.consulta.has(c) ? 'checked' : ''}>${nome}</label>`).join('')}</form>
-      <article class="folha impresso" id="resumo"></article>
+      <div>${revisado ? '' : `<p class="apoio falta">O laudo de ${data(emRevisao.coleta)} não está no resumo porque ainda falta <a href="#/revisao">conferir os valores</a>.</p>`}
+      <article class="folha impresso" id="resumo"></article></div>
     </div>`;
   desenharResumo();
 }
@@ -297,7 +298,7 @@ function desenharResumo() {
     const item = laudo.itens.find(i => i.codigo === codigo);
     if (!item) return '<td class="apoio">não consta</td>';
     const s = situacao(item);
-    return `<td><strong>${esc(item.valor)}</strong> ${esc(item.unidade)}${s ? `<br><small class="situacao">${s} da faixa do laudo</small>` : ''}</td>`;
+    return `<td><strong>${esc(item.valor)}</strong> ${esc(item.unidade)}<small class="apoio">${esc(textoDaFaixa(item))}</small>${s ? `<small class="situacao">${s} da faixa do laudo</small>` : ''}</td>`;
   };
   $('#resumo').innerHTML = `<header><div><h2>${PACIENTE}</h2><p class="apoio">${$('#dados-paciente').textContent}</p></div><p class="apoio">Fio Clínico<br>Dados fictícios</p></header>
     ${perguntas.length ? `<h3>Perguntas</h3><ul>${perguntas.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
@@ -321,13 +322,19 @@ function navegar() {
 
   document.querySelectorAll('[data-tela]').forEach(l => l.dataset.tela === nome ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'));
   desenharFio();
+  const titulos = { laudos: 'Laudos', evolucao: NOMES[a] ?? 'Evolução', revisao: 'Revisão', consulta: 'Resumo para a consulta' };
+  document.title = `${titulos[nome]} | Fio Clínico`;
   ({ laudos: telaLaudos, evolucao: () => telaEvolucao(a), revisao: telaRevisao, consulta: telaConsulta })[nome]();
 }
 
 document.addEventListener('click', evento => {
-  const alvo = evento.target.closest('[data-laudo], [data-exame], [data-confirmar], #concluir, #imprimir, #ampliar');
+  const alvo = evento.target.closest('[data-laudo], [data-exame], [data-confirmar], #concluir, #imprimir, #ampliar, .pular');
   if (!alvo) return;
-  if (alvo.dataset.laudo) {
+  if (alvo.matches('.pular')) {
+    // O endereço guarda a tela aberta, então o atalho só move o foco.
+    evento.preventDefault();
+    tela.focus();
+  } else if (alvo.dataset.laudo) {
     const laudo = LAUDOS[alvo.dataset.laudo];
     const destino = laudo === emRevisao && !revisado ? '#/revisao' : `#/laudos/${laudo.id}`;
     if (location.hash === destino) navegar(); else location.hash = destino;
@@ -377,7 +384,12 @@ document.addEventListener('keydown', evento => {
 });
 
 document.addEventListener('submit', evento => evento.preventDefault());
-addEventListener('hashchange', () => { navegar(); scrollTo(0, 0); });
+addEventListener('hashchange', () => {
+  navegar();
+  scrollTo(0, 0);
+  // A tela é refeita: sem isto, quem usa teclado volta para o começo da página.
+  if (document.activeElement === document.body) ($('.lista [aria-current]') ?? tela).focus({ preventScroll: true });
+});
 addEventListener('resize', () => { if (rota().nome === 'evolucao') navegar(); });
 
 $('#nome').textContent = PACIENTE;

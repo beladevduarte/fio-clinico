@@ -151,6 +151,51 @@ public class NaoLidosTests
         Assert.Equal(((decimal)minimo, Confianca.Alta), (item.ReferenciaMinima, item.Confianca));
     }
 
+    [Theory]
+    [InlineData("Dosagem de creatinina")]
+    [InlineData("DETERMINAÇÃO DA CREATININA")]
+    public void Nome_depois_de_dosagem_tambem_vale(string titulo)
+    {
+        var item = Assert.Single(Ler((50, 700, titulo), (50, 688, "Resultado......: 0,90 mg/dL"), (50, 676, "Referência: 0,50 à 1,10")).Itens);
+        Assert.Equal((0.90m, 0.50m, Confianca.Alta), (item.Valor, item.ReferenciaMinima!.Value, item.Confianca));
+        Assert.Equal("creatinina", item.Nome, ignoreCase: true);
+    }
+
+    [Fact]
+    public void Bloco_de_exame_desconhecido_vira_aviso_com_o_nome()
+    {
+        var lido = Ler((50, 700, "UREIA"), (50, 688, "Resultado: 30 mg/dL"), (50, 676, "Referência: 10 a 50"));
+        Assert.Empty(lido.Itens);
+        Assert.Contains("UREIA", Assert.Single(lido.NaoLidos).Texto);
+    }
+
+    [Fact]
+    public void Cem_por_cento_dos_leucocitos_nao_e_a_contagem()
+    {
+        var item = Assert.Single(Ler((50, 700, "Leucócitos"), (180, 700, "100 %"), (260, 700, "6.830"), (350, 700, "4.000 a 11.000"), (480, 700, "(/mm³)")).Itens);
+        Assert.Equal((6830m, "/mm³", Confianca.Alta), (item.Valor, item.Unidade, item.Confianca));
+    }
+
+    [Theory]
+    [InlineData("menor ou igual a 190", null, 190)]
+    [InlineData("maior ou igual a 40", 40, null)]
+    public void Entende_ou_igual(string referencia, int? minimo, int? maximo)
+    {
+        var item = Assert.Single(Ler((50, 700, "Colesterol HDL"), (200, 700, "60 mg/dL"), (320, 700, referencia)).Itens);
+        Assert.Equal((minimo, maximo), (item.ReferenciaMinima, item.ReferenciaMaxima));
+    }
+
+    [Theory]
+    [InlineData("70", "99", 70, 99)]
+    [InlineData("-", "190", null, 190)]
+    [InlineData("40", "-", 40, null)]
+    public void Minimo_e_maximo_em_colunas_separadas(string min, string max, int? minimo, int? maximo)
+    {
+        var item = Assert.Single(Ler((50, 700, "Exame"), (200, 700, "Resultado"), (300, 700, "Unidade"), (400, 700, "Mínimo"), (480, 700, "Máximo"),
+            (50, 684, "Glicose"), (200, 684, "85"), (300, 684, "mg/dL"), (400, 684, min), (480, 684, max)).Itens);
+        Assert.Equal((85m, minimo, maximo, Confianca.Alta), (item.Valor, item.ReferenciaMinima, item.ReferenciaMaxima, item.Confianca));
+    }
+
     private static LaudoLido Ler(params (int X, int Y, string Texto)[] textos)
     {
         var pdf = new DocumentoPdf("teste");

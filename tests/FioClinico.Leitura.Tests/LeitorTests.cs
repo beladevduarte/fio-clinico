@@ -113,6 +113,8 @@ public class LeitorTests
     [Theory]
     [InlineData("Data da coleta: 09/10/2025", 2025, 10, 9)]
     [InlineData("COLETA: 09/10/25", 2025, 10, 9)]
+    [InlineData("Coleta: 09.10.2025", 2025, 10, 9)]
+    [InlineData("Coleta: 09-10-2025", 2025, 10, 9)]
     [InlineData("Material colhido em 1 de março de 2025", 2025, 3, 1)]
     public void Le_a_data_da_coleta(string escrito, int ano, int mes, int dia)
     {

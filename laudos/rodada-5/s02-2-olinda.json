@@ -1,0 +1,193 @@
+{
+  "versao": 1,
+  "arquivo": "s02-2-olinda.pdf",
+  "laboratorio": "Olinda Exemplo Laboratório",
+  "paciente": "Otávio de Exemplo",
+  "nascimento": "1971-09-03",
+  "sexo": "masculino",
+  "dataColeta": "2024-09-10",
+  "dataEmissao": "2024-09-12",
+  "paginas": 1,
+  "itens": [
+    {
+      "codigo": "HEMACIAS",
+      "nomeImpresso": "Hemácias",
+      "valorImpresso": "4,50",
+      "operador": "=",
+      "valor": 4.50,
+      "unidade": "milhões/mm³",
+      "referenciaImpressa": "4,30 5,70",
+      "referenciaMinima": 4.30,
+      "referenciaMaxima": 5.70,
+      "pagina": 1,
+      "caixa": {
+        "x": 252.49,
+        "y": 711.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMOGLOBINA",
+      "nomeImpresso": "Hemoglobina",
+      "valorImpresso": "14,3",
+      "operador": "=",
+      "valor": 14.3,
+      "unidade": "g/dL",
+      "referenciaImpressa": "13,5 17,5",
+      "referenciaMinima": 13.5,
+      "referenciaMaxima": 17.5,
+      "pagina": 1,
+      "caixa": {
+        "x": 252.49,
+        "y": 694.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMATOCRITO",
+      "nomeImpresso": "Hematócrito",
+      "valorImpresso": "42,3",
+      "operador": "=",
+      "valor": 42.3,
+      "unidade": "%",
+      "referenciaImpressa": "39,0 50,0",
+      "referenciaMinima": 39.0,
+      "referenciaMaxima": 50.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 252.49,
+        "y": 677.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "VCM",
+      "nomeImpresso": "VCM",
+      "valorImpresso": "94,0",
+      "operador": "=",
+      "valor": 94,
+      "unidade": "fL",
+      "referenciaImpressa": "80,0 100,0",
+      "referenciaMinima": 80.0,
+      "referenciaMaxima": 100.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 252.49,
+        "y": 660.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "LEUCOCITOS",
+      "nomeImpresso": "Leucócitos",
+      "valorImpresso": "5,86",
+      "operador": "=",
+      "valor": 5.86,
+      "unidade": "mil/mm³",
+      "referenciaImpressa": "4,00 11,00",
+      "referenciaMinima": 4.000,
+      "referenciaMaxima": 11.000,
+      "pagina": 1,
+      "caixa": {
+        "x": 252.49,
+        "y": 643.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "PLAQUETAS",
+      "nomeImpresso": "Plaquetas",
+      "valorImpresso": "348",
+      "operador": "=",
+      "valor": 348,
+      "unidade": "mil/mm³",
+      "referenciaImpressa": "150 450",
+      "referenciaMinima": 150.000,
+      "referenciaMaxima": 450.000,
+      "pagina": 1,
+      "caixa": {
+        "x": 254.99,
+        "y": 626.02,
+        "largura": 15.01,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "COLESTEROL_TOTAL",
+      "nomeImpresso": "Colesterol total",
+      "valorImpresso": "261",
+      "operador": "=",
+      "valor": 261,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "- 190",
+      "referenciaMinima": null,
+      "referenciaMaxima": 190,
+      "pagina": 1,
+      "caixa": {
+        "x": 254.99,
+        "y": 609.02,
+        "largura": 15.01,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "COLESTEROL_HDL",
+      "nomeImpresso": "Colesterol HDL",
+      "valorImpresso": "66",
+      "operador": "=",
+      "valor": 66,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "40 -",
+      "referenciaMinima": 40,
+      "referenciaMaxima": null,
+      "pagina": 1,
+      "caixa": {
+        "x": 259.99,
+        "y": 592.02,
+        "largura": 10.01,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "COLESTEROL_LDL",
+      "nomeImpresso": "Colesterol LDL",
+      "valorImpresso": "162",
+      "operador": "=",
+      "valor": 162,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "- 130",
+      "referenciaMinima": null,
+      "referenciaMaxima": 130,
+      "pagina": 1,
+      "caixa": {
+        "x": 254.99,
+        "y": 575.02,
+        "largura": 15.01,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "TRIGLICERIDES",
+      "nomeImpresso": "Triglicérides",
+      "valorImpresso": "165",
+      "operador": "=",
+      "valor": 165,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "- 150",
+      "referenciaMinima": null,
+      "referenciaMaxima": 150,
+      "pagina": 1,
+      "caixa": {
+        "x": 254.99,
+        "y": 558.02,
+        "largura": 15.01,
+        "altura": 9
+      }
+    }
+  ]
+}

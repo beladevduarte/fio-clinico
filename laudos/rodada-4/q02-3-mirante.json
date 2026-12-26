@@ -1,0 +1,121 @@
+{
+  "versao": 1,
+  "arquivo": "q02-3-mirante.pdf",
+  "laboratorio": "Mirante Exemplo Medicina Laboratorial",
+  "paciente": "Otávio de Exemplo",
+  "nascimento": "1969-12-09",
+  "sexo": "masculino",
+  "dataColeta": "2024-11-13",
+  "dataEmissao": "2024-11-17",
+  "paginas": 1,
+  "itens": [
+    {
+      "codigo": "HEMACIAS",
+      "nomeImpresso": "ERITRÓCITOS",
+      "valorImpresso": "5,77",
+      "operador": "=",
+      "valor": 5.77,
+      "unidade": "milhões/mm³",
+      "referenciaImpressa": "4,30 a 5,70",
+      "referenciaMinima": 4.30,
+      "referenciaMaxima": 5.70,
+      "pagina": 1,
+      "caixa": {
+        "x": 272.49,
+        "y": 708.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMOGLOBINA",
+      "nomeImpresso": "HEMOGLOBINA",
+      "valorImpresso": "16,8",
+      "operador": "=",
+      "valor": 16.8,
+      "unidade": "g/dL",
+      "referenciaImpressa": "13,5 a 17,5",
+      "referenciaMinima": 13.5,
+      "referenciaMaxima": 17.5,
+      "pagina": 1,
+      "caixa": {
+        "x": 272.49,
+        "y": 692.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMATOCRITO",
+      "nomeImpresso": "HEMATÓCRITO",
+      "valorImpresso": "50,2",
+      "operador": "=",
+      "valor": 50.2,
+      "unidade": "%",
+      "referenciaImpressa": "39,0 a 50,0",
+      "referenciaMinima": 39.0,
+      "referenciaMaxima": 50.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 272.49,
+        "y": 676.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "VCM",
+      "nomeImpresso": "VCM",
+      "valorImpresso": "87,0",
+      "operador": "=",
+      "valor": 87.0,
+      "unidade": "fL",
+      "referenciaImpressa": "80,0 a 100,0",
+      "referenciaMinima": 80.0,
+      "referenciaMaxima": 100.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 272.49,
+        "y": 660.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "LEUCOCITOS",
+      "nomeImpresso": "LEUCÓCITOS",
+      "valorImpresso": "5.500",
+      "operador": "=",
+      "valor": 5500,
+      "unidade": "/mm³",
+      "referenciaImpressa": "4.000 a 11.000",
+      "referenciaMinima": 4000,
+      "referenciaMaxima": 11000,
+      "pagina": 1,
+      "caixa": {
+        "x": 267.48,
+        "y": 644.02,
+        "largura": 22.52,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "PLAQUETAS",
+      "nomeImpresso": "PLAQUETAS",
+      "valorImpresso": "381.000",
+      "operador": "=",
+      "valor": 381000,
+      "unidade": "/mm³",
+      "referenciaImpressa": "150.000 a 450.000",
+      "referenciaMinima": 150000,
+      "referenciaMaxima": 450000,
+      "pagina": 1,
+      "caixa": {
+        "x": 257.47,
+        "y": 628.02,
+        "largura": 32.53,
+        "altura": 9
+      }
+    }
+  ]
+}

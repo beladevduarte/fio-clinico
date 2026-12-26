@@ -1,0 +1,175 @@
+{
+  "versao": 1,
+  "arquivo": "q09-2-mirante.pdf",
+  "laboratorio": "Mirante Exemplo Medicina Laboratorial",
+  "paciente": "Inês de Exemplo",
+  "nascimento": "1993-05-15",
+  "sexo": "feminino",
+  "dataColeta": "2024-06-18",
+  "dataEmissao": "2024-06-22",
+  "paginas": 1,
+  "itens": [
+    {
+      "codigo": "HEMACIAS",
+      "nomeImpresso": "ERITRÓCITOS",
+      "valorImpresso": "5,24",
+      "operador": "=",
+      "valor": 5.24,
+      "unidade": "milhões/mm³",
+      "referenciaImpressa": "3,90 a 5,00",
+      "referenciaMinima": 3.90,
+      "referenciaMaxima": 5.00,
+      "pagina": 1,
+      "caixa": {
+        "x": 272.49,
+        "y": 708.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMOGLOBINA",
+      "nomeImpresso": "HEMOGLOBINA",
+      "valorImpresso": "13,8",
+      "operador": "=",
+      "valor": 13.8,
+      "unidade": "g/dL",
+      "referenciaImpressa": "12,0 a 15,5",
+      "referenciaMinima": 12.0,
+      "referenciaMaxima": 15.5,
+      "pagina": 1,
+      "caixa": {
+        "x": 272.49,
+        "y": 692.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "HEMATOCRITO",
+      "nomeImpresso": "HEMATÓCRITO",
+      "valorImpresso": "41,9",
+      "operador": "=",
+      "valor": 41.9,
+      "unidade": "%",
+      "referenciaImpressa": "35,0 a 45,0",
+      "referenciaMinima": 35.0,
+      "referenciaMaxima": 45.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 272.49,
+        "y": 676.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "VCM",
+      "nomeImpresso": "VCM",
+      "valorImpresso": "80,0",
+      "operador": "=",
+      "valor": 80.0,
+      "unidade": "fL",
+      "referenciaImpressa": "80,0 a 100,0",
+      "referenciaMinima": 80.0,
+      "referenciaMaxima": 100.0,
+      "pagina": 1,
+      "caixa": {
+        "x": 272.49,
+        "y": 660.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "LEUCOCITOS",
+      "nomeImpresso": "LEUCÓCITOS",
+      "valorImpresso": "5.380",
+      "operador": "=",
+      "valor": 5380,
+      "unidade": "/mm³",
+      "referenciaImpressa": "4.000 a 11.000",
+      "referenciaMinima": 4000,
+      "referenciaMaxima": 11000,
+      "pagina": 1,
+      "caixa": {
+        "x": 267.48,
+        "y": 644.02,
+        "largura": 22.52,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "PLAQUETAS",
+      "nomeImpresso": "PLAQUETAS",
+      "valorImpresso": "454.000",
+      "operador": "=",
+      "valor": 454000,
+      "unidade": "/mm³",
+      "referenciaImpressa": "150.000 a 450.000",
+      "referenciaMinima": 150000,
+      "referenciaMaxima": 450000,
+      "pagina": 1,
+      "caixa": {
+        "x": 257.47,
+        "y": 628.02,
+        "largura": 32.53,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "GLICOSE",
+      "nomeImpresso": "GLICEMIA DE JEJUM",
+      "valorImpresso": "71",
+      "operador": "=",
+      "valor": 71,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "70 a 99",
+      "referenciaMinima": 70,
+      "referenciaMaxima": 99,
+      "pagina": 1,
+      "caixa": {
+        "x": 279.99,
+        "y": 580.02,
+        "largura": 10.01,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "TSH",
+      "nomeImpresso": "TSH ULTRASSENSÍVEL",
+      "valorImpresso": "1,60",
+      "operador": "=",
+      "valor": 1.6,
+      "unidade": "µUI/mL",
+      "referenciaImpressa": "0,40 a 4,50",
+      "referenciaMinima": 0.40,
+      "referenciaMaxima": 4.50,
+      "pagina": 1,
+      "caixa": {
+        "x": 272.49,
+        "y": 532.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    },
+    {
+      "codigo": "CREATININA",
+      "nomeImpresso": "CREATININA",
+      "valorImpresso": "0,85",
+      "operador": "=",
+      "valor": 0.85,
+      "unidade": "mg/dL",
+      "referenciaImpressa": "0,50 a 1,10",
+      "referenciaMinima": 0.50,
+      "referenciaMaxima": 1.10,
+      "pagina": 1,
+      "caixa": {
+        "x": 272.49,
+        "y": 484.02,
+        "largura": 17.51,
+        "altura": 9
+      }
+    }
+  ]
+}

@@ -10,22 +10,22 @@ internal static class Vocabulario
 {
     private sealed record Exame(string Codigo, string[] Nomes, string[] Unidades);
 
-    private static readonly string[] Contagem = ["/mm³", "/ul", "mil/mm³", "mil/ul", "10³/mm³", "10³/ul"];
+    private static readonly string[] Contagem = ["/mm³", "/ul", "/mcl", "mil/mm³", "mil/ul", "mil/mcl", "10³/mm³", "10³/ul", "10³/mcl"];
 
     private static readonly Exame[] Exames =
     [
-        new("HEMACIAS", ["hemacias", "eritrocitos", "globulos vermelhos"], ["milhoes/mm³", "milhoes/ul", "10⁶/mm³", "10⁶/ul"]),
+        new("HEMACIAS", ["hemacias", "eritrocitos", "globulos vermelhos"], ["milhoes/mm³", "milhoes/ul", "milhoes/mcl", "10⁶/mm³", "10⁶/ul", "10⁶/mcl"]),
         new("HEMOGLOBINA", ["hemoglobina", "hb"], ["g/dl", "g%"]),
         new("HEMATOCRITO", ["hematocrito", "ht"], ["%"]),
-        new("VCM", ["vcm", "v.c.m.", "v.c.m", "volume corpuscular medio", "volume globular medio"], ["fl", "u³"]),
-        new("LEUCOCITOS", ["leucocitos", "leucocitos totais", "globulos brancos", "contagem de leucocitos", "leucometria"], Contagem),
+        new("VCM", ["vcm", "v.c.m.", "v.c.m", "vgm", "v.g.m.", "volume corpuscular medio", "volume globular medio"], ["fl", "u³"]),
+        new("LEUCOCITOS", ["leucocitos", "leucocitos totais", "globulos brancos", "contagem de leucocitos", "leucometria", "leucometria global"], Contagem),
         new("PLAQUETAS", ["plaquetas", "contagem de plaquetas", "plaquetometria"], Contagem),
-        new("GLICOSE", ["glicose", "glicose em jejum", "glicose de jejum", "glicemia", "glicemia em jejum", "glicemia de jejum"], ["mg/dl", "mmol/l"]),
+        new("GLICOSE", ["glicose", "glicose em jejum", "glicose de jejum", "glicose serica", "glicose plasmatica", "glicemia", "glicemia em jejum", "glicemia de jejum"], ["mg/dl", "mmol/l"]),
         new("COLESTEROL_TOTAL", ["colesterol total"], ["mg/dl", "mmol/l"]),
-        new("COLESTEROL_HDL", ["colesterol hdl", "hdl colesterol", "hdl-colesterol", "colesterol-hdl", "colesterol - hdl", "hdl"], ["mg/dl", "mmol/l"]),
-        new("COLESTEROL_LDL", ["colesterol ldl", "ldl colesterol", "ldl-colesterol", "colesterol-ldl", "colesterol - ldl", "ldl"], ["mg/dl", "mmol/l"]),
+        new("COLESTEROL_HDL", ["colesterol hdl", "hdl colesterol", "hdl-colesterol", "colesterol-hdl", "colesterol - hdl", "hdl-c", "hdl"], ["mg/dl", "mmol/l"]),
+        new("COLESTEROL_LDL", ["colesterol ldl", "ldl colesterol", "ldl-colesterol", "colesterol-ldl", "colesterol - ldl", "ldl-c", "ldl"], ["mg/dl", "mmol/l"]),
         new("TRIGLICERIDES", ["triglicerides", "triglicerideos"], ["mg/dl", "mmol/l"]),
-        new("TSH", ["tsh", "tsh ultrassensivel", "hormonio tireoestimulante", "hormonio tireoestimulante (tsh)", "tsh - hormonio tireoestimulante"], ["uui/ml", "mui/l", "mui/ml"]),
+        new("TSH", ["tsh", "tsh ultrassensivel", "hormonio tireoestimulante", "hormonio tireoestimulante (tsh)", "tsh - hormonio tireoestimulante", "hormonio tireoestimulante - tsh", "tireotrofina"], ["uui/ml", "mcui/ml", "mui/l", "mui/ml"]),
         new("CREATININA", ["creatinina", "creatinina serica"], ["mg/dl", "umol/l"]),
     ];
 
@@ -36,11 +36,11 @@ internal static class Vocabulario
         Exames.ToDictionary(e => e.Codigo, e => e.Unidades.ToHashSet());
 
     /// <summary>
-    /// Nome de exame no começo da linha ou de uma coluna. Se outra palavra vem logo em seguida, é outro
+    /// Nome de exame no começo da linha ou de uma coluna, ou depois de "Dosagem de". Se outra palavra vem logo em seguida, é outro
     /// exame: "Hemoglobina glicada" não é hemoglobina, e "Colesterol HDL/LDL" é uma razão.
     /// </summary>
     public static readonly Regex Nome = new(
-        $@"(?:^|\t) ?(?<nome>{Alternativas(CodigoPorNome.Keys)})(?![\w]| ?[a-z/])", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+        $@"(?:^|\t) ?(?:(?:dosagem|determinacao) d[eao] )?(?<nome>{Alternativas(CodigoPorNome.Keys)})(?![\w]| ?[a-z/])", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     /// <summary>Padrão de unidade, do mais longo para o mais curto. Aceita "mm3" no lugar de "mm³".</summary>
     public static readonly string Unidade =

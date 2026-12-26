@@ -1,0 +1,187 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Lang (pt-BR) >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [7 0 R] >>
+endobj
+3 0 obj
+<< /Title (Laudo fictício s05-3-paineira) /Subject (Documento fictício para teste de software) /Producer (Fio Clínico) >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 4062 >>
+stream
+0.26 0.42 0.22 rg
+BT /F2 15 Tf 42 798 Td (Paineira Exemplo Diagnóstica) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 42 776 Td (Paciente: Lívia de Exemplo) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 42 763 Td (Nascimento: 08.07.1974   Sexo: Feminino) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 476.95 776 Td (Coleta: 06.01.2025) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 468.45 763 Td (Emissão: 10.01.2025) Tj ET
+0.26 0.42 0.22 RG 0.6 w 42 752 m 553 752 l S
+0.26 0.42 0.22 rg
+BT /F2 10 Tf 42 730 Td (Hemograma) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 48 713 Td (Hemácias) Tj ET
+0.4 0.4 0.4 rg
+BT /F1 8 Tf 180 713 Td (Impedância e citometria) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 330 713 Td (3,48) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 350.51 713 Td (milhões/mm³) Tj ET
+0 0 0 rg
+BT /F1 8 Tf 455 713 Td (\(3,90 a 5,00\)) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 48 698 Td (Hemoglobina) Tj ET
+0.4 0.4 0.4 rg
+BT /F1 8 Tf 180 698 Td (Impedância e citometria) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 330 698 Td (11,0) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 350.51 698 Td (g/dL) Tj ET
+0 0 0 rg
+BT /F1 8 Tf 455 698 Td (\(12,0 a 15,5\)) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 48 683 Td (Hematócrito) Tj ET
+0.4 0.4 0.4 rg
+BT /F1 8 Tf 180 683 Td (Impedância e citometria) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 330 683 Td (34,0) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 350.51 683 Td (%) Tj ET
+0 0 0 rg
+BT /F1 8 Tf 455 683 Td (\(35,0 a 45,0\)) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 48 668 Td (VCM) Tj ET
+0.4 0.4 0.4 rg
+BT /F1 8 Tf 180 668 Td (Impedância e citometria) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 330 668 Td (97,7) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 350.51 668 Td (fL) Tj ET
+0 0 0 rg
+BT /F1 8 Tf 455 668 Td (\(80,0 a 100,0\)) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 48 653 Td (Leucócitos) Tj ET
+0.4 0.4 0.4 rg
+BT /F1 8 Tf 180 653 Td (Impedância e citometria) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 330 653 Td (3.810) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 355.52 653 Td (/mm³) Tj ET
+0 0 0 rg
+BT /F1 8 Tf 455 653 Td (\(4.000 a 11.000\)) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 48 638 Td (Plaquetas) Tj ET
+0.4 0.4 0.4 rg
+BT /F1 8 Tf 180 638 Td (Impedância e citometria) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 330 638 Td (412.000) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 365.53 638 Td (/mm³) Tj ET
+0 0 0 rg
+BT /F1 8 Tf 455 638 Td (\(150.000 a 450.000\)) Tj ET
+0.26 0.42 0.22 rg
+BT /F2 10 Tf 42 613 Td (Glicemia de jejum) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 48 596 Td (Glicose, plasma) Tj ET
+0.4 0.4 0.4 rg
+BT /F1 8 Tf 180 596 Td (Enzimático colorimétrico) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 330 596 Td (95) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 343.01 596 Td (mg/dL) Tj ET
+0 0 0 rg
+BT /F1 8 Tf 455 596 Td (\(70 a 99\)) Tj ET
+0.26 0.42 0.22 rg
+BT /F2 10 Tf 42 571 Td (Perfil lipídico) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 48 554 Td (Colesterol total) Tj ET
+0.4 0.4 0.4 rg
+BT /F1 8 Tf 180 554 Td (Enzimático colorimétrico) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 330 554 Td (209) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 348.01 554 Td (mg/dL) Tj ET
+0 0 0 rg
+BT /F1 8 Tf 455 554 Td (\(inferior a 190\)) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 48 539 Td (HDL-C) Tj ET
+0.4 0.4 0.4 rg
+BT /F1 8 Tf 180 539 Td (Enzimático colorimétrico) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 330 539 Td (44) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 343.01 539 Td (mg/dL) Tj ET
+0 0 0 rg
+BT /F1 8 Tf 455 539 Td (\(superior a 40\)) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 48 524 Td (LDL-C \(calculado\)) Tj ET
+0.4 0.4 0.4 rg
+BT /F1 8 Tf 180 524 Td (Enzimático colorimétrico) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 330 524 Td (152) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 348.01 524 Td (mg/dL) Tj ET
+0 0 0 rg
+BT /F1 8 Tf 455 524 Td (\(inferior a 130\)) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 48 509 Td (Triglicérides) Tj ET
+0.4 0.4 0.4 rg
+BT /F1 8 Tf 180 509 Td (Enzimático colorimétrico) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 330 509 Td (65) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 343.01 509 Td (mg/dL) Tj ET
+0 0 0 rg
+BT /F1 8 Tf 455 509 Td (\(inferior a 150\)) Tj ET
+0.26 0.42 0.22 rg
+BT /F2 10 Tf 42 484 Td (Função renal) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 48 467 Td (Creatinina, soro) Tj ET
+0.4 0.4 0.4 rg
+BT /F1 8 Tf 180 467 Td (Enzimático colorimétrico) Tj ET
+0 0 0 rg
+BT /F2 9 Tf 330 467 Td (0,59) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 350.51 467 Td (mg/dL) Tj ET
+0 0 0 rg
+BT /F1 8 Tf 455 467 Td (\(0,50 a 1,10\)) Tj ET
+0.7 0.1 0.1 rg
+BT /F2 8 Tf 42 24 Td (DOCUMENTO FICTÍCIO - SEM VALOR CLÍNICO) Tj ET
+0.4 0.4 0.4 rg
+BT /F1 8 Tf 503.63 24 Td (Página 1 de 1) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000078 00000 n 
+0000000135 00000 n 
+0000000272 00000 n 
+0000000369 00000 n 
+0000000471 00000 n 
+0000000566 00000 n 
+0000000712 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 3 0 R >>
+startxref
+4825
+%%EOF
