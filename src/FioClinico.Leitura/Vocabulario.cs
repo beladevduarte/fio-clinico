@@ -29,6 +29,11 @@ internal static class Vocabulario
         new("CREATININA", ["creatinina", "creatinina serica"], ["mg/dl", "umol/l"]),
     ];
 
+    private const string OutroExame = @"[\s(\[,:-]*(?:urin|glicad|glicosil|a1c|pos\b|apos\b|\d+ ?(?:min\b|minutos|horas?\b))";
+
+    // Nestes exames o resultado nunca chega a mil, então um ponto só separa decimais.
+    private static readonly HashSet<string> SempreAbaixoDeMil = ["HEMACIAS", "HEMOGLOBINA", "HEMATOCRITO", "VCM", "TSH", "CREATININA"];
+
     private static readonly Dictionary<string, string> CodigoPorNome =
         Exames.SelectMany(e => e.Nomes.Select(nome => (nome, e.Codigo))).ToDictionary(p => p.nome, p => p.Codigo);
 
@@ -37,10 +42,11 @@ internal static class Vocabulario
 
     /// <summary>
     /// Nome de exame no começo da linha ou de uma coluna, ou depois de "Dosagem de". Se outra palavra vem logo em seguida, é outro
-    /// exame: "Hemoglobina glicada" não é hemoglobina, e "Colesterol HDL/LDL" é uma razão.
+    /// exame: "Hemoglobina glicada" não é hemoglobina, e "Colesterol HDL/LDL" é uma razão. O mesmo vale quando a palavra vem
+    /// entre parênteses ou depois de traço: "Creatinina (urina)", "Glicose - pós-prandial", "Glicose 120 min".
     /// </summary>
     public static readonly Regex Nome = new(
-        $@"(?:^|\t) ?(?:(?:dosagem|determinacao) d[eao] )?(?<nome>{Alternativas(CodigoPorNome.Keys)})(?![\w]| ?[a-z/])", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+        $@"(?:^|\t) ?(?:(?:dosagem|determinacao) d[eao] )?(?<nome>{Alternativas(CodigoPorNome.Keys)})(?![\w]| ?[a-z/]|{OutroExame})", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     /// <summary>Padrão de unidade, do mais longo para o mais curto. Aceita "mm3" no lugar de "mm³".</summary>
     public static readonly string Unidade =
@@ -50,6 +56,10 @@ internal static class Vocabulario
 
     public static bool UnidadeCombina(string codigo, string unidadeNormal) =>
         UnidadesPorCodigo[codigo].Contains(unidadeNormal.Replace("mm3", "mm³").Replace("10^3", "10³").Replace("x ", "").Replace("x", ""));
+
+    /// <summary>Se "2.345" quer dizer 2,345: pelo exame ou porque a unidade já está em milhares, como em "7.250 mil/mm³".</summary>
+    public static bool PontoEDecimal(string codigo, string? unidadeNormal) =>
+        SempreAbaixoDeMil.Contains(codigo) || (unidadeNormal is not null && Regex.IsMatch(unidadeNormal, @"^(?:mil|(?:x ?)?10)"));
 
     private static string Alternativas(IEnumerable<string> textos) =>
         string.Join('|', textos.OrderByDescending(t => t.Length).ThenBy(t => t, StringComparer.Ordinal).Select(Regex.Escape));
